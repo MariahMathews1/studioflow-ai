@@ -184,6 +184,8 @@ def save_failure(execution: Path, exc: ProviderError, *, response=None) -> None:
     _write(execution / "failure.json", {
         "execution_id": execution.name, "error": type(exc).__name__, "message": str(exc),
         "validation_rule_codes": codes, "automatic_retries": 0,
+        "diagnostics": [d.model_dump(mode="json") for d in getattr(exc, "text_fit_diagnostics", ())],
+        "layout_adjustments": [change.model_dump(mode="json") for change in getattr(exc, "layout_adjustments", ())],
         "response_metadata": ({"provider": response.provider, "model": response.model,
                                "request_id": response.request_id, "usage": response.usage.model_dump(mode="json") if response.usage else None,
                                "is_simulated": response.is_simulated, "status": response.status} if response else None),

@@ -1,5 +1,14 @@
 # Scene composition workflow — Phase 5.4
 
+Phase 5.4.1 adds [text-fit diagnostics, bounded local layout correction and one
+explicit exceptional recovery](TEXT_FIT_RECOVERY.md). Existing history loads unchanged.
+Typed output candidates are now saved privately (0600); corrective task context
+includes prior fixed codes and available diagnostics. A single text-fit-only third
+attempt can be explicitly granted to one exhausted scene per execution, under the
+same original $0.50 operation/$5 monthly allowances. No automatic retry. The original
+two-attempt default described below remains the normal policy; this exception can
+raise its ceiling by one only. Full composition/renderer validation is unchanged.
+
 Phase 5.4 adds deterministic, sequential scene generation to the existing visual
 composition architecture. It prepares the system for “How does LiDAR see the
 world?” without creating genuine LiDAR research, narration or a production video.

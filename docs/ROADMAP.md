@@ -1,7 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.4 scene composition workflow.
+implementation. The current assignment stops after Phase 5.4.1 text-fit reliability
+and preparation of a bounded recovery for the existing LiDAR execution.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -602,3 +603,44 @@ sequences export configurations accepted by both validators. The repaired synthe
 sequence rendered as H.264 1080 × 1920, 30 FPS, 2,160 frames, 72.000 seconds, silent;
 six representative frames were inspected. No paid requests, production renderer/media
 changes, dependency changes, or publishing occurred.
+
+## Phase 5.5A completion criteria
+
+- Four supplied primary LiDAR source pages accessed, brief verbatim evidence and
+  explicitly separate paraphrased notes recorded in inputs/sources/lidar.json.
+- LogicFrame project `5055c238-e328-4107-9231-14505531563b` reserved; robotics category,
+  general audience, pulsed time-of-flight scope, 75 seconds and 170–185-word target.
+- Existing content CLI dry-run validated without printer-specific defaults, API
+  clients, credentials, workspace/ledger access or reservations. SourceInput and
+  WorkflowRequest checks pass; all 27 existing content-command tests pass.
+- Downstream commands inspected; generic audio/caption integration, isolated static
+  asset paths, pilot bindings/default filenames and finite visual capabilities
+  documented with proposed minimal fixes, not implemented here.
+
+**Phase 5.5A status: preparation complete.** See [LIDAR_PRODUCTION.md](LIDAR_PRODUCTION.md)
+for exact dry/live commands, evidence and compatibility findings. Workspace
+registration happens with the future owner-run content command. No application,
+renderer, dependency or production-media changes; no paid requests, approvals,
+narration, compositions or publishing. Real generation and rendering integration
+remain subsequent work.
+
+## Phase 5.4.1 completion — visual text fitting and existing LiDAR recovery preparation
+
+- Inspected the real execution: Scene 01 succeeded, Scene 02 failed twice with
+  text-fit codes only, and no failed output configurations were saved. Exact prior
+  failing elements cannot be inferred or recovered from usage metadata.
+- Safe typed diagnostics, catalog formulas/validator-tested examples and bounded
+  corrective context; private schema-valid candidates retained for future failures.
+- Finite local layout/style adjustment preserves wording, tokens, references and
+  timing; collision/safe-area checks and full unchanged validation remain mandatory.
+- One explicit text-fit-only recovery grant for one exhausted scene, tied to exact
+  failed attempt IDs and the original execution/budget. Existing dollar allowances,
+  zero SDK retries and normal call defaults remain unchanged. No live call executed.
+- All **516 Python tests** (498 + 18), **156 renderer tests** (152 + 4), TypeScript
+  checking, generated-contract checks and six environment checks pass. Original
+  execution files and spending database hashes are unchanged; no recovery attempt
+  or grant has been added during development.
+
+See [TEXT_FIT_RECOVERY.md](TEXT_FIT_RECOVERY.md) for the exact owner-only Scene 02
+recovery and Scenes 03–06 continuation commands. Actual recovery remains pending
+the owner's explicit live invocation; upstream artifacts and the pilot are preserved.

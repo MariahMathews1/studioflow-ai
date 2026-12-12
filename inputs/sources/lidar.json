@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "input_is_synthetic": false,
+  "excerpt_kind": "verbatim_quotations",
+  "sources": [
+    {
+      "id": "1a2cddb9-b9d0-4c8a-ab9e-2053fc71c640",
+      "title": "What is lidar?",
+      "url": "https://oceanservice.noaa.gov/facts/lidar.html",
+      "publisher": "NOAA National Ocean Service",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "uses light in the form of a pulsed laser to measure ranges",
+        "Each point in the point cloud has three-dimensional spatial coordinates"
+      ],
+      "notes": "VERIFICATION: original NOAA page accessed 2026-12-12. LOCATIONS: opening explanation; How is lidar data collected? Excerpts are separate verbatim fragments. PARAPHRASED NOTES (not quotations or additional evidence): this airborne-mapping example relates laser ranging to spatial points. QUALIFICATION: aircraft/GPS arrangements are not universal LiDAR requirements. The displayed 09/23/26 last-update date is not an established original publication date."
+    },
+    {
+      "id": "4e30920b-5b75-4ce5-a7ca-a15a5ab75d9f",
+      "title": "What is LiDAR?",
+      "url": "https://dmsdata.cr.usgs.gov/lidar-monitoring/what-is-lidar",
+      "publisher": "USGS / Interagency Lidar Monitoring & Research Applications",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "pulses of light that reflect from objects and return to the unit’s sensor.",
+        "when combined together, called a “point cloud.”"
+      ],
+      "notes": "VERIFICATION: original USGS-hosted interagency page accessed 2026-12-12. LOCATIONS: first and second explanatory paragraphs. Excerpts are separate verbatim fragments; typographic quotation marks are preserved. PARAPHRASED NOTES (not quotations or additional evidence): reflected pulses provide measurements that can be combined into a point cloud. QUALIFICATION: forestry applications and stated performance figures are not universal device specifications. No publication date was established."
+    },
+    {
+      "id": "be1e3a24-38d8-4b70-88c8-a8f0051c4949",
+      "title": "Time of Flight",
+      "url": "https://www.analog.com/en/resources/glossary/time-of-flight.html",
+      "publisher": "Analog Devices",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "The speed of light is referred to as c.",
+        "the total distance travelled is 2x.",
+        "we get x=ct/2"
+      ],
+      "notes": "VERIFICATION: original Analog Devices glossary accessed 2026-12-12. LOCATION: How is time of flight calculated? Excerpts are separate verbatim fragments. PARAPHRASED NOTES (not quotations or additional evidence): in the illustrated colocated-emitter/sensor example, x is one-way object distance and t covers the outward and return journey. QUALIFICATION: use this pulsed round-trip geometry, not a universal claim about every LiDAR measurement method. No publication date was established."
+    },
+    {
+      "id": "2049c2ab-9e1c-48af-ac13-d61fb27920bc",
+      "title": "How the LiDAR measures",
+      "url": "https://docs.blickfeld.com/qb2/en/manual-qbbasic/working_principles/operating_principle.html",
+      "publisher": "Blickfeld GmbH",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "emits short laser pulses",
+        "measured round-trip time",
+        "divided by 2",
+        "The first mirror deflects the beam vertically, the second one horizontally."
+      ],
+      "notes": "VERIFICATION: supplied Blickfeld documentation URL accessed 2026-12-12; page identifies QbBasic/Qb-series context. LOCATIONS: Time of flight and MEMS scanner. Excerpts are separate verbatim fragments; no equation transcription is presented as a quotation. PARAPHRASED NOTES (not quotations or additional evidence): this device provides one pulsed-ranging/scanning implementation. QUALIFICATION: its mirrors and scan pattern are device-specific, not all LiDAR. No publication date was established."
+    }
+  ]
+}

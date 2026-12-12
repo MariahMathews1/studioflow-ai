@@ -7,7 +7,23 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.4, bounded sequential scene composition; read
+- The current scope is Phase 5.4.1 text-fit reliability/recovery preparation; read
+  docs/TEXT_FIT_RECOVERY.md. Preserve wording, original LiDAR execution/Scene 01,
+  upstream artifacts, failed attempts and spending history. Keep validators and
+  renderer rules unchanged; local fitting is finite and fully revalidated, not AI
+  retries. One explicit text-fit-only exception may authorize a third attempt for
+  one exhausted scene, under the original execution/budget ID and $5/$0.50 limits.
+  No paid requests during development; actual Scene 02 output was not retained,
+  so prepare the opt-in owner recovery command without fabricating its content.
+  Preserve the existing Phase 5.5A preparation and stop after this fix. Phase 5.5A,
+  second real production preparation, is documented in
+  docs/LIDAR_PRODUCTION.md. Use the real inputs/sources/lidar.json and reserved
+  project UUID from that runbook, explicit LiDAR topic/robotics category, and
+  pulsed time-of-flight scope. That preparation milestone authorized source
+  verification, configuration and content dry-run only; the current reliability
+  fix is scoped above. Preserve its downstream integration findings and the pilot.
+  It builds on Phase 5.4,
+  bounded sequential scene composition; read
   docs/SCENE_COMPOSITION_WORKFLOW.md. Preserve existing visual contracts and renderer.
   Initial scene calls share one execution/budget ID with a ceiling equal to the
   validated scene count; explicit regeneration grants at most one extra attempt per
@@ -51,7 +67,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–5.3 and stop after Phase 5.4 unless explicitly authorized. The
+  Preserve completed milestones and stop after Phase 5.4.1 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

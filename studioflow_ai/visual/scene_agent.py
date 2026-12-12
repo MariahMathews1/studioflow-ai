@@ -12,11 +12,13 @@ from studioflow_ai.providers import AIProvider, GenerationRequest, InvalidRespon
 from studioflow_ai.storyboard.contracts import ComponentType
 from .agent import VisualCompositionInputError, VisualCompositionRequest, build_generation_request, combined_simulation, output_schema
 from .contracts import ColorRole, CompositionIdentity, Identifier, LabelText, SceneComposition, SceneId, TitleText, VisualElement, VisualModel
-from .validation import outline_from_storyboard, validate_composition
+from .validation import RULE_CODES, outline_from_storyboard, validate_composition
 from .warnings import CreativeWarning, creative_warnings
+from .text_fit import LayoutAdjustment, TextFitDiagnostic, fit_composition, validation_error
 
 
 CONTINUITY_BYTES = 2048
+CORRECTIVE_BYTES = 2048
 
 
 class RecurringGraphic(VisualModel):
@@ -90,6 +92,7 @@ class SceneResult(ContractModel):
     budget_workflow_id: UUID | None
     validation_status: Literal["passed"] = "passed"
     creative_warnings: tuple[CreativeWarning, ...] = ()
+    layout_adjustments: tuple[LayoutAdjustment, ...] = ()
     human_review_status: Literal["pending"] = "pending"
     publication_status: Literal["not_authorized"] = "not_authorized"
 
@@ -100,9 +103,13 @@ class SceneRequest(ContractModel):
     scene_id: SceneId
     attempt_id: UUID = Field(default_factory=uuid4)
     previous_scenes: Annotated[tuple[SceneResult, ...], Field(max_length=12)] = ()
+    previous_validation_codes: tuple[str, ...] = ()
+    previous_diagnostics: Annotated[tuple[TextFitDiagnostic, ...], Field(max_length=12)] = ()
 
     @model_validator(mode="after")
     def validate_request(self) -> Self:
+        if set(self.previous_validation_codes) - set(RULE_CODES) or any(d.scene_id != self.scene_id for d in self.previous_diagnostics):
+            raise ValueError("invalid corrective context")
         ids = [scene.scene_id for scene in self.operation.request.storyboard.storyboard.scenes]
         if self.scene_id not in ids:
             raise ValueError("unknown storyboard scene")
@@ -138,7 +145,7 @@ def validate_scene(operation: SceneOperation, scene: SceneComposition, simulated
         raise InvalidResponseError(issues=(ValidationIssue(("scene",), "scene_coverage"),))
     report = validate_composition(scene_composition(operation, scene, simulated), outline.model_copy(update={"scenes": selected}))
     if not report.ok:
-        raise InvalidResponseError(issues=tuple(ValidationIssue(("scene",), code) for code in report.codes))
+        raise validation_error(report)
     return report.composition
 
 
@@ -202,6 +209,11 @@ def build_scene_request(request: SceneRequest) -> GenerationRequest:
             "supporting_evidence": [source for source in full["supporting_evidence"] if source["source_id"] in sources],
             "validated_examples": full["validated_examples"][:1],
             "completed_scene_continuity": continuity_summary(request.previous_scenes)}
+    corrective = {"rule_codes": sorted(set(request.previous_validation_codes)),
+                  "diagnostics": [d.model_dump(mode="json") for d in request.previous_diagnostics]}
+    while len(json.dumps(corrective).encode()) > CORRECTIVE_BYTES and corrective["diagnostics"]:
+        corrective["diagnostics"].pop()
+    task["previous_validation_feedback"] = corrective
     instructions = base.system_instructions + """\nGenerate ONE scene only. Return elements and object_bindings, no title, scenes list,
 scene ID, timing, identities or narration. Bind declared recurring objects to local
 element IDs when they appear. Keep their recognizable shape and color consistent.
@@ -218,6 +230,7 @@ class SceneCompositionAgent:
     def __init__(self, provider: AIProvider):
         self.provider = provider
         self.response = None  # metadata observation for failures after a response
+        self.candidate = None
 
     def run(self, request: SceneRequest) -> SceneResult:
         valid = None
@@ -229,6 +242,7 @@ class SceneCompositionAgent:
             raise VisualCompositionInputError()
         request = valid
         self.response = None
+        self.candidate = None
         self.response = self.provider.generate(build_scene_request(request))
         draft, issues = None, None
         try:
@@ -239,6 +253,7 @@ class SceneCompositionAgent:
                 for i in exc.issues} or {"schema"}))
         if issues is not None:
             raise InvalidResponseError(issues=issues)
+        self.candidate = draft
         operation = request.operation
         raw = SceneComposition(scene_id=request.scene_id, elements=draft.elements)
         validate_bindings(operation, raw, draft.object_bindings)
@@ -251,7 +266,13 @@ class SceneCompositionAgent:
         bindings = tuple(b.model_copy(update={"element_id": names[b.element_id]}) for b in draft.object_bindings)
         response = self.response
         simulated = combined_simulation(operation.request, response.is_simulated)
-        composition = validate_scene(operation, scene, simulated)
+        outline = outline_from_storyboard(operation.request.storyboard.storyboard)
+        outline = outline.model_copy(update={"scenes": tuple(s for s in outline.scenes if s.scene_id == scene.scene_id)})
+        report, adjustments = fit_composition(scene_composition(operation, scene, simulated), outline)
+        if not report.ok:
+            raise validation_error(report, adjustments)
+        composition = report.composition
+        scene = composition.scenes[0]
         return SceneResult(
             execution_id=operation.execution_id, attempt_id=request.attempt_id, generated_at=datetime.now(timezone.utc),
             project_id=operation.request.context.script.project_id, identity=composition.identity,
@@ -261,4 +282,5 @@ class SceneCompositionAgent:
             is_simulated=simulated, input_is_synthetic=operation.request.context.input_is_synthetic,
             budget_workflow_id=operation.execution_id if operation.spending_ledger_path else None,
             creative_warnings=creative_warnings(composition, operation.request),
+            layout_adjustments=adjustments,
         )

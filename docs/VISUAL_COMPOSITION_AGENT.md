@@ -1,5 +1,10 @@
 # Visual Composition Agent — Phase 5.3
 
+Phase 5.4.1 adds [text-fitting reliability](TEXT_FIT_RECOVERY.md): safe diagnostics,
+tested catalog guidance and a finite local pass that changes only layout/supported
+typography, never wording. Every corrected configuration passes the unchanged full
+validator. No automatic provider retry, factual approval or renderer change.
+
 Phase 5.4 implements the recommended [scene-based alternative](SCENE_COMPOSITION_WORKFLOW.md)
 while preserving all Phase 5.3 commands and contracts. Its initial call allowance
 matches the storyboard scene count; explicit finite replacements share the original
@@ -85,8 +90,9 @@ limitations; fake-client tests cannot establish live model acceptance.
 
 One provider response is parsed through the existing structured parser. The agent
 assembles the authoritative identity and validates against the matching storyboard
-outline using all existing Python rules. Invalid output is rejected, not repaired,
-filtered or replaced. Fixed rule codes survive in safe `InvalidResponseError`
+outline using all existing Python rules. Invalid output is rejected unless the
+finite local text-fit pass satisfies those same rules; no text is filtered or rewritten.
+Fixed rule codes survive in safe `InvalidResponseError`
 issues and saved failures; schema/unknown-component failures also use fixed codes.
 No raw prompt, validation input, source content or response is included in errors.
 

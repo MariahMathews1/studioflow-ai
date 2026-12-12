@@ -1,5 +1,11 @@
 # Visual composition contracts and generic rendering (Phases 5.1–5.4)
 
+Phase 5.4.1 [text-fit reliability](TEXT_FIT_RECOVERY.md) enriches generation errors
+and adds practical catalog guidance. Local layout correction happens in Python
+before export; both existing validators still reject the original overflow and
+accept only the fully validated corrected artifact. Visual schema and renderer
+rules remain unchanged. Adjustment metadata lives in execution/result wrappers.
+
 Phase 5.4 adds [bounded scene orchestration](SCENE_COMPOSITION_WORKFLOW.md). It reuses
 these contracts and all Python/TypeScript rules, generates each scene separately,
 preserves partial results and versions complete generic-renderer exports. No visual

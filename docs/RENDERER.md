@@ -1,5 +1,10 @@
 # Remotion renderer (Phases 4.1–4.3)
 
+Phase 5.4.1 [text-fitting reliability](TEXT_FIT_RECOVERY.md) corrects supported
+layout/typography in Python before export. TypeScript rules, adapters and pilot
+primitives are unchanged. Cross-language tests reject original overflowing text and
+validate/render the corrected fixtures. No silent clipping or renderer auto-repair.
+
 Phase 5.4 [scene orchestration](SCENE_COMPOSITION_WORKFLOW.md) assembles independently
 generated scenes into the same validated `renderer-input.json` format. Use the
 existing `Visual-composition` entry with the printed props path. Renderer code and

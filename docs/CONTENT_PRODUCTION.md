@@ -1,5 +1,14 @@
 # First real content command — Phase 2.9
 
+Phase 5.5A prepares the second topic using this same command, without application
+changes: [LIDAR_PRODUCTION.md](LIDAR_PRODUCTION.md). The real
+`inputs/sources/lidar.json` contains four manually accessed primary sources;
+explicit `--topic`, `--category robotics`, `--project-id` and `--editorial-angle`
+avoid the original pilot's defaults. The actual guarded dry-run passes, and all 27
+existing content-command tests pass. No live call or real LiDAR content generation
+was performed. The runbook separates usable upstream commands from the remaining
+generic renderer audio/caption and asset-path integration gaps.
+
 scripts.run_content prepares a reusable supplied-evidence workflow. It uses the
 existing ResearchAgent, ScriptwritingAgent, FactCheckingAgent, OpenAIProvider,
 ContentWorkflow, PersistentWorkflowService, repository, export service, and ledger.

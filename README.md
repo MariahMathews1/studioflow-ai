@@ -6,7 +6,20 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.4 implemented.** Sequential scene generation, saved partial
+**Current status: Phase 5.4.1 text-fit reliability implemented.** Safe diagnostics,
+compact catalog guidance and a finite wording-preserving layout pass improve visual
+generation. [TEXT_FIT_RECOVERY.md](docs/TEXT_FIT_RECOVERY.md) documents the existing
+LiDAR Scene 02 failure and one opt-in recovery attempt under its original budget.
+No paid recovery call has been made and the existing execution/artifacts are preserved.
+
+Phase 5.5A prepared real LiDAR source input,
+editorial configuration, a reserved project UUID and verified nonbillable content
+commands in [LIDAR_PRODUCTION.md](docs/LIDAR_PRODUCTION.md). The owner subsequently
+ran the upstream production stages and began visual generation; see the recovery
+record above for the current state. That runbook also records the generic
+renderer's outstanding narration/caption and isolated asset-path integration gaps.
+
+Phase 5.4 implements sequential scene generation, saved partial
 results, deliberate scene replacement and versioned assembly connect the fifth worker
 to the generic renderer. See [SCENE_COMPOSITION_WORKFLOW.md](docs/SCENE_COMPOSITION_WORKFLOW.md).
 The six-scene synthetic plan fits with a 4,096-token bound per scene; all calls share

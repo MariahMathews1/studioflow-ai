@@ -10,7 +10,7 @@ from studioflow_ai.providers import BudgetLimits, InvalidResponseError, OpenAIPr
 from .agent import VisualCompositionInputError, VisualCompositionResult, combined_simulation
 from .catalog import COMPONENTS
 from .contracts import VisualElement
-from .scene_agent import (CONTINUITY_BYTES, SceneCompositionAgent, SceneOperation, SceneRequest, SceneResult,
+from .scene_agent import (CONTINUITY_BYTES, CORRECTIVE_BYTES, SceneCompositionAgent, SceneOperation, SceneRequest, SceneResult,
                           build_scene_request, component_palette, scene_composition, validate_scene_result)
 from .scene_store import SceneFailure, SceneStore, read_valid_operation
 from .service import VisualCompositionExecutionError, _write, save_result, start_execution
@@ -18,11 +18,12 @@ from .validation import outline_from_storyboard, validate_composition
 from .warnings import CreativeWarning, creative_warnings
 
 
-def scene_limits(operation: SceneOperation, regeneration_count: int = 0) -> BudgetLimits:
+def scene_limits(operation: SceneOperation, regeneration_count: int = 0, recovery_count: int = 0) -> BudgetLimits:
     count = len(operation.request.storyboard.storyboard.scenes)
-    if type(regeneration_count) is not int or not 0 <= regeneration_count <= count:
+    if (type(regeneration_count) is not int or not 0 <= regeneration_count <= count
+            or type(recovery_count) is not int or recovery_count not in (0, 1)):
         raise VisualCompositionInputError()
-    return BudgetLimits(max_calls_per_workflow=count + regeneration_count)
+    return BudgetLimits(max_calls_per_workflow=count + regeneration_count + recovery_count)
 
 
 def plan_scenes(operation: SceneOperation, scene_ids=None) -> dict:
@@ -41,6 +42,7 @@ def plan_scenes(operation: SceneOperation, scene_ids=None) -> dict:
         # protocol overhead. Unknown previous output cannot inflate this envelope.
         payload = json.loads(request.user_prompt)
         payload["completed_scene_continuity"] = "x" * (2 * CONTINUITY_BYTES)
+        payload["previous_validation_feedback"] = "x" * (2 * CORRECTIVE_BYTES)
         request = request.model_copy(update={"user_prompt": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))})
         estimate = provider.estimate(request)
         board = next(scene for scene in operation.request.storyboard.storyboard.scenes if scene.scene_id == sid)
@@ -99,6 +101,7 @@ def assemble_scenes(operation: SceneOperation, results: tuple[SceneResult, ...])
         provider_is_simulated=simulated_provider, is_simulated=simulated, input_is_synthetic=request.context.input_is_synthetic,
         spending_ledger_path=operation.spending_ledger_path, budget_workflow_id=operation.execution_id if operation.spending_ledger_path else None,
         creative_warnings=(*creative_warnings(report.composition, request), *continuity_warnings(operation, ordered)),
+        layout_adjustments=tuple(change for result in ordered for change in result.layout_adjustments),
     )
 
 
@@ -132,14 +135,16 @@ def assemble_saved(store: SceneStore) -> dict:
                 "creative_warnings": [warning.model_dump(mode="json") for warning in result.creative_warnings]}
 
 
-def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = None, regenerate: bool = False) -> dict:
+def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = None, regenerate: bool = False,
+               recover_text_fit: bool = False) -> dict:
     """Expected provider/validation failures return inspectable partial state.
 
     Factory receives operation and its bounded call limit. Live factories MUST use
     its recorded ledger path, shared execution UUID and unchanged dollar limits.
     No provider is constructed during dry-run planning.
     """
-    if regenerate and scene_id is None or scene_id is not None and scene_id not in store.scene_ids:
+    if ((regenerate or recover_text_fit) and scene_id is None
+            or regenerate and recover_text_fit or scene_id is not None and scene_id not in store.scene_ids):
         raise VisualCompositionInputError()
     targets = [scene_id] if scene_id else store.scene_ids
     with store.lock():
@@ -147,11 +152,14 @@ def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = No
         pending = []
         for sid in targets:
             history = [row for row in attempts if row[1].scene_id == sid]
-            if history and not regenerate:
+            if history and not (regenerate or recover_text_fit):
                 if history[-1][2] is not None:
                     continue
                 return {**store.inspect(), "action_required": "Explicitly regenerate the failed/interrupted scene; no automatic retry."}
-            if bool(history) != regenerate or len(history) >= 2:
+            if recover_text_fit:
+                if not store.recovery_plan(sid)["eligible"]:
+                    raise VisualCompositionInputError()
+            elif bool(history) != regenerate or len(history) >= 2:
                 raise VisualCompositionInputError()
             pending.append(sid)
         if pending:
@@ -160,16 +168,18 @@ def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = No
                 _write(store.directory / "planning-failures" / f"{uuid4()}.json", plan)
                 return {**store.inspect(), "status": "blocked", "plan": plan}
         for sid in pending:
-            path, request = store.start(sid, regenerate=regenerate)
-            grants = sum(start.regeneration for _, start, _, _ in store.attempts())
+            path, request = store.start(sid, regenerate=regenerate or recover_text_fit, recover_text_fit=recover_text_fit)
+            grants = sum(start.regeneration and not start.text_fit_recovery for _, start, _, _ in store.attempts())
+            recovery_count = sum(start.text_fit_recovery for _, start, _, _ in store.attempts())
+            limits = scene_limits(store.operation, grants, recovery_count)
             agent, unexpected = None, None
             try:
-                provider = provider_factory(store.operation, scene_limits(store.operation, grants))
+                provider = provider_factory(store.operation, limits)
                 if store.operation.mode == "live":
                     if (not isinstance(provider, OpenAIProvider) or provider.ledger is None
                             or provider.budget_workflow_id != store.operation.execution_id
                             or provider.ledger.path.resolve() != Path(store.operation.spending_ledger_path).resolve()
-                            or provider.ledger.limits != scene_limits(store.operation, grants)
+                            or provider.ledger.limits != limits
                             or provider.settings.model != store.operation.model
                             or provider.settings.max_output_tokens != store.operation.max_output_tokens):
                         raise ProviderConfigurationError()
@@ -178,6 +188,8 @@ def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = No
                 agent = SceneCompositionAgent(provider)
                 result = agent.run(request)
             except ProviderError as exc:
+                if agent is not None and agent.candidate is not None:
+                    store.save_candidate(path, agent.candidate, agent.response)
                 store.save_error(path, exc, response=agent.response if agent else None)
                 return store.inspect()
             except Exception as exc:
@@ -185,6 +197,8 @@ def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = No
             if unexpected is not None:
                 _write(path / "scene-failure.json", SceneFailure(error="VisualCompositionExecutionError").model_dump(mode="json"))
                 raise VisualCompositionExecutionError(unexpected)
+            if agent.candidate is not None:
+                store.save_candidate(path, agent.candidate, agent.response)
             store.save_scene(path, result)
     # Do not nest a file lock. A specific scene operation never silently generates
     # any other scene. Complete sequences can export without another provider call.

@@ -829,3 +829,27 @@ ones, but stale recorded continuity dependencies warn. Structural errors block;
 palette/component continuity and other quality heuristics remain advisory, never
 fact checking or human approval. File locks serialize writers; multi-file crash
 recovery and scheduling remain future work. No renderer or dependency changes.
+
+## ADR-060 — Finite local text fitting, safe diagnostics and one explicit recovery exception
+
+**Status:** Implemented in Phase 5.4.1.
+
+Keep all existing Python/TypeScript rules and visual contracts authoritative. Add
+catalog formulas and validator-tested examples, and safe error diagnostics containing
+IDs, property, lengths, dimensions and fonts, never wording/prompts/SDK internals.
+Only text-fit-only failures enter a finite local pass. Supported layout/style changes
+must strictly reduce failures and introduce no new rule violations; revalidate the
+whole scene. Preserve all words, tokens, references and timing, and record adjustments.
+Unsupported/crowded configurations remain failures instead of truncation or font hacks.
+
+Save schema-valid output candidates privately to avoid losing future diagnostic
+material. The actual two failed LiDAR responses were never saved and cannot be
+reconstructed. Do not fabricate a configuration as local recovery. Preserve old files.
+
+Allow exactly one explicitly selected text-fit-only third attempt for one exhausted
+scene per execution. Store a separate immutable grant tied to the two failed attempt
+UUIDs; do not edit original metadata or reset costs. Use the original budget UUID,
+$0.50 operation/$5 monthly limits and zero SDK retries. Normal scene and original
+content-workflow call defaults stay unchanged. This is a bounded opt-in exception,
+not a general retry loop or crash-recovery framework. No paid request is authorized
+during implementation.

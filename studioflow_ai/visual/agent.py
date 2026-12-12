@@ -21,6 +21,7 @@ from .catalog import catalog_document
 from .contracts import SceneComposition, StoryboardOutline, TitleText, VisualComposition, VisualModel
 from .validation import outline_from_storyboard, validate_composition
 from .warnings import CreativeWarning, creative_warnings
+from .text_fit import LayoutAdjustment, fit_composition, validation_error
 
 
 MAX_OUTPUT_TOKENS = 8192
@@ -187,6 +188,7 @@ class VisualCompositionResult(ContractModel):
     validation_status: Literal["passed"] = "passed"
     validation_rule_codes: tuple[str, ...] = ()
     creative_warnings: tuple[CreativeWarning, ...] = ()
+    layout_adjustments: tuple[LayoutAdjustment, ...] = ()
     human_review_status: Literal["pending"] = "pending"
     visual_fact_check_status: Literal["not_fact_checked"] = "not_fact_checked"
     publication_status: Literal["not_authorized"] = "not_authorized"
@@ -245,9 +247,9 @@ class VisualCompositionAgent:
                        if development else "Unreviewed visual draft. Not fact-checked or authorized for publication."),
             **draft.model_dump(mode="json"),
         }
-        report = validate_composition(data, outline)
+        report, adjustments = fit_composition(data, outline)
         if not report.ok:
-            raise InvalidResponseError(issues=tuple(ValidationIssue(("composition",), code) for code in report.codes))
+            raise validation_error(report, adjustments)
         board = request.storyboard.storyboard
         return VisualCompositionResult(
             execution_id=request.execution_id, generated_at=datetime.now(timezone.utc),
@@ -259,6 +261,7 @@ class VisualCompositionAgent:
             spending_ledger_path=spending_ledger_path,
             budget_workflow_id=request.execution_id if spending_ledger_path else None,
             creative_warnings=creative_warnings(report.composition, request),
+            layout_adjustments=adjustments,
         )
 
 

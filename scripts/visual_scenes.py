@@ -36,7 +36,10 @@ def add_commands(commands):
             mode.add_argument("--live", action="store_true")
             mode.add_argument("--mock", action="store_true")
             parser.add_argument("--provider", choices=("openai",))
-            parser.add_argument("--regenerate", action="store_true")
+            replacement = parser.add_mutually_exclusive_group()
+            replacement.add_argument("--regenerate", action="store_true")
+            replacement.add_argument("--recover-text-fit", action="store_true",
+                                     help="ONE extra attempt after two text-fit-only failures; same execution and spending allowance")
     demo = commands.add_parser("scene-demo")
     demo.add_argument("--failure-middle", action="store_true")
     for name in ("scene-show", "scene-assemble"):
@@ -113,11 +116,19 @@ def run(args, *, client_factory=None):
                                            spending_ledger_path=str(args.ledger.resolve()) if live else None, **context)
             if args.scene_id is not None and args.scene_id not in [s.scene_id for s in operation.request.storyboard.storyboard.scenes]:
                 raise VisualCompositionInputError()
+            recovery = getattr(args, "recover_text_fit", False)
+            if recovery and (store is None or args.scene_id is None or not store.recovery_plan(args.scene_id)["eligible"]):
+                raise VisualCompositionInputError()
             planning = args.command == "scene-plan" or not (live or getattr(args, "mock", False))
             if planning:
                 targets = [args.scene_id] if args.scene_id else (
                     [scene["scene_id"] for scene in store.inspect()["scenes"] if scene["status"] != "completed"] if store else None)
                 output = {"mode": "dry_run", **plan_scenes(operation, targets)}
+                if store:
+                    output["budget"]["max_calls_per_workflow"] = store.inspect()["maximum_attempted_calls"]
+                if recovery:
+                    output["text_fit_recovery"] = store.recovery_plan(args.scene_id)
+                    output["budget"]["max_calls_per_workflow"] = output["text_fit_recovery"]["recovery_call_limit"]
             else:
                 if args.regenerate and (store is None or args.scene_id is None):
                     raise VisualCompositionInputError()
@@ -143,7 +154,7 @@ def run(args, *, client_factory=None):
                     def factory(*_):
                         return provider
                 store = store or SceneStore.create(args.data_dir, operation)
-                output = run_scenes(store, factory, scene_id=args.scene_id, regenerate=args.regenerate)
+                output = run_scenes(store, factory, scene_id=args.scene_id, regenerate=args.regenerate, recover_text_fit=recovery)
         print(json.dumps(output, indent=2))
         return 1 if output.get("status") in {"failed", "blocked"} else 0
     except (OSError, UnicodeError, ValueError, ValidationError, VisualCompositionInputError):

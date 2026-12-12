@@ -48,6 +48,7 @@ def summary(result) -> dict:
         "is_simulated": result.is_simulated, "input_is_synthetic": result.input_is_synthetic,
         "validation_status": result.validation_status, "validation_rule_codes": result.validation_rule_codes,
         "creative_warnings": [warning.model_dump(mode="json") for warning in result.creative_warnings],
+        "layout_adjustments": [change.model_dump(mode="json") for change in result.layout_adjustments],
         "scene_count": len(result.composition.scenes), "total_frames": sum(
             beat.duration_frames for scene in result.outline.scenes for beat in scene.beats),
         "human_review_status": result.human_review_status, "visual_fact_check_status": result.visual_fact_check_status,
