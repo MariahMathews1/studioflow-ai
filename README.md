@@ -6,7 +6,15 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.4.2 validated offline scene repair implemented.** An
+**Current status: Phase 5.5B generic production rendering implemented.** A
+generic `Production` Remotion composition renders any prepared project. It combines
+validated AI-generated visuals with real narration and word-timed captions; see
+[PRODUCTION_RENDERING.md](docs/PRODUCTION_RENDERING.md). The first LiDAR review
+preview (1080 × 1920, 30 fps, 2,078 frames, AAC stereo) and its visual and factual
+review are in [LIDAR_REVIEW.md](docs/LIDAR_REVIEW.md). It is unmastered and not
+authorised for publication.
+
+Phase 5.4.2 validated offline scene repair: an
 explicit `scene-repair` command completes a saved failed scene candidate offline.
 It applies only wording-preserving layout fixes, reports uncovered storyboard beats
 as exact requirements, and accepts an explicit human edit only after full

@@ -125,7 +125,10 @@ No download/generate command is needed merely to inspect compatibility.
 
 ## Actual downstream gaps and proposed minimal fixes
 
-These are findings, **not implemented changes in Phase 5.5A**:
+These are findings, **not implemented changes in Phase 5.5A**. Phase 5.5B resolved
+gaps 1, 2 and 4 with the generic `Production` composition and isolated
+`prepare_production` assets, following gap 3's guidance; see
+[PRODUCTION_RENDERING.md](PRODUCTION_RENDERING.md). Gap 5 (finite catalog) still applies.
 
 1. **Generic visuals omit narration and captions.**
    `renderer/src/composition/VisualCompositionView.tsx` contains neither Audio nor

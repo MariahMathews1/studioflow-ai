@@ -887,3 +887,41 @@ An accepted repair is a `SceneResult` linked to its source attempt. Its usage is
 null, so tokens are never double counted, and it adds no attempt, ledger row,
 reservation or call grant. Later explicit regeneration supersedes it without
 fallback.
+
+## ADR-062 — Generic production rendering with a single timing authority
+
+**Status:** Implemented in Phase 5.5B.
+
+Production videos render through one generic Remotion composition. It combines
+the validated visual composition (`VisualCompositionView`), the hash-checked
+narration copy and the existing `Captions` component. Topic-specific scenes,
+geometry and logic are not allowed.
+
+Preparation binds exactly one current, integrity-checked visual result to the
+named storyboard, narration and captions:
+
+- It verifies every identity.
+- It requires outline beat durations to reproduce the storyboard's frames
+  exactly. The storyboard, already derived from the measured narration, is the
+  only timing authority, and nothing is retimed.
+- It writes into a project- and production-specific folder. The manifest's audio
+  path must be that folder's own copy, which closes the Phase 5.5A risk of stale
+  `prepared/current` audio. The pilot's prepared folder is never written.
+
+The renderer re-validates the same rules before any frame renders.
+
+The output is a review preview. Structural validation does not establish visual
+quality, so every beat is reviewed from the rendered MP4. Accepted composition
+artifacts are never silently rewritten: corrections require versioned review
+edits or explicitly authorised regeneration.
+
+**Addendum: audio content, not stream presence.** An audio stream that FFprobe
+accepts proves nothing about what it contains. Review verification decodes the
+render and compares it with the hash-checked narration copy. It checks
+audibility, level, envelope and waveform correlation, a frame-bounded offset,
+completeness and speech under every caption.
+
+The AAC review stays the mastering input. Editors whose embedded player lacks
+AAC, such as VS Code's Electron FFmpeg, get a separate verified playback copy
+with a bit-identical H.264 stream and MP3 audio. The AAC file is never replaced
+or re-muxed.

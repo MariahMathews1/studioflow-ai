@@ -1,8 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.4.2 validated offline
-repair of a saved failed scene candidate in the existing LiDAR execution.
+implementation. The current assignment stops after Phase 5.5B generic production
+rendering and the first LiDAR review preview (unmastered, not for publication).
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -671,3 +671,40 @@ the owner's explicit live invocation; upstream artifacts and the pilot are prese
 - The real execution and the spending database are byte-identical. Scene 05 is not
   yet accepted: a human-edit proposal awaits owner review. Scene 06 can then use
   the 8th and final call. See [SCENE_REPAIR.md](SCENE_REPAIR.md).
+
+## Phase 5.5B completion — generic production rendering and LiDAR review preview
+
+- New generic preparation, `scripts.prepare_production`:
+  - verifies composition integrity (current assembly, digests, exported files);
+  - verifies project, workflow, script, revision, narration, caption and
+    storyboard identities;
+  - checks frame-exact timing against the storyboard as the only timing source;
+  - writes isolated `prepared/productions/<project>/<production>/` assets.
+
+  The pilot's `prepared/current` and all originals are untouched.
+- New generic Remotion `Production` composition: `VisualCompositionView` + real
+  narration `<Audio>` + the existing `Captions`. It is validated in
+  `calculateMetadata` and has optional development guides. There is no
+  LiDAR-specific code. Pilot, `Visual-composition` and the synthetic demos are
+  unchanged, and 8 representative pilot stills are byte-identical.
+- Rendered the LiDAR review MP4: H.264 1080 × 1920, 30 fps, 2,078 decoded frames
+  (69.267 s), with AAC stereo 48 kHz audio. All nine FFprobe checks pass.
+- Reviewed 60 frames (3 per beat) and 6 contact sheets. Nine visual issues are
+  documented with scene, element and frame references. Two are high severity: the
+  Scene 05 beam strikes through labels, and the Scene 06 point labels are
+  occluded. The equation, the device qualification and the illustrative
+  point-cloud labelling are correct. No unsupported factual claims were found.
+  Corrections await versioned review edits and the owner's decision.
+- **536 Python tests** (529 + 7), **169 renderer tests** (162 + 7), typecheck,
+  contract checks, 6/6 environment checks and `git diff --check` all pass. See
+  [PRODUCTION_RENDERING.md](PRODUCTION_RENDERING.md) and
+  [LIDAR_REVIEW.md](LIDAR_REVIEW.md). Mastering follows owner review.
+- **Audio follow-up.** The owner heard no audio. The MP4's AAC narration was
+  correct: correlation 0.999 with the narration, 0 ms offset, 100 % coverage.
+  The cause was VS Code's bundled FFmpeg, which has no AAC decoder.
+  - `verify` now checks audio content: audible, level, content, sync,
+    completeness and caption-speech alignment.
+  - `prepare_production ide-copy` writes a verified copy with bit-identical
+    H.264 and MP3 audio (`review-preview-v2-ide-mp3.mp4`).
+  - **543 Python tests** (+7), and the 169 renderer tests are unchanged.
+  - The pilot is unchanged.

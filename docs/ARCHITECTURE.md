@@ -1,5 +1,15 @@
 # Architecture
 
+## Phase 5.5B: generic production rendering
+
+`render/production.py` binds one current, integrity-checked visual result to its
+storyboard, narration and captions. It verifies identities and frame-exact
+storyboard timing, then writes an isolated
+`renderer/public/prepared/productions/<project>/<production>/` manifest and audio
+copy. `renderer/src/production/` validates that manifest in TypeScript. It renders
+`VisualCompositionView` with the narration `<Audio>` and the existing `Captions`
+as the `Production` composition. See [PRODUCTION_RENDERING.md](PRODUCTION_RENDERING.md).
+
 ## Phase 5.4.2: offline scene candidate repair
 
 `visual/scene_repair.py` is invoked only by the explicit `scene-repair` command. It

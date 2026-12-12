@@ -313,6 +313,13 @@ The Studio folder **Synthetic-demos** previews the seven synthetic examples. The
 still renders only through its bound, hand-built compositions. See
 [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
 
+## Generic production rendering (Phase 5.5B)
+
+The `Production` composition renders any prepared project. It combines the generic
+visual composition with real narration and word-timed captions, and takes
+`--props='{"manifestPath":"prepared/productions/<project>/<production>/production-manifest.json"}'`.
+The Pilot keeps its own `prepared/current` assets. See [PRODUCTION_RENDERING.md](PRODUCTION_RENDERING.md).
+
 ## Licenses
 
 - **Remotion** is source-available under the Remotion License, not OSI open source.

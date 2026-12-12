@@ -9,7 +9,9 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 5.4.2 [validated offline scene candidate repair](docs/SCENE_REPAIR.md),
+The current scope is Phase 5.5B [generic production rendering](docs/PRODUCTION_RENDERING.md)
+and the [LiDAR review preview](docs/LIDAR_REVIEW.md),
+building on Phase 5.4.2 [validated offline scene candidate repair](docs/SCENE_REPAIR.md),
 building on Phase 5.4.1 [text-fit reliability and recovery preparation](docs/TEXT_FIT_RECOVERY.md),
 preserving Phase 5.5A [second production preparation](docs/LIDAR_PRODUCTION.md),
 building on Phase 5.4 [scene composition workflow](docs/SCENE_COMPOSITION_WORKFLOW.md),
