@@ -518,3 +518,33 @@ warnings, and negative approval/publication statuses. Revision/incomplete review
 are normal editorial outcomes, while operational errors exit unsuccessfully.
 Save partial results before safe reporting. If storage itself fails, emit the full
 validated unsaved run for private manual recovery rather than repeating generation.
+
+## ADR-042 — Local Kokoro narration behind an optional extra and a structural provider
+
+**Status:** Implemented in Phase 3.1.
+
+Use Kokoro-82M (Apache-2.0 code and weights, 24 kHz, grade-A `af_heart` American
+voice) for free local narration within the budget. Isolate kokoro/torch/spaCy in the
+`narration` optional extra, and lock `en_core_web_sm` so misaki never pip-installs at
+runtime. A `NarrationProvider` protocol (`provenance()`, `synthesize()`) mirrors the
+text-provider design. Kokoro is imported only inside its provider, which forces
+`HF_HUB_OFFLINE=1` and refuses to run unless the files are already cached. The one
+networked step is an explicit `download-model` command. Assembly uses the standard-library
+`wave` module; FFprobe, already required by the environment, is the timing authority.
+
+## ADR-043 — File-based append-only narration approvals without a workspace migration
+
+**Status:** Implemented in Phase 3.1.
+
+Workspace schema v1 deliberately refuses migration, and its tests pin the table
+set. Owner approvals are therefore exclusive-create JSON files under
+`data/approvals/<project>/`, never rewritten. Each one wraps the existing
+ScriptApproval contract with the workflow ID, the SHA-256 of the saved script, the
+narration-only scope and `not_authorized` publication. The VideoProject aggregate
+validates the revision reference. Saved workflow snapshots keep `not_approved`,
+because a workflow never grants approval. Approval requires an
+`awaiting_human_review` workflow. Narration outputs are content-addressed by a
+fingerprint of script, settings and model, and reused when intact. `--force`
+supersedes the old output instead of deleting it. A SQLite approvals table can
+replace the files later, through an explicit schema migration.
+

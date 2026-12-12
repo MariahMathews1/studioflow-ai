@@ -178,11 +178,18 @@ role. Operational failures stop execution and preserve the successful prefix.
   providers through the existing persistent service's shared budget factory. The
   command reports existing artifacts and ledger amounts, not new orchestration or
   cost formulas. Synthetic input is blocked from this production path.
+- **Narration (implemented in Phase 3.1):** studioflow_ai/narration loads an exact
+  saved script revision, requires an append-only owner ApprovalRecord (narration
+  scope only), synthesizes ordered segments through a NarrationProvider (local
+  Kokoro-82M, or a fake one for tests), assembles narration.wav with the stdlib wave
+  module, and records FFprobe-measured timing and provenance in narration.json. See
+  [NARRATION.md](NARRATION.md).
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.
 - **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
-  Their installed versions are checked now; no media processing is implemented.
+  Their installed versions are checked. FFprobe measures narration audio (Phase 3.1);
+  video processing is not implemented.
 - **FastAPI / React:** optional future local management dashboard over the same
   application operations, after the command-driven production path works.
 

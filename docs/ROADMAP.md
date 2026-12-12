@@ -2,7 +2,8 @@
 
 Each phase has an observable completion gate. Plans below do not imply a working
 implementation. The current assignment stops after Phase 2.9 production-command
-preparation. No billable API execution is authorized during implementation.
+preparation. Phase 3.1 (local narration) is authorized and implemented; see below.
+No billable API execution is authorized during implementation.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -292,3 +293,27 @@ the OpenAI smoke dry-run, and the production dry-run pass with network access an
 real SDK clients blocked. Locked offline dependency sync passes; dependency files
 are unchanged. No billable calls, credential inspection, or existing live spending
 history changes were performed during Phase 2.9 development.
+
+## Phase 3.1 completion criteria
+
+- Verify Kokoro-82M documentation, Apache-2.0 licenses, Python 3.12 and macOS ARM64
+  compatibility; keep Kokoro/PyTorch in an optional `narration` extra.
+- Add a small narration provider interface, a local Kokoro implementation and a
+  fake provider; existing workflows and tests never load the speech model.
+- Record append-only owner approval of an exact saved script ID/revision/content
+  hash using ScriptApproval, scoped to narration development only.
+- Require that approval, synthesize ordered segments verbatim, assemble
+  narration.wav, measure with FFprobe, and record timing, voice, speed, model
+  provenance, AI-generation labels and paths in narration.json under ignored data/.
+- Reuse identical successful output unless --force; report the 65–90 s fit without
+  truncation; separate the one networked model download from offline inference.
+- CLI: plan, approve, approvals, download-model, sample, generate. See
+  [NARRATION.md](NARRATION.md).
+
+**Phase 3.1 status: implemented.** Verification: **366 tests pass** (342 existing +
+24 narration tests) with warnings treated as errors; all six environment checks
+pass; plain `uv sync --locked` is unchanged in effect. The locked narration extra
+imported cleanly in a throwaway Python 3.12 arm64 venv. No model weights were
+downloaded, no speech was synthesized and no paid calls were made during
+implementation. The owner generates the pilot narration separately. Captions,
+storyboard, assets, rendering and publishing remain Phase 3+/4 plans.

@@ -334,6 +334,13 @@ For Phase 2.9, [CONTENT_PRODUCTION.md](docs/CONTENT_PRODUCTION.md) explains the 
 real supplied-evidence command. Dry-run does not generate content. Explicit live
 selection is a spending decision, not human approval of the resulting script.
 
+For Phase 3.1, [NARRATION.md](docs/NARRATION.md) explains local Kokoro-82M narration:
+`uv sync --locked --extra narration` installs the optional speech dependencies,
+`python -m scripts.narration download-model` fetches open weights once, and
+`plan`/`approve`/`sample`/`generate` then run offline. Narration requires recorded
+owner approval of the exact saved script revision; approval never authorizes
+publication. Outputs and approvals stay under ignored `data/`.
+
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;
 ordinary software should validate data, manage files and workflow state, render

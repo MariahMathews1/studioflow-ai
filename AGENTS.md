@@ -7,9 +7,11 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 2.9 real source preparation and production command.
-  Preserve Phases 1–2.8 and stop after Phase 2.9
-  unless explicitly authorized. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,
+- The current scope is Phase 3.1 local Kokoro narration (docs/NARRATION.md).
+  Preserve Phases 1–2.9 and stop after Phase 3.1 unless explicitly authorized.
+  Narration requires recorded owner approval of the exact saved script revision;
+  approval never authorizes publication. Keep Kokoro optional, offline after the
+  separate model download, and never truncate or rewrite approved text. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,
   docs/RESEARCH_AGENT.md, docs/SCRIPTWRITING_AGENT.md, and docs/FACT_CHECKING_AGENT.md
   for worker boundaries, docs/WORKFLOW_ORCHESTRATION.md for workflow rules, and
   docs/OPENAI_PROVIDER.md before changing the live adapter or spending ledger.

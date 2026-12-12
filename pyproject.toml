@@ -9,6 +9,15 @@ dependencies = [
     "pydantic>=2,<3",
 ]
 
+[project.optional-dependencies]
+# Phase 3.1 local text-to-speech. Optional: offline workflows and the test suite
+# never import Kokoro or PyTorch. Install with: uv sync --locked --extra narration
+narration = [
+    "kokoro>=0.9.4,<0.10",
+    # misaki[en] otherwise tries to pip-install this spaCy model at first use.
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+]
+
 # This is an application workspace, not a distributable library yet.
 # uv locks and synchronizes dependencies without building the application.
 [tool.uv]
