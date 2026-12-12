@@ -99,8 +99,11 @@ Phase 2.7 implements an optional OpenAI Responses adapter and a spending-only
 SQLite ledger: $5/month, $0.50/workflow, 3 attempted generations, and no retries
 by default. This is an allocation inside the total operating budget, not a vendor
 billing limit. No paid request or real credential inspection was performed.
-Future phases may add project/workflow SQLite
-persistence, narration, caption alignment, Remotion, and FFmpeg
+Phase 2.8 adds a persistent SQLite workspace for projects, terminal workflow history,
+completed/partial artifacts, spending references, and inspectable exports. The
+owner separately verified the live connection after Phase 2.7; this persistence
+milestone uses only mocks and isolated data. No real pilot content is approved.
+Future phases may add checkpoint recovery, narration, caption alignment, Remotion, and FFmpeg
 production workflows. FastAPI and React are dashboard candidates. LangGraph,
 PostgreSQL, and Docker require a
 demonstrated need and are deferred.

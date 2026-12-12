@@ -3,8 +3,12 @@
 The optional `OpenAIProvider` implements the existing synchronous `AIProvider`
 protocol using the official Python SDK and Responses API. Mock demonstrations
 remain the default. No paid requests or real credential inspection were performed
-during implementation. Account access, live generation quality, and actual billing
-are deliberately untested until the owner runs the opt-in smoke test.
+during implementation. After Phase 2.7, the owner reported a successful live smoke
+test: gpt-6.1-terra, 71 input / 17 output tokens, "StudioFlow connection OK",
+structured validation successful, reservation settled. Estimated USD was 0.002416;
+locally accounted USD was 0.000156. This owner-reported result verifies that bounded
+connection test, not a full content workflow or generation quality. Phase 2.8 makes
+no live requests and does not inspect or alter that spending history.
 
 ## Installation and secure configuration
 
@@ -235,12 +239,13 @@ same SpendingLedger and budget_workflow_id, then inject them unchanged into
 ContentWorkflow(research_provider, script_provider, review_provider). Reuse one
 budget scope only for that single run; a new intended run needs a new scope. The
 ledger's budget UUID is currently separate from ContentWorkflow's generated run
-UUID; persistence/correlation will be designed in Phase 2.8. Unknown API failures
+UUID; Phase 2.8's [PersistentWorkflowService](PERSISTENCE.md) now saves that explicit
+mapping and validates shared ledger/budget bindings before generation. Unknown API failures
 continue to stop the workflow and preserve upstream artifacts.
 
 Do not execute a complete paid workflow in Phase 2.7. Future live printer research
 must use real, manually supplied evidence; existing synthetic fixtures remain
-offline test data. Live availability, actual model instruction-following, source
+offline test data. Availability was owner-verified for the smoke test; actual model instruction-following, source
 fidelity, originality, factual review, and duration still need owner evaluation.
 Human approval and publication authorization remain explicit separate gates.
 No automatic web retrieval, rewrites, approval execution, media, or publishing exists.

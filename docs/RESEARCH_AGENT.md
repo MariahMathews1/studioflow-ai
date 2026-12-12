@@ -196,3 +196,7 @@ context. Callers must label known synthetic inputs. Uncertainty/conflict remains
 in summary/claim text because ResearchBrief has no per-claim review status. Real
 model adherence remains untested. Human review, later factual checking, and final
 publication approval remain mandatory.
+
+Phase 2.8's [persistent workspace](PERSISTENCE.md) saves this complete result when
+research succeeds, including when a downstream stage fails. It preserves original
+source records/excerpts and simulation labels; storage does not verify evidence.

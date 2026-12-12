@@ -14,6 +14,9 @@ Phase 2.7 adds an explicitly opt-in OpenAI Responses adapter and a persistent
 spending-only ledger; see [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). Existing mock
 execution and worker contracts remain unchanged. No paid request, web research,
 automatic retry, or external orchestration framework was executed/introduced.
+Phase 2.8's [persistent service](PERSISTENCE.md) receives providers from a factory
+with one budget UUID per execution and saves its association with the terminal
+workflow. Provider/agent contracts and accounting remain unchanged.
 
 ## Interface and dependency injection
 

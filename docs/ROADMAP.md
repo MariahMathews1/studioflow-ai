@@ -1,8 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.7 OpenAI integration
-and initial spending safeguards. Paid execution remains a separate owner action.
+implementation. The current assignment stops after Phase 2.8 persistent project
+workspace. No live API execution is authorized during this milestone.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -198,11 +198,11 @@ This checklist defines the gate; it does not claim that future phases are done.
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Real API execution
-and manually supplied real evidence require separate owner action. Phase 2.8 will
-address project/workflow persistence; the Phase 2.7 spending ledger does not save
-artifacts or support resume. Independent verification, automatic revisions,
+and manually supplied real evidence require separate owner action. Phase 2.8 saves
+terminal project/workflow history; neither workspace nor spending storage supports
+interrupted-process resume. Independent verification, automatic revisions,
 approval execution, external frameworks, scheduling, and media production remain
-outside Phase 2.7.
+outside Phase 2.8.
 
 ## Phase 2.7 completion criteria
 
@@ -227,3 +227,37 @@ as errors and offline SDK transport tests. All six environment checks pass
 (Python 3.12.16, Node 22.24.0, npm 10.9.9, Git 2.39.2, FFmpeg/FFprobe 9.1).
 All four existing demonstrations and the new dry-run smoke command pass. Locked
 dependency synchronization succeeds offline. No real credentials were inspected.
+
+After Phase 2.7, the owner reported successful live structured smoke validation:
+gpt-6.1-terra, 71 input / 17 output tokens, settled local cost $0.000156 against
+estimate $0.002416. This verifies that connection test only; its live spending
+history is untouched by Phase 2.8.
+
+## Phase 2.8 completion criteria
+
+- Add a built-in SQLite repository for projects and immutable terminal workflow
+  snapshots, foreign keys, transactions, validated JSON, and schema versioning.
+- Register/get/list projects; save/load/list/latest runs; expose existing composed
+  research/script/fact-check results after restart. Reject conflicting duplicates.
+- Wrap ContentWorkflow without changing its interface; save success, expected
+  failures, and safe unexpected-error partial results without automatic re-execution.
+- Bind provider factories to one shared budget UUID/ledger and persist the mapping;
+  retain the existing spending ledger as sole local accounting authority.
+- Export only available artifacts under ignored data; preserve all provenance and
+  approval gates. Add an offline inspection/registration/export CLI.
+- Demonstrate success, partial failure, close/reopen, and export using isolated
+  synthetic printer data. Do not touch production files or execute live requests.
+- Preserve all 264 existing tests and add persistence/failure/association/export
+  tests; run the full suite, environment verifier, all offline demos, and smoke dry-run.
+- Document behavior/tradeoffs in [PERSISTENCE.md](PERSISTENCE.md). Add no dependency,
+  ORM, migration framework, dashboard, checkpoints, or approval workflow.
+
+**Phase 2.8 status: implemented.** Repository, persistent execution service, explicit
+spending references, CLI, and isolated persistence demonstration are present.
+Verification: **315 tests pass** (264 existing + 51 persistence tests), with warnings
+treated as errors. All six environment checks pass (Python 3.12.16, Node 22.24.0,
+npm 10.9.9, Git 2.39.2, FFmpeg/FFprobe 9.1). All five offline demonstrations,
+workspace inspection/export commands, and the OpenAI smoke dry-run pass with
+network access/live client creation blocked. Locked offline dependency sync passes;
+pyproject.toml and uv.lock are unchanged. No live API requests, credential inspection,
+or production spending-history changes were performed in Phase 2.8.

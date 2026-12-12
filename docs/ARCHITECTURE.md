@@ -30,9 +30,12 @@ Python to coordinate the three workers with injected providers. It returns typed
 state/stage/event records, safe partial failures, timing, and usage provenance;
 see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md). Phase 2.7 adds an opt-in
 OpenAI Responses adapter and spending-only SQLite ledger, described in
-[OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). There is no external workflow framework,
-project/workflow persistence, renderer, dashboard, independent verification, or
-approval execution yet. No paid request was made during implementation.
+[OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). Phase 2.8 adds WorkspaceRepository and
+PersistentWorkflowService with terminal snapshot persistence, spending association,
+CLI inspection, and artifact export; see [PERSISTENCE.md](PERSISTENCE.md). There is
+no external workflow framework, checkpoint recovery, renderer, dashboard, independent
+verification, or approval execution. No paid request was made during implementation;
+the owner separately verified the Phase 2.7 live smoke connection.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -112,15 +115,16 @@ role. Operational failures stop execution and preserve the successful prefix.
   small modules in `studioflow_ai/`; do not create every future abstraction now.
 - **Pydantic contracts (implemented in Phase 2.1):** validate structured research,
   script, review, and approval records. Include schema version, stable IDs,
-  project identity, input references, and report statuses. Run identity and
-  producing-agent execution metadata are deferred until actual workflows exist.
-- **SQLite:** later stores authoritative workflow state, artifact references,
-  approval records, and cost entries. It ships with Python, but no database or
-  schema is created in Phase 1. Phase 2.7 uses a separate, minimal spending ledger
-  for atomic reservations before paid calls; project state remains in memory.
+  project identity, input references, and report statuses. Existing result envelopes
+  carry execution metadata and run identity without duplicating editorial models.
+- **SQLite (implemented through Phase 2.8):** projects and terminal workflow runs
+  live in data/workspace.sqlite3 with validated WorkflowResult JSON snapshots.
+  Foreign keys, transactions, immutable run IDs, and user_version protect storage.
+  Phase 2.7's separate spending ledger remains the accounting authority. Full
+  checkpoints, recovery, and approval execution remain future work.
 - **JSON handoffs:** serialization and validation are implemented through
-  Pydantic; automated handoff execution is deferred. JSON holds readable,
-  versioned content rather than a competing authoritative workflow state store.
+  Pydantic; actual handoffs run through ContentWorkflow. JSON inside SQLite holds
+  versioned snapshots; exported files are inspectable copies, not another authority.
 - **Text provider interface (implemented in Phase 2.2):** a synchronous protocol
   accepts GenerationRequest and returns GenerationResponse. Future consumers
   receive a provider through dependency injection. The offline mock uses queued
@@ -153,10 +157,16 @@ role. Operational failures stop execution and preserve the successful prefix.
   existing typed requests, passes actual worker outputs forward, and checks explicit
   state transitions. It retains one latest composed artifact tree and references
   available upstream results without extra top-level copies. Stage records/events
-  can later support persistence and a dashboard; no resume or storage exists yet.
+  support persistence and a future dashboard; no checkpoint resume exists yet.
   Provider observers preserve response metadata/usage before later content checks
   can fail, without retaining raw responses or prompts. Known actual/simulated
   token subtotals remain separate and unknown usage stays explicit.
+- **Persistent workspace (implemented in Phase 2.8):** WorkspaceRepository owns a
+  SQLite connection and validates snapshots on read/write. PersistentWorkflowService
+  uses a provider factory to bind one budget UUID across a run, then persists the
+  returned result or a safe unexpected-error partial result. Expected failures keep
+  upstream work; storage failures retain an unsaved result without regenerating.
+  CLI registration/inspection and UUID-based JSON export use the same repository.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.
@@ -165,14 +175,16 @@ role. Operational failures stop execution and preserve the successful prefix.
 - **FastAPI / React:** optional future local management dashboard over the same
   application operations, after the command-driven production path works.
 
-## Files and persistence (planned)
+## Files and persistence
 
 Keep code and editorial standards in Git. Keep local state, handoffs, downloaded
-assets, audio, captions, renders, and logs under ignored `data/`. A future layout
-may use `data/runs/<run-id>/` and `data/studioflow.sqlite3`; those files do not exist
-yet. Large assets and generated media never belong in source control.
+assets, audio, captions, renders, and logs under ignored `data/`. Current storage
+uses data/workspace.sqlite3, a separate data/spending.sqlite3, and derived copies
+under data/exports/<project UUID>/<workflow UUID>/. Isolated persistence demos use
+data/demos/persistence/<demo UUID>/. Future media layouts are not implemented.
+Large assets and generated media never belong in source control.
 
-Only spending reservations are durable now (`data/spending.sqlite3` when explicitly
+Spending reservations remain separately durable (`data/spending.sqlite3` when explicitly
 initialized). Decimal USD strings, pricing snapshots, attempted calls, and unknown
 usage survive restarts. No prompts or research content are persisted there.
 Request estimates/reservations complement deterministic orchestration without
@@ -183,9 +195,10 @@ Use stable artifact IDs, schema versions, and provenance records rather than
 depending on model prose. Write artifacts through a temporary file and atomic
 rename; commit related state changes through SQLite transactions. A filesystem
 write and database transaction are not one atomic operation, so persistence work
-must include recovery or reconciliation before treating a step as complete.
-Preserve inputs and error details so failed steps can be inspected and resumed
-without needlessly repeating paid work. Limit retries and reuse validated results.
+needs an explicit authority and recovery policy. SQLite is authoritative; export
+failure does not undo a saved run. Full cross-file recovery, original-request
+archival, and checkpoint resume remain future work. Current snapshots retain
+completed artifacts and safe failures; no automatic retry/re-execution occurs.
 
 ## Review and cost gates (planned)
 

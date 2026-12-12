@@ -222,3 +222,7 @@ Phase 2.7 adds [OpenAIProvider](OPENAI_PROVIDER.md), injected through the unchan
 interface with local spending reservations. No live review was executed. Mocks and
 synthetic verdicts still demonstrate software behavior only; a live provider would
 not expand this worker's evidence-only scope or grant approval.
+
+Phase 2.8's [persistent workspace](PERSISTENCE.md) stores this full review and exact
+upstream script revision as part of the terminal workflow snapshot. Reopening or
+exporting a review does not change its scope, resolve findings, or grant approval.

@@ -26,14 +26,15 @@ class ResearchInputError(ValueError):
         super().__init__("Research input is invalid or lacks supplied supporting excerpts.")
 
 
+ContentCategory = Literal["technology", "science", "computing", "robotics", "engineering"]
+
+
 class ResearchRequest(ContractModel):
     model_config = ConfigDict(hide_input_in_errors=True)
 
     project_id: UUID
     topic: NonEmptyText
-    content_category: Literal[
-        "technology", "science", "computing", "robotics", "engineering"
-    ] | None = None
+    content_category: ContentCategory | None = None
     target_audience: NonEmptyText = "Curious general audience without engineering training"
     target_duration_seconds: Annotated[float, Field(ge=65, le=90, strict=True)] = 75.0
     research_focus: tuple[NonEmptyText, ...] = ()

@@ -3,10 +3,12 @@
 ContentWorkflow coordinates the three specialized workers through one synchronous,
 provider-independent entry point. It uses ordinary Python for ordering, state, timing, usage,
 and failure handling. AI reasoning stays inside the existing workers/providers.
-There are no retries, automatic revisions, scheduling, workflow persistence,
+There are no retries, automatic revisions, scheduling, checkpoint recovery,
 approval execution, or publication actions. Phase 2.7 optionally injects a live
 OpenAI adapter with spending safeguards; all demonstrations remain offline and no
 paid workflow was executed. See [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md).
+Phase 2.8 wraps this unchanged interface with PersistentWorkflowService and saves
+terminal snapshots in a separate SQLite workspace; see [PERSISTENCE.md](PERSISTENCE.md).
 
 ## Interface and responsibilities
 
@@ -175,8 +177,10 @@ trusted. WorkflowResult still has token totals rather than dollar fields. Phase 
 performs pricing/reservations in the OpenAI provider's separate spending ledger.
 Share one ledger and budget_workflow_id among the three injected providers for
 one run, with consistent limits. Its budget UUID is currently separate from the
-orchestrator's run UUID. Pre-envelope failures retain spending reservations even
-when the observer cannot recover usage. Full project persistence remains Phase 2.8.
+orchestrator's run UUID. Phase 2.8 stores that explicit association with each saved
+run and checks provider bindings before generation. Pre-envelope failures retain
+spending reservations even when the observer cannot recover usage. No second cost
+calculation or billing table is added to the workspace.
 
 ## Simulation provenance
 
@@ -216,10 +220,10 @@ enums, and typed records. Conventional code is predictable, testable, and inexpe
 an AI workflow manager would add uncertainty to operational decisions. No external
 orchestration framework is justified now.
 
-The returned stages/events can later feed dashboard monitoring and SQLite-backed
-execution history. Persistence will need atomic artifact writes, transactional
-state, schema migrations, and crash reconciliation; this milestone provides none
-of those guarantees. Scheduling, cancellation, concurrency, retries, checkpoints,
-and resume are also absent. Calling run() again starts a fresh run and consumes
+The returned stages/events now feed Phase 2.8's SQLite execution history and can
+later feed dashboard monitoring. The persistence wrapper stores validated terminal
+snapshots transactionally; it does not checkpoint a running workflow. Scheduling,
+cancellation, concurrency, retries, crash recovery, and resume are absent.
+Calling run() again starts a fresh run and consumes
 the injected providers' next outcomes; it never resumes a partial execution.
 Reconsider a framework only when real branching/recovery requirements justify it.

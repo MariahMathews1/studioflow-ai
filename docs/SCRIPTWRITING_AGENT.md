@@ -208,8 +208,9 @@ same error with fixed safe issue codes; raw research, IDs, and validator message
 are excluded. Existing provider failures propagate unchanged with no retry,
 fallback, repair, or partial-success artifact. No prompts or raw responses are logged.
 
-There is no persistent revision history: matching a requested revision cannot
-prove it is newer or that an ID was never reused. Phase 2.5 adds evidence-limited
+Phase 2.8 persists exact script snapshots per workflow run, but has no global
+revision catalog: matching a requested revision cannot prove it is newer or that
+an artifact ID was never reused across runs. Phase 2.5 adds evidence-limited
 [FactCheckingAgent](FACT_CHECKING_AGENT.md) as a separate worker consuming this
 complete result and its exact research snapshot. It does not rewrite scripts,
 approve publication, or mutate the original unreviewed labels. Run

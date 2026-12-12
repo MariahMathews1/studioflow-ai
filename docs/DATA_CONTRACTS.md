@@ -20,6 +20,11 @@ generation, agent, or workflow contract. API strict-schema projection removes
 defaults/URI format, requires all properties, and closes objects; local Pydantic
 and relationship checks remain authoritative. Spending-only SQLite persistence is
 separate from these in-memory models. See [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md).
+Phase 2.8 adds ProjectRecord metadata and SavedWorkflowRun(result, spending), with
+an optional SpendingAssociation, in storage/contracts.py. The existing WorkflowResult
+JSON and VideoProject aggregate validation reconstruct saved artifacts without
+new artifact definitions. SQLite user_version tracks layout separately from JSON
+schema_version. See [PERSISTENCE.md](PERSISTENCE.md).
 
 ## Why Pydantic?
 
@@ -44,8 +49,9 @@ A Pydantic model is an in-memory contract: it describes fields and validates a
 particular object. It does not save records, run SQL, create foreign keys, or
 provide transactions. A database table provides durable storage with its own
 constraints and query behavior. The future SQLite schema may represent these
-contracts across several tables, but no project/workflow storage schema exists yet.
-The Phase 2.7 spending ledger stores only usage/reservations, not these artifacts.
+contracts across several tables. Phase 2.8 initially stores a complete validated
+WorkflowResult snapshot in a workflow_runs row linked to projects. The Phase 2.7
+spending ledger remains separate and stores only usage/reservations.
 
 `VideoProject` is an aggregate: a collection of related artifacts checked
 together. It can validate an entire project snapshot without storing it.

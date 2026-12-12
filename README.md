@@ -6,10 +6,11 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.7 complete.** Typed contracts, mock providers,
-three specialized workers, an in-memory ContentWorkflow, and an opt-in OpenAI
-Responses adapter with persistent local spending reservations exist. No paid API
-requests were executed during implementation. Workflow persistence, video rendering,
+**Current status: Phases 1 and 2.1–2.8 complete.** Typed contracts, mock providers,
+three specialized workers, ContentWorkflow, an opt-in OpenAI Responses adapter,
+spending safeguards, and a persistent SQLite project workspace exist. The owner
+successfully verified the live connection after Phase 2.7; Phase 2.8 implementation
+and verification are entirely offline. Checkpoint recovery, video rendering,
 dashboard, and publishing remain future work. The first future pilot is
 **“How does a 3D printer know where to move?”**
 
@@ -85,6 +86,8 @@ Phase 2.6 adds deterministic orchestration, safe partial failures, stage/events,
 monotonic timing, and separate actual/simulated/unknown usage aggregation.
 Phase 2.7 adds fake-client/HTTP-transport SDK tests, request mapping, strict schema
 projection, safe SDK errors, persistent Decimal budgets, and smoke-test opt-in.
+Phase 2.8 adds project/run persistence, validated reconstruction, transactional
+failure tests, explicit spending associations, exports, and offline workspace CLI.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -132,6 +135,32 @@ research. --json includes complete artifacts, execution records, events, usage,
 and provenance. All examples are synthetic and unpublishable. See
 [WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md).
 
+Run the isolated persistence demonstration:
+
+```sh
+.venv/bin/python -m scripts.demo_persistence
+```
+
+It saves success and partial failure through the real ContentWorkflow, closes and
+reopens its SQLite connection, validates loaded artifacts, and exports JSON copies.
+Each run gets a fresh directory under data/demos/persistence, separate from real
+workspace and spending history. All demonstrated content is synthetic/unpublishable.
+
+Prepare metadata for the future pilot without generating content or spending:
+
+```sh
+.venv/bin/python -m scripts.workspace create-project --project-id a1000000-0000-4000-8000-000000000001 --topic "How does a 3D printer know where to move?" --category engineering
+.venv/bin/python -m scripts.workspace projects
+.venv/bin/python -m scripts.workspace project a1000000-0000-4000-8000-000000000001
+.venv/bin/python -m scripts.workspace runs a1000000-0000-4000-8000-000000000001
+```
+
+The default workspace is data/workspace.sqlite3; spending stays in the separate
+data/spending.sqlite3. Use --database PATH before a subcommand for another workspace.
+The CLI also supports latest, run [--full], and export using saved UUIDs. See
+[PERSISTENCE.md](docs/PERSISTENCE.md) for exact interfaces, spending mapping,
+duplicate rules, and recovery from storage errors without rerunning agents.
+
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
 the repository in a restricted environment, use
@@ -173,12 +202,15 @@ studioflow-ai/
 │   ├── models.py               Editorial contracts, including narration review
 │   ├── agents/                 Three workers, requests/results, and prompts
 │   ├── workflows/              In-memory orchestration, states, events, usage
+│   ├── storage/                SQLite projects/runs, persistence service, and export
 │   └── providers/              Mock/OpenAI adapters, contracts, parsing, spending ledger
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
 │   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
 │   ├── demo_factchecking.py    Complete and revision-required three-worker demos
 │   ├── demo_workflow.py        Four orchestrated scenarios; summaries or JSON
+│   ├── demo_persistence.py     Isolated save/reopen/export success and partial failure
+│   ├── workspace.py            Project registration, saved-run inspection, export CLI
 │   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
@@ -191,6 +223,7 @@ studioflow-ai/
 │   ├── test_workflow.py            Orchestration, partial failures, events, and usage
 │   ├── test_openai_provider.py     Fake API/SDK mapping, safety, smoke, workflow tests
 │   ├── test_spending.py            Decimal accounting, limits, and restart persistence
+│   ├── test_persistence.py         Workspace, transactions, service, export, and CLI
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -209,6 +242,7 @@ studioflow-ai/
     ├── FACT_CHECKING_AGENT.md  Claim/narration review, coverage, and outcomes
     ├── WORKFLOW_ORCHESTRATION.md  Workflow state, failure handling, events, and usage
     ├── OPENAI_PROVIDER.md      SDK adapter, secure setup, pricing, budgets, smoke command
+    ├── PERSISTENCE.md          Workspace schema, repository, spending mapping, CLI, exports
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -255,6 +289,11 @@ For Phase 2.7, [OPENAI_PROVIDER.md](docs/OPENAI_PROVIDER.md) explains the option
 live adapter and spending-only SQLite ledger. Existing workers/workflow retain
 their interfaces. Real research, live quality evaluation, and paid execution
 remain separate owner actions; synthetic fixtures must never become real sources.
+
+For Phase 2.8, [PERSISTENCE.md](docs/PERSISTENCE.md) explains terminal workflow
+snapshots, safe partial-result storage, and explicit budget associations. Saved
+snapshots preserve existing artifact IDs, revisions, provenance, and unapproved
+status. Persistence and export do not establish factual accuracy or release readiness.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

@@ -9,7 +9,7 @@ from studioflow_ai.providers import MockAIProvider, ProviderTimeoutError
 from studioflow_ai.workflows import ContentWorkflow, WorkflowRequest
 
 
-def make_demo_workflow(scenario: str):
+def make_demo_configuration(scenario: str):
     """Prepare canned inputs; all execution goes through the real orchestrator."""
     fixtures = Path(__file__).resolve().parents[1] / "tests/fixtures"
     project = VideoProject.model_validate_json((fixtures / "synthetic_pilot.json").read_text())
@@ -51,6 +51,11 @@ def make_demo_workflow(scenario: str):
         research_focus=("How are movement instructions prepared?",),
         editorial_angle="Use a clearly fictional route analogy", tone="Curious and approachable",
     )
+    return providers, request
+
+
+def make_demo_workflow(scenario: str):
+    providers, request = make_demo_configuration(scenario)
     return ContentWorkflow(*providers), request
 
 

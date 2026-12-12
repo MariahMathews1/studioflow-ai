@@ -423,3 +423,58 @@ refunds, or ledger reset. Unknown old-month spending remains encumbered. Local l
 are not vendor billing guarantees. Provider instances share a budget UUID for one
 workflow, currently separate from the orchestrator run UUID. Full artifact/workflow
 persistence, correlation, reconciliation, and resume remain Phase 2.8 or later.
+
+## ADR-035 — Store immutable terminal workflow snapshots in a small SQLite workspace
+
+**Status:** Implemented in Phase 2.8.
+
+Use built-in sqlite3 with projects and workflow_runs, foreign keys, parameterized
+SQL, explicit transactions, and PRAGMA user_version=1. Complete WorkflowResult JSON
+retains existing typed composition, revisions, events, usage, provenance, and
+partial artifacts. Revalidate reads/writes with existing Pydantic models and
+VideoProject aggregate rules; denormalized query metadata must match JSON.
+Identical duplicate registration/saves are idempotent; conflicting IDs never
+overwrite history. Whole snapshots keep initial storage simple, at the cost of
+larger JSON and no SQL-level artifact queries/global revision catalog. Unknown
+database versions/layouts fail closed without automatic migration or reset.
+
+## ADR-036 — Wrap ContentWorkflow and keep failed saves distinct from failed generation
+
+**Status:** Implemented in Phase 2.8.
+
+PersistentWorkflowService calls the unchanged workflow once and persists normal
+terminal results, including expected failures. On WorkflowExecutionError, save its
+safe partial result then re-raise the original exception. Never store private debug
+exceptions. A storage failure retains the unsaved run in WorkflowSaveError rather
+than re-executing agents; a simultaneous unexpected workflow error receives that
+safe persistence_error attachment and remains the raised error. No transaction spans
+generation, and no interrupted-process checkpoints/resume are implied by terminal
+snapshot persistence. SQL errors are translated after transaction unwinding so
+private database messages cannot survive in public exception chains.
+
+## ADR-037 — Correlate spending by reference without duplicating accounting
+
+**Status:** Implemented in Phase 2.8.
+
+Keep data/workspace.sqlite3 separate from data/spending.sqlite3. A provider factory
+receives one budget UUID for all three workers; budget-bound providers must use that
+UUID and the service's same ledger object. Save the mapping from content workflow
+UUID to budget UUID and absolute ledger path atomically with the terminal snapshot.
+The ledger remains authoritative with unchanged $5/$0.50/three-call defaults; no
+second billing calculation/table or reassignment of existing smoke reservations.
+This preserves ContentWorkflow's interface and independent provider injection.
+Pre-terminal crashes may leave spending without a saved association; recovery and
+cross-file reconciliation require a later milestone.
+
+## ADR-038 — Export validated private copies and expose an offline inspection CLI
+
+**Status:** Implemented in Phase 2.8.
+
+CLI operations use the same repository, do not generate content, and do not create
+missing databases during inspection. Project registration explicitly initializes
+metadata only. UUID-derived export directories contain full existing result
+envelopes plus a summary and only artifacts that exist. Stage files in a temporary
+directory before rename; accept identical repeat exports and reject edited or
+symlink-redirected copies. SQLite stays authoritative. Preserve synthetic/simulation,
+review, and negative approval/authorization labels; export is not publication.
+Demonstrations always use fresh isolated databases beneath ignored data/demos.
