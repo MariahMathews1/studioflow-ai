@@ -2,7 +2,7 @@
 
 Each phase has an observable completion gate. Plans below do not imply a working
 implementation. The current assignment stops after Phase 2.9 production-command
-preparation. Phases 3.1 (local narration) and 3.2 (StoryboardAgent) are authorized and implemented; see below.
+preparation. Phases 3.1 (local narration), 3.2 (StoryboardAgent) and 3.3 (captions) are authorized and implemented; see below.
 No billable API execution is authorized during implementation.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
@@ -339,3 +339,27 @@ pass. The pilot dry-run passes every identity check and tiles 2,194 frames
 (73.125 s audio). Its estimated maximum request cost is $0.061. No paid request was
 made. The existing narration, workspace and spending ledger were not modified. The
 Remotion renderer, captions, asset production and publishing remain future work.
+
+## Phase 3.3 completion criteria
+
+- Evaluate Whisper base.en against Python 3.12, ARM64 and the Kokoro/PyTorch extra.
+  Add it as an optional, purely additive `captions` extra.
+- Verify the narration manifest, audio hashes, script identity and revision, and
+  the approval.
+- Recognize each measured segment locally with word timestamps and offset by its
+  measured start. Align to the approved script, which stays authoritative, handling
+  punctuation, contractions and technical terms. Report mismatches, low confidence
+  and interpolation.
+- Group words into readable, non-overlapping 3–6-word captions (configurable, at
+  most two lines) within the measured duration. Typed contracts; captions.json and
+  captions.srt with full provenance under ignored data/.
+- Planned caption style inside the storyboard caption safe area. CLI: plan,
+  download-model, generate, show. Download is separate from offline inference. See
+  [CAPTIONS.md](CAPTIONS.md).
+
+**Phase 3.3 status: implemented.** Verification: **403 tests pass** (386 existing +
+17 caption tests) with warnings treated as errors; all six environment checks pass.
+The pilot caption plan passes every identity check. Both extras installed and
+imported in a throwaway venv. No model was downloaded and no audio was transcribed;
+the narration and storyboard were not regenerated. Rendering, publishing and
+frontend remain future work.

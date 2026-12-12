@@ -33,7 +33,9 @@ load a speech model. `en_core_web_sm` is pinned as a locked wheel because misaki
 otherwise try to pip-install it at first use (uv virtual environments have no pip).
 
 > A later plain `uv sync --locked` **removes** the extra. Keep using
-> `uv sync --locked --extra narration` while you produce narration.
+> `uv sync --locked --extra narration` while you produce narration, or
+> `uv sync --locked --extra narration --extra captions` once Phase 3.3 captions are
+> installed ([CAPTIONS.md](CAPTIONS.md)).
 
 ## One-time setup (network)
 

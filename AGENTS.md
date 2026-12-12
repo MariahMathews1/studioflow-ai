@@ -7,9 +7,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 3.2 StoryboardAgent (docs/STORYBOARD_AGENT.md), after
-  Phase 3.1 local Kokoro narration (docs/NARRATION.md). Preserve Phases 1–3.1 and
-  stop after Phase 3.2 unless explicitly authorized. Storyboard timing is
+- The current scope is Phase 3.3 local synchronized captions (docs/CAPTIONS.md),
+  after Phase 3.2 StoryboardAgent (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro
+  narration (docs/NARRATION.md). Preserve Phases 1–3.2 and stop after Phase 3.3
+  unless explicitly authorized. Captions show the approved script verbatim; local
+  Whisper supplies timing only, offline after the separate download, and estimated
+  timing must be labeled, never presented as exact. Storyboard timing is
   deterministic from measured narration; the model never chooses times. Visuals must
   not add unsupported claims. Live storyboard generation is one bounded, zero-retry,
   ledger-reserved request with a traceable execution ID; no renderer exists yet.

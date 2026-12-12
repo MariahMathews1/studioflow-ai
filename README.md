@@ -347,6 +347,12 @@ narration identity and prints frame-exact scene windows offline. `demo` runs the
 provider, and `generate --provider openai --live` makes one bounded, ledger-reserved
 request. Storyboards are unreviewed plans; no renderer exists yet.
 
+For Phase 3.3, [CAPTIONS.md](docs/CAPTIONS.md) explains local synchronized captions:
+`uv sync --locked --extra narration --extra captions`, a one-time
+`python -m scripts.captions download-model`, then offline `plan`/`generate`/`show`.
+Captions use the approved script text with Whisper word timing and are exported as
+captions.json and captions.srt under ignored `data/`.
+
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;
 ordinary software should validate data, manage files and workflow state, render

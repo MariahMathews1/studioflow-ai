@@ -573,3 +573,28 @@ same narration requires `--allow-another`. Results are files under ignored data/
 rather than a new workspace table, which keeps workspace schema v1 unchanged.
 StoryboardAgent lives in studioflow_ai/storyboard/ to avoid a narration → storage →
 workflows → agents import cycle.
+
+## ADR-046 — Whisper base.en for timing only; the approved script is the caption text
+
+**Status:** Implemented in Phase 3.3.
+
+Local `openai-whisper` (MIT code and weights) `base.en` provides word timestamps per
+measured narration segment. It is an optional `captions` extra that adds five
+packages and changes no existing version. Captions always show verbatim
+approved-script tokens. Character-level alignment of normalized text (digits spelled
+out) maps recognized timing onto script words, so splits and merges such as
+G-code/"G code" and XYZ/"X Y Z" align. Unmatched words are interpolated and labeled.
+Mismatches, extra words, low confidence and clamping are reported. `sync_status` is
+`word_level_recognized` only when every word was fully recognized. Forced aligners
+(e.g. WhisperX, MFA) were not added because of their extra dependencies and setup.
+
+## ADR-047 — Verified-cache-only inference and content-addressed caption outputs
+
+**Status:** Implemented in Phase 3.3.
+
+`whisper.load_model` downloads missing models. StudioFlow therefore hashes
+`base.en.pt` against the SHA-256 in the official URL before loading, and refuses
+otherwise. Only `download-model` uses the network. Outputs live under
+`data/captions/.../<narration fingerprint>/<caption fingerprint>/`, written through a
+temporary directory. An intact identical output is reused, an edited one is refused,
+and `--force` supersedes rather than deletes.

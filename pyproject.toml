@@ -17,6 +17,11 @@ narration = [
     # misaki[en] otherwise tries to pip-install this spaCy model at first use.
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
+# Phase 3.3 local word-timed captions (MIT code and weights). Optional and compatible
+# with the narration extra: uv sync --locked --extra narration --extra captions
+captions = [
+    "openai-whisper>=20250625",
+]
 
 # This is an application workspace, not a distributable library yet.
 # uv locks and synchronizes dependencies without building the application.

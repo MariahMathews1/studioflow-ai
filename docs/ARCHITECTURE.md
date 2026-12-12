@@ -190,6 +190,11 @@ role. Operational failures stop execution and preserve the successful prefix.
   segment windows to produce a frame-exact Storyboard. It uses the channel style and
   a planned (not yet rendered) component vocabulary. See
   [STORYBOARD_AGENT.md](STORYBOARD_AGENT.md).
+- **Captions (implemented in Phase 3.3):** studioflow_ai/captions recognizes each
+  verified narration segment with local Whisper base.en word timestamps, aligns them
+  character-by-character to the approved script (which stays authoritative), labels
+  interpolated or mismatched words, and groups words into non-overlapping captions
+  exported as captions.json and captions.srt. See [CAPTIONS.md](CAPTIONS.md).
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.
