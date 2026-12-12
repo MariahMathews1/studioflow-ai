@@ -6,10 +6,11 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 1 complete; Phase 2.1 typed data contracts implemented.**
-No AI integrations, video rendering, database, dashboard, publishing, or spending
-enforcement is implemented. The first
-future pilot is **“How does a 3D printer know where to move?”**
+**Current status: Phases 1, 2.1, and 2.2 complete.** Typed data contracts and an
+offline AI provider interface with deterministic mocks are implemented.
+No live AI integrations, video rendering, database, dashboard, publishing, or
+spending enforcement is implemented. The first future pilot is
+**“How does a 3D printer know where to move?”**
 
 ## Local setup
 
@@ -71,6 +72,8 @@ The Phase 1 smoke test runs the real verifier and imports the local application
 package; additional foundation tests cover missing tools, old Node versions, and
 timeouts. Phase 2.1 tests cover the nine contracts, references, duration rules,
 review statuses, JSON round trips, and revision-specific approval records.
+Phase 2.2 tests cover provider envelopes, deterministic mocks, simulated usage and
+failures, structured parsing, and execution with network entry points blocked.
 
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
@@ -104,12 +107,14 @@ studioflow-ai/
 ├── uv.lock                     Exact dependency versions and artifact hashes
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
-│   └── models.py               Nine typed research/script/review contracts
+│   ├── models.py               Nine typed research/script/review contracts
+│   └── providers/              Generation contracts, protocol, mock, errors, parsing
 ├── scripts/
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
 │   ├── test_models.py          Contract validation and JSON round-trip tests
+│   ├── test_providers.py       Offline providers and structured response tests
 │   └── fixtures/
 │       └── synthetic_pilot.json  Fictional printer pilot data; not verified research
 ├── data/
@@ -120,6 +125,7 @@ studioflow-ai/
     ├── ROADMAP.md              Phase milestones and completion criteria
     ├── DECISIONS.md            Architectural decisions and rationale
     ├── DATA_CONTRACTS.md       Model relationships, validation, and handoff examples
+    ├── AI_PROVIDERS.md         Offline provider interface, mocks, and examples
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -135,6 +141,11 @@ For Phase 2.1, read [DATA_CONTRACTS.md](docs/DATA_CONTRACTS.md). Models describe
 data shapes and relationships; they do not create a database, run agents, verify
 facts, or authorize publication. The committed printer fixture is explicitly
 synthetic, including its fictional review findings and approval record.
+
+For Phase 2.2, read [AI_PROVIDERS.md](docs/AI_PROVIDERS.md). Future consumers can
+receive an `AIProvider` through dependency injection; `MockAIProvider` currently
+returns queued synthetic responses entirely offline. Pydantic parsing checks
+response structure, not factual accuracy. No specialized agents are implemented.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

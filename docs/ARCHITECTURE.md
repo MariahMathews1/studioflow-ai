@@ -10,8 +10,12 @@ Dependencies are declared in pyproject.toml and locked in uv.lock. See
 
 `ResearchBrief` resolves claim-to-source references; `VideoProject` resolves
 relationships across briefs, scripts, reports, and exact script approval
-revisions. These are in-memory data contracts. There is no workflow engine,
-persistent database, AI client, renderer, dashboard, or approval workflow yet.
+revisions. These are in-memory data contracts. Phase 2.2 adds the `AIProvider`
+protocol, generation envelopes, deterministic `MockAIProvider`, provider errors,
+and structured parsing in `studioflow_ai/providers/`. See
+[AI_PROVIDERS.md](AI_PROVIDERS.md) for injection and offline examples.
+There is no workflow engine, persistent database, live AI client, specialized
+agent, renderer, dashboard, or approval workflow yet.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -85,9 +89,14 @@ bypass validation, budget checks, or human approval.
 - **JSON handoffs:** serialization and validation are implemented through
   Pydantic; automated handoff execution is deferred. JSON holds readable,
   versioned content rather than a competing authoritative workflow state store.
-- **Provider adapters:** future text AI, TTS, and caption alignment interfaces.
-  Prefer local options where quality and Apple Silicon resource limits permit.
-  No provider or voice model is selected yet; evaluate licenses and actual cost.
+- **Text provider interface (implemented in Phase 2.2):** a synchronous protocol
+  accepts GenerationRequest and returns GenerationResponse. Future consumers
+  receive a provider through dependency injection. The offline mock uses queued
+  outcomes and explicitly simulated usage. Structured parsing validates against
+  an expected Pydantic contract; project aggregate validation remains separate.
+  Live text adapters, TTS, and caption alignment are deferred. Prefer local
+  options where quality and Apple Silicon resource limits permit. No live
+  provider or voice model is selected; evaluate licenses and actual cost later.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

@@ -179,3 +179,48 @@ ScriptApproval requires the script ID, positive revision, reviewer identity, and
 timezone-aware timestamp. A new revision does not inherit an old approval. These
 records do not authenticate humans, enforce an approval process, or prove facts.
 Synthetic fixture verdicts and approval records are explicitly fictional.
+
+## ADR-017 — Structural text provider interface and offline injection
+
+**Status:** Implemented in Phase 2.2.
+
+Use a synchronous standard-library Protocol with one `generate` method and
+separate Pydantic generation envelopes in `studioflow_ai/providers/`. Structural
+typing permits adapters without base-class inheritance or shared SDK dependencies.
+Future consumers receive an `AIProvider` argument rather than constructing a
+vendor client. An abstract base class offers no needed shared behavior now.
+The tradeoff is no runtime protocol/signature enforcement; validated envelopes
+and behavioral tests define the boundary. Streaming, async, tools, and live
+adapters are deferred. Pydantic remains the only direct runtime dependency.
+
+## ADR-018 — Deterministic mock outcomes and honest usage provenance
+
+**Status:** Implemented in Phase 2.2.
+
+Consume a finite sequence of strings, response envelopes, or provider exceptions.
+Record deep request snapshots, including failed/exhausted calls; exhaustion is
+explicit. Responses always identify the mock and mark content/usage as simulated.
+No prompts are executed, token counts estimated, external services called, or
+retries attempted. Input/output counts may be unknown; compute a total only when
+both are known. Keep the total out of serialized JSON. This supports future
+accounting without claiming that simulation or missing usage represents real
+charges. A ledger and deterministic spending controls remain prerequisites for
+any separately authorized paid integration.
+
+## ADR-019 — Safe provider errors and separate structured parsing
+
+**Status:** Implemented in Phase 2.2.
+
+Provider exceptions have fixed messages; rate limits and timeouts are potentially
+retryable, while authentication, invalid responses, exhaustion, and unclassified
+failures default to permanent. There is no automatic retry policy. Accept an
+optional JSON-compatible schema dictionary in requests, generated from an existing
+Pydantic model. Parse completed response content against the caller's expected
+model, rejecting malformed JSON and validation failures. Preserve error locations
+and type codes, omit input/context/validator messages, redact location names not
+declared in the expected model's schema,
+and retain no raw validation exception chain. The tradeoff is less diagnostic
+detail to avoid exposing untrusted content. No JSON repair, schema dialect
+translation, project lookups, factual verification, or approval workflow is added.
+ResearchBrief local checks still run; cross-artifact checks remain an explicit
+VideoProject validation step.

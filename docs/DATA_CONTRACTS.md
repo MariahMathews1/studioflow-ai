@@ -3,6 +3,9 @@
 Phase 2.1 implements data shapes and validation in `studioflow_ai/models.py`.
 There are no live agents, research requests, database operations, or approval
 workflow. All examples in `tests/fixtures/synthetic_pilot.json` are fictional.
+Phase 2.2 adds offline generation envelopes and parsing without changing these
+contracts; see [AI_PROVIDERS.md](AI_PROVIDERS.md). Parsing a provider's response
+does not replace `VideoProject` aggregate validation or factual verification.
 
 ## Why Pydantic?
 

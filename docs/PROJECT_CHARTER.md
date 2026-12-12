@@ -90,9 +90,11 @@ virtual environment, prerequisite verification, and smoke tests. Development is
 on an Apple Silicon MacBook Air M2; avoid assuming a CUDA GPU or always-on server.
 Prefer serial local work and measure resource usage before adding concurrency.
 
-Future phases may add Pydantic contracts, SQLite persistence, JSON handoffs,
-narration, caption alignment, Remotion, and FFmpeg production workflows. FastAPI
-and React are dashboard candidates. LangGraph, PostgreSQL, and Docker require a
+Phases 2.1 and 2.2 implement Pydantic contracts, JSON validation, and an offline
+provider interface with deterministic mocks. Future phases may add SQLite
+persistence, live providers, narration, caption alignment, Remotion, and FFmpeg
+production workflows. FastAPI and React are dashboard candidates. LangGraph,
+PostgreSQL, and Docker require a
 demonstrated need and are deferred.
 
 Phase 1 excludes live AI integrations, paid calls, video generation, a dashboard,

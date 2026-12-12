@@ -7,9 +7,10 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 2.1 typed research, script, and fact-check contracts.
-  Preserve the Phase 1 foundation and stop after Phase 2.1 unless the user
-  explicitly authorizes further work. Read docs/DATA_CONTRACTS.md for model rules.
+- The current scope is Phase 2.2 offline AI provider interfaces and deterministic
+  mocks. Preserve Phase 1 and Phase 2.1 and stop after Phase 2.2 unless the user
+  explicitly authorizes further work. Read docs/DATA_CONTRACTS.md for model rules
+  and docs/AI_PROVIDERS.md for provider boundaries.
 - First future pilot: “How does a 3D printer know where to move?”
 - Initial output is TikTok only: original faceless educational animation,
   AI narration, animated captions, 9:16, 1080 × 1920, 30 FPS, about 65–90 seconds.
@@ -44,7 +45,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   open-source tools, caching, and fewer paid requests. Do not enable paid services
   without explicit authorization and implemented cost controls.
 - No live AI providers, web search, API integrations, actual agents, databases,
-  orchestration frameworks, media generation, publishing, or dashboard in Phase 2.1.
+  orchestration frameworks, media generation, publishing, or dashboard in Phase 2.2.
 - Never commit credentials, API keys, `.env`, virtual environments, local
   databases, generated video, downloaded media, or large assets. Do not print
   secrets in logs. Keep local workflow outputs under ignored `data/`.

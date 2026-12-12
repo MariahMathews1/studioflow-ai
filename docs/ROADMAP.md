@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.1 data contracts.
+implementation. The current assignment stops after Phase 2.2 offline providers.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -11,6 +11,12 @@ documented Node 22 PATH. These foundation checks remain part of the full suite.
 validation, synthetic pilot fixtures, JSON handoffs, and focused unit tests are
 present. Real research, scriptwriting, fact checking, and approval execution
 remain unimplemented; Phase 2 as a whole is not complete.
+
+**Phase 2.2 status: complete.** Provider protocol, validated generation envelopes,
+deterministic offline mock, safe errors, usage reporting, and structured response
+parsing are implemented. The full suite passes 69 tests (38 existing, 31 provider
+tests), and environment verification passes all six checks. No live integration,
+paid request, specialized agent, or real pilot research is implemented.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -67,10 +73,25 @@ This checklist defines the gate; it does not claim that future phases are done.
 - Run all Phase 1 and Phase 2.1 tests. Explain the contracts in
   [DATA_CONTRACTS.md](DATA_CONTRACTS.md) and record the decisions.
 
+## Phase 2.2 completion criteria
+
+- Define a provider-independent synchronous interface with dependency injection.
+- Validate GenerationRequest, GenerationResponse, and TokenUsage with Pydantic.
+- Represent unavailable usage honestly and label mock responses/counts simulated.
+- Implement configurable sequential mock outcomes, isolated request history,
+  exhaustion, and simulated failures without network access.
+- Classify safe provider exceptions as potentially retryable or permanent;
+  implement no automatic retries.
+- Parse structured JSON against existing contracts; reject malformed/schema-invalid
+  responses and keep aggregate validation and factual verification separate.
+- Test all provider behavior and existing contracts; run environment verification.
+- Document architecture, examples, limitations, and future adapter requirements
+  in [AI_PROVIDERS.md](AI_PROVIDERS.md). Add no dependencies or live integrations.
+
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Select any future
 provider separately, retain human review, and meet cost controls before paid
 requests. No live research, agents, approval workflow, or media production is
-authorized by Phase 2.1.
+authorized by Phase 2.2.
