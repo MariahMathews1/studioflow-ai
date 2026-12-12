@@ -28,9 +28,11 @@ the three-worker demo; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
 Phase 2.6 adds ContentWorkflow in `studioflow_ai/workflows/`, using conventional
 Python to coordinate the three workers with injected providers. It returns typed
 state/stage/event records, safe partial failures, timing, and usage provenance;
-see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md). There is no external
-workflow framework, persistent database, live AI client, renderer, dashboard,
-independent verification, or approval execution yet.
+see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md). Phase 2.7 adds an opt-in
+OpenAI Responses adapter and spending-only SQLite ledger, described in
+[OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). There is no external workflow framework,
+project/workflow persistence, renderer, dashboard, independent verification, or
+approval execution yet. No paid request was made during implementation.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -114,7 +116,8 @@ role. Operational failures stop execution and preserve the successful prefix.
   producing-agent execution metadata are deferred until actual workflows exist.
 - **SQLite:** later stores authoritative workflow state, artifact references,
   approval records, and cost entries. It ships with Python, but no database or
-  schema is created in Phase 1. Use migrations when persistence is introduced.
+  schema is created in Phase 1. Phase 2.7 uses a separate, minimal spending ledger
+  for atomic reservations before paid calls; project state remains in memory.
 - **JSON handoffs:** serialization and validation are implemented through
   Pydantic; automated handoff execution is deferred. JSON holds readable,
   versioned content rather than a competing authoritative workflow state store.
@@ -123,9 +126,10 @@ role. Operational failures stop execution and preserve the successful prefix.
   receive a provider through dependency injection. The offline mock uses queued
   outcomes and explicitly simulated usage. Structured parsing validates against
   an expected Pydantic contract; project aggregate validation remains separate.
-  Live text adapters, TTS, and caption alignment are deferred. Prefer local
-  options where quality and Apple Silicon resource limits permit. No live
-  provider or voice model is selected; evaluate licenses and actual cost later.
+  Phase 2.7 implements OpenAIProvider with official SDK/Responses, bounded output,
+  disabled retries, schema projection, and safe usage/error mapping. The caller
+  explicitly opts in and shares a persistent budget scope across workers. Mock
+  behavior is unchanged; no live request was executed. TTS/alignment remain deferred.
 - **Research worker (implemented in Phase 2.3):** ResearchRequest distinguishes
   provenance metadata from excerpt evidence. Persistent system instructions are
   a Python constant; task/source material is separate JSON data. ResearchResult
@@ -167,6 +171,13 @@ Keep code and editorial standards in Git. Keep local state, handoffs, downloaded
 assets, audio, captions, renders, and logs under ignored `data/`. A future layout
 may use `data/runs/<run-id>/` and `data/studioflow.sqlite3`; those files do not exist
 yet. Large assets and generated media never belong in source control.
+
+Only spending reservations are durable now (`data/spending.sqlite3` when explicitly
+initialized). Decimal USD strings, pricing snapshots, attempted calls, and unknown
+usage survive restarts. No prompts or research content are persisted there.
+Request estimates/reservations complement deterministic orchestration without
+changing workers or granting editorial approval. They cannot guarantee a vendor
+billing ceiling; schema validity and real-provider provenance cannot prove truth.
 
 Use stable artifact IDs, schema versions, and provenance records rather than
 depending on model prose. Write artifacts through a temporary file and atomic

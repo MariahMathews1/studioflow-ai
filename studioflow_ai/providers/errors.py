@@ -42,3 +42,33 @@ class InvalidResponseError(ProviderError):
 
 class MockResponsesExhaustedError(ProviderError):
     message = "No configured mock responses remain."
+
+
+class ProviderConfigurationError(ProviderError):
+    message = "Provider configuration or request parameters are unsupported."
+
+
+class RequestRejectedError(ProviderError):
+    message = "Provider rejected the request."
+
+
+class InsufficientQuotaError(ProviderError):
+    message = "Provider quota is unavailable."
+
+
+class ProviderConnectionError(ProviderError):
+    retryable = True
+    message = "Provider connection failed; remote usage may be unknown."
+
+
+class ProviderServiceError(ProviderError):
+    retryable = True
+    message = "Provider service is temporarily unavailable."
+
+
+class BudgetExceededError(ProviderError):
+    message = "Local spending allowance or generation call limit would be exceeded."
+
+
+class SpendingLedgerError(ProviderError):
+    message = "Local spending records are unavailable or inconsistent; generation is blocked."

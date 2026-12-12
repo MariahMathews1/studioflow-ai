@@ -10,7 +10,8 @@ persist state, or approve publication.
 `studioflow_ai/agents/research.py` defines `ResearchAgent`, `ResearchRequest`,
 `ResearchResult`, and the safe `ResearchInputError`. The package exports them from
 `studioflow_ai.agents`. There is no generic agent superclass or orchestration
-engine. Pydantic remains the only direct dependency; the lockfile is unchanged.
+engine. Phase 2.3 added no dependency beyond existing Pydantic. Phase 2.7 adds
+the optional official SDK adapter without changing this worker's contracts.
 
 ```text
 ResearchRequest (topic + authoritative Source records + excerpts)
@@ -180,11 +181,13 @@ It cannot supply independent verification or replace human editorial review.
 Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) now coordinates the workers
 through one entry point and preserves research even if a later stage fails.
 
-A separately authorized live adapter would implement AIProvider, report real
-usage, and translate or explicitly reject unsupported schema/settings. Source
+Phase 2.7's [OpenAIProvider](OPENAI_PROVIDER.md) implements AIProvider, reports real
+usage when available, and translates or rejects unsupported schema/settings. Source
 retrieval is a separate future ingestion integration with provenance and rights
-review. Cost controls and explicit authorization must precede paid calls. No
-retrieval, credentials, SDK, provider selection, or live requests are included now.
+review. Cost controls and explicit owner authorization precede paid execution.
+Existing research demonstrations remain offline; no real research or API request
+was executed while implementing the adapter. Use real manually supplied evidence
+for any later live run, never these synthetic fixtures.
 
 These checks prevent invented source records, not invented interpretations. They
 cannot prove excerpt authenticity, relevance, reliability, independence, or actual

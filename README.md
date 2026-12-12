@@ -6,17 +6,18 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.6 complete.** Typed contracts, offline
-providers, three specialized workers, and an in-memory ContentWorkflow exist.
-No live AI integrations, video rendering, database, dashboard, publishing, or
-spending enforcement is implemented. The first future pilot is
+**Current status: Phases 1 and 2.1–2.7 complete.** Typed contracts, mock providers,
+three specialized workers, an in-memory ContentWorkflow, and an opt-in OpenAI
+Responses adapter with persistent local spending reservations exist. No paid API
+requests were executed during implementation. Workflow persistence, video rendering,
+dashboard, and publishing remain future work. The first future pilot is
 **“How does a 3D printer know where to move?”**
 
 ## Local setup
 
-Run these commands from the repository root. **Pydantic v2** is the only direct
-Python runtime dependency; it is used for typed data validation and JSON handoffs.
-No credentials or paid API calls are needed. Install the dependency versions
+Run these commands from the repository root. **Pydantic v2** validates typed JSON
+handoffs; the **official OpenAI SDK** supports the separately opt-in live adapter.
+No credentials or paid calls are needed for setup, tests, or offline demos. Install the versions
 recorded in `uv.lock` using the existing `uv` tool.
 
 Prerequisites:
@@ -82,6 +83,8 @@ Phase 2.5 adds evidence-limited factual review, narration findings for uncited
 assertions, explicit coverage, deterministic outcomes, and a three-worker demo.
 Phase 2.6 adds deterministic orchestration, safe partial failures, stage/events,
 monotonic timing, and separate actual/simulated/unknown usage aggregation.
+Phase 2.7 adds fake-client/HTTP-transport SDK tests, request mapping, strict schema
+projection, safe SDK errors, persistent Decimal budgets, and smoke-test opt-in.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -140,11 +143,17 @@ No `npm install` or application package build step is needed. Run commands from
 the repository root so Python can find the local application and scripts. The
 flat package layout remains sufficient; packaging can be added when needed.
 
-`.env.example` documents planned configuration only. The application does not
-load `.env`.
-When configuration is implemented, copy the template to `.env` and keep secrets
-out of Git. Budget settings will need real accounting and enforcement before
-paid providers can be enabled.
+The OpenAI smoke command defaults to a dry-run with no key access or network:
+
+```sh
+.venv/bin/python -m scripts.smoke_openai
+```
+
+See [OPENAI_PROVIDER.md](docs/OPENAI_PROVIDER.md) for private API-key entry,
+verified model/pricing, $5 monthly / $0.50 workflow / 3-call local safeguards, and
+the explicitly billable `--provider openai --live` command. Run that command only
+after approving the expense. Local reservations are not vendor billing caps.
+`.env.example` documents supported smoke settings; `.env` is not loaded automatically.
 
 ## Repository map
 
@@ -153,23 +162,24 @@ studioflow-ai/
 ├── AGENTS.md                   Shared coding assistant instructions
 ├── CLAUDE.md                   Claude Code entry point for those instructions
 ├── README.md                   Setup, verification, and project orientation
-├── .env.example                Future local configuration template
+├── .env.example                Credential placeholder and local budget settings
 ├── .gitignore                  Secrets, environments, state, and media exclusions
 ├── .nvmrc                      Node major version selection
 ├── .python-version             Python minor version selection
-├── pyproject.toml              Application metadata and Pydantic dependency
+├── pyproject.toml              Application metadata and direct dependencies
 ├── uv.lock                     Exact dependency versions and artifact hashes
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
 │   ├── models.py               Editorial contracts, including narration review
 │   ├── agents/                 Three workers, requests/results, and prompts
 │   ├── workflows/              In-memory orchestration, states, events, usage
-│   └── providers/              Generation contracts, protocol, mock, errors, parsing
+│   └── providers/              Mock/OpenAI adapters, contracts, parsing, spending ledger
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
 │   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
 │   ├── demo_factchecking.py    Complete and revision-required three-worker demos
 │   ├── demo_workflow.py        Four orchestrated scenarios; summaries or JSON
+│   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
@@ -179,6 +189,8 @@ studioflow-ai/
 │   ├── test_scriptwriting_agent.py  Scriptwriting, handoff, timing, and provenance
 │   ├── test_factchecking_agent.py   Evidence review, coverage, policy, and offline demo
 │   ├── test_workflow.py            Orchestration, partial failures, events, and usage
+│   ├── test_openai_provider.py     Fake API/SDK mapping, safety, smoke, workflow tests
+│   ├── test_spending.py            Decimal accounting, limits, and restart persistence
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -196,6 +208,7 @@ studioflow-ai/
     ├── SCRIPTWRITING_AGENT.md  Scriptwriting, handoffs, and narration timing
     ├── FACT_CHECKING_AGENT.md  Claim/narration review, coverage, and outcomes
     ├── WORKFLOW_ORCHESTRATION.md  Workflow state, failure handling, events, and usage
+    ├── OPENAI_PROVIDER.md      SDK adapter, secure setup, pricing, budgets, smoke command
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -231,12 +244,17 @@ For Phase 2.5, [FACT_CHECKING_AGENT.md](docs/FACT_CHECKING_AGENT.md) explains
 the third worker. It separates research support from narration fidelity and checks
 declared coverage against the exact script revision. The combined result, not the
 inner research report status alone, determines whether revision or more review
-is needed. No retrieval integration, live provider, or approval workflow exists.
+is needed. No retrieval integration or approval workflow exists.
 
 For Phase 2.6, [WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md) explains
 the single pipeline entry point. Results retain completed work after a failure
 and expose the next action. A complete nonblocking review ends at awaiting human
 review; duration warnings and publication authorization remain separate concerns.
+
+For Phase 2.7, [OPENAI_PROVIDER.md](docs/OPENAI_PROVIDER.md) explains the optional
+live adapter and spending-only SQLite ledger. Existing workers/workflow retain
+their interfaces. Real research, live quality evaluation, and paid execution
+remain separate owner actions; synthetic fixtures must never become real sources.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

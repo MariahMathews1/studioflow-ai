@@ -380,3 +380,46 @@ combined misleading total or dollar calculation. UTC wall time labels events;
 monotonic time measures elapsed durations. A small clock protocol enables tests.
 Persistent history, event streaming, scheduling, retries, and budget enforcement
 remain future work.
+
+## ADR-032 — Use the official synchronous Responses client behind AIProvider
+
+**Status:** Implemented in Phase 2.7.
+
+OpenAIProvider implements the unchanged Protocol; workers and ContentWorkflow
+need no vendor logic. The official SDK is justified by the current integration
+and locked to 2.54.0 (compatible range >=2.54,<3). Inject compatible fake clients
+or an in-memory HTTP transport for all tests. Explicit live selection precedes
+key access. Default model is gpt-6.1-terra, reasoning effort none; other models need
+verified pricing and capability records. Unsupported temperature/effort settings
+fail before calling. Use zero retries, bounded output, timeout, store=false,
+no tools/background, default tier, and explicit cache mode without breakpoints to
+avoid cache-write charges. No billable requests are part of this implementation.
+
+## ADR-033 — Project strict schemas at the adapter boundary
+
+**Status:** Implemented in Phase 2.7.
+
+The API requires all object properties and closed objects; remove defaults,
+convert const to enum, and remove only unsupported URI format. Preserve original
+nullability and supported constraints. Reject unsupported constructs rather than
+silently erasing them. Shared models, source grounding, coverage, revision checks,
+and local parser stay authoritative. Completed raw JSON reaches the existing
+observer/parser, preserving reported usage on later validation failure. Refused
+and incomplete responses use existing non-success statuses; invalid envelopes
+may have ledger usage without exposing stage metadata through this interface.
+
+## ADR-034 — Persist spending reservations before any live generation
+
+**Status:** Implemented in Phase 2.7.
+
+A spending-only SQLite file uses atomic check-and-reserve transactions, Decimal
+USD strings, stored pricing snapshots/source/date, and per-run attempted-call counts.
+Defaults are $5/month, $0.50/run, 3 calls, 0 retries. Estimate serialized UTF-8 bytes
+plus protocol headroom and bounded output. Disable caching/extras and restrict input
+size for the verified standard Terra $1/$5 per-million rates (2026-12-11). Settle
+complete known usage; retain conservative exposure for missing usage/errors/crashes.
+Record overruns rather than hiding them. No secret/prompt/content storage, automatic
+refunds, or ledger reset. Unknown old-month spending remains encumbered. Local limits
+are not vendor billing guarantees. Provider instances share a budget UUID for one
+workflow, currently separate from the orchestrator run UUID. Full artifact/workflow
+persistence, correlation, reconciliation, and resume remain Phase 2.8 or later.

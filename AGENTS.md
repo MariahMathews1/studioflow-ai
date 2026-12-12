@@ -7,11 +7,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 2.6 deterministic in-memory workflow orchestration.
-  Preserve Phases 1–2.5 and stop after Phase 2.6
+- The current scope is Phase 2.7 OpenAI adapter and local spending safeguards.
+  Preserve Phases 1–2.6 and stop after Phase 2.7
   unless explicitly authorized. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,
   docs/RESEARCH_AGENT.md, docs/SCRIPTWRITING_AGENT.md, and docs/FACT_CHECKING_AGENT.md
-  for worker boundaries and docs/WORKFLOW_ORCHESTRATION.md for workflow rules.
+  for worker boundaries, docs/WORKFLOW_ORCHESTRATION.md for workflow rules, and
+  docs/OPENAI_PROVIDER.md before changing the live adapter or spending ledger.
 - First future pilot: “How does a 3D printer know where to move?”
 - Initial output is TikTok only: original faceless educational animation,
   AI narration, animated captions, 9:16, 1080 × 1920, 30 FPS, about 65–90 seconds.
@@ -23,8 +24,8 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   repositories or global developer settings as part of routine project work.
 - Use Python 3.12. Use Node 22 when JavaScript tooling is introduced. Prefer the
   standard library; justify dependencies by a current requirement.
-- Pydantic v2 is the only direct runtime dependency. Use `uv sync --locked` to
-  synchronize the existing `.venv`; commit pyproject.toml and uv.lock together
+- Pydantic v2 and the official OpenAI SDK are direct runtime dependencies. Use
+  `uv sync --locked` to synchronize `.venv`; commit pyproject.toml and uv.lock together
   for dependency changes. Keep standard-library unittest for tests.
 - Validate JSON handoffs through Pydantic. Validate a VideoProject aggregate for
   references between artifacts; standalone scripts and reports cannot resolve
@@ -45,10 +46,14 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 - Keep total monthly operating spend strictly below $50 USD. Favor local work,
   open-source tools, caching, and fewer paid requests. Do not enable paid services
   without explicit authorization and implemented cost controls.
-- No live AI providers, web search, API integrations, independent verification, approval
-  execution, databases, external orchestration frameworks, media generation,
-  publishing, or dashboard in Phase 2.6. No retries, checkpoint resume, scheduling,
-  provider fallbacks, automatic revisions, dollar accounting, or paid generation.
+- Phase 2.7 implements an opt-in OpenAI Responses adapter and a spending-only
+  SQLite ledger. Do not execute paid requests or inspect/configure real credentials
+  during implementation. Mock demos/tests remain offline. Real execution requires
+  separate owner authorization, explicit live selection, known pricing, bounded
+  output, and a persistent shared budget scope. Never bypass a reservation or
+  reset uncertain spending. No web retrieval, independent verification, approval
+  execution, workflow persistence, external orchestration frameworks, media,
+  publishing, dashboard, retries, resume, scheduling, fallbacks, or auto-rewrites.
 - Never commit credentials, API keys, `.env`, virtual environments, local
   databases, generated video, downloaded media, or large assets. Do not print
   secrets in logs. Keep local workflow outputs under ignored `data/`.

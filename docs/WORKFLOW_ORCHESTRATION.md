@@ -1,10 +1,12 @@
 # Workflow orchestration — Phase 2.6
 
 ContentWorkflow coordinates the three specialized workers through one synchronous,
-offline entry point. It uses ordinary Python for ordering, state, timing, usage,
+provider-independent entry point. It uses ordinary Python for ordering, state, timing, usage,
 and failure handling. AI reasoning stays inside the existing workers/providers.
-There are no retries, automatic revisions, scheduling, persistence, live providers,
-paid calls, approval execution, or publication actions.
+There are no retries, automatic revisions, scheduling, workflow persistence,
+approval execution, or publication actions. Phase 2.7 optionally injects a live
+OpenAI adapter with spending safeguards; all demonstrations remain offline and no
+paid workflow was executed. See [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md).
 
 ## Interface and responsibilities
 
@@ -169,8 +171,12 @@ unknown_output_stages. Skipped stages do not contribute counts or unknowns.
 If the provider raises before returning a valid response, provider/model/usage
 cannot be inferred from the current interface. unknown_origin_stages records that
 limitation. Missing counts do not mean free requests. Invalid metadata is not
-trusted. There is no dollar calculation, price lookup, reservation, or budget
-enforcement. These remain prerequisites before separately authorized paid work.
+trusted. WorkflowResult still has token totals rather than dollar fields. Phase 2.7
+performs pricing/reservations in the OpenAI provider's separate spending ledger.
+Share one ledger and budget_workflow_id among the three injected providers for
+one run, with consistent limits. Its budget UUID is currently separate from the
+orchestrator's run UUID. Pre-envelope failures retain spending reservations even
+when the observer cannot recover usage. Full project persistence remains Phase 2.8.
 
 ## Simulation provenance
 

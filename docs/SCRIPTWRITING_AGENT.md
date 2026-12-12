@@ -9,8 +9,9 @@ execution is implemented. Nothing is fact-checked, approved, voiced, or publishe
 
 `studioflow_ai/agents/scriptwriting.py` defines ScriptwritingAgent,
 ScriptwritingRequest, ScriptwritingResult, and safe ScriptwritingInputError.
-They are exported by `studioflow_ai.agents`. Pydantic remains the only direct
-dependency; shared editorial/provider models and uv.lock are unchanged.
+They are exported by `studioflow_ai.agents`. Phase 2.4 added no dependency beyond
+existing Pydantic and left shared models unchanged. Phase 2.7 adds the optional
+[OpenAIProvider](OPENAI_PROVIDER.md) SDK without changing this worker.
 
 ```text
 ResearchAgent -> ResearchResult
@@ -213,8 +214,8 @@ prove it is newer or that an ID was never reused. Phase 2.5 adds evidence-limite
 complete result and its exact research snapshot. It does not rewrite scripts,
 approve publication, or mutate the original unreviewed labels. Run
 `.venv/bin/python -m scripts.demo_factchecking` for the three-worker handoff.
-No live provider, approval policy, general orchestration, database, TTS, rendering,
-dashboard, publishing, or paid generation is implemented.
+The scriptwriting demonstration uses no live provider or paid generation. There is
+no approval execution, project database, TTS, rendering, dashboard, or publishing.
 
 Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) provides fixed in-memory
 coordination and retains this result on downstream failures. Existing duration

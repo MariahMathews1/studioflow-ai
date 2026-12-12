@@ -1,4 +1,4 @@
-# AI providers — Phase 2.2
+# AI providers — Phases 2.2 and 2.7
 
 Phase 2.2 implements an offline language-model interface, deterministic mock,
 generation envelopes, safe provider exceptions, and structured response parsing
@@ -10,8 +10,10 @@ Phase 2.5's [FactCheckingAgent](FACT_CHECKING_AGENT.md) uses the same one-call
 interface and parser with ScriptFactCheckReport schema information.
 Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) accepts a provider per
 worker, allowing independent choices while retaining the same interfaces.
-No live client, credentials, paid calls, web research, retries, cost ledger, or
-general-purpose orchestration is implemented.
+Phase 2.7 adds an explicitly opt-in OpenAI Responses adapter and a persistent
+spending-only ledger; see [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). Existing mock
+execution and worker contracts remain unchanged. No paid request, web research,
+automatic retry, or external orchestration framework was executed/introduced.
 
 ## Interface and dependency injection
 
@@ -167,12 +169,13 @@ interface, so those remain unknown. Workflow summaries aggregate each executed
 stage once, keep known actual/simulated counts separate, and exclude skipped work.
 Observers do not retain raw prompts or response content or change provider behavior.
 
-Future accounting can combine actual input/output counts with verified rates for
+The OpenAI adapter combines actual input/output counts with verified rates for
 the provider and model, which may price input and output differently. Simulated
 counts must never become real charges; unavailable usage must never imply a free
-request. Token reporting alone is not a cost estimate, ledger, reservation, or
-budget guard. Provider failures can still incur charges. All paid use remains
-blocked by project policy until separately authorized cost controls exist.
+request. Token reporting alone is not a budget guard. Phase 2.7 separately reserves
+estimated spending and settles known usage in SQLite; provider failures can still
+incur charges and retain their reservations. Paid execution requires explicit owner
+authorization and the opt-in live path, never an automatic switch from a mock.
 
 ## Errors and retry classification
 
@@ -256,20 +259,27 @@ and [CONTENT_GUIDELINES.md](CONTENT_GUIDELINES.md).
 
 ## Future integrations and limitations
 
-A separately authorized live adapter should implement the same `generate` method,
-translate generic settings/schema into supported vendor parameters, validate the
-response envelope, map finish reasons and errors, and report actual usage or
-`None`. Its `model` must identify the model used, and `is_simulated` must be false.
-Consumers continue to receive an `AIProvider` through dependency injection. No
-adapter, SDK, credential loading, pricing, or provider selection is included now.
+OpenAIProvider implements the same `generate` method, translates supported generic
+parameters/schema, maps safe errors and response statuses, and reports actual usage
+or unknown components. Consumers receive it through unchanged dependency injection.
+Its reported model comes from the API; is_simulated is false. Synthetic/upstream
+simulation labels remain the workers' responsibility and cannot be erased.
+
+The adapter adds fixed-message ProviderConfigurationError, RequestRejectedError,
+InsufficientQuotaError, ProviderConnectionError, ProviderServiceError,
+BudgetExceededError, and SpendingLedgerError. Connection/service failures are
+potentially retryable; all other new errors require correction. No retry occurs.
+Existing workflow classification treats these as ProviderError, preserving safe
+generic operational failure behavior and the advisory retryable flag.
 
 The current interface supports one synchronous text response, not streaming,
 async calls, conversations, tools, multimodal output, batches, or concurrency.
 Mock history is unbounded, in-memory, and intended for small serial tests. There
-is no persistent audit trail, caching, tokenizer, retry engine, pricing,
-budget enforcement, live research, or publishing integration. Error
-classification and completion statuses may need careful extension for future
-providers. Phase 2.2 ends here.
+is no persistent project audit trail, tokenizer, retry engine, automatic source
+retrieval, or publishing integration. The small spending ledger is separate from
+workflow persistence. OpenAI's API-only schema projection does not change local
+models or parsing. Completion statuses coarsen vendor-specific incomplete reasons;
+see the adapter documentation for limits, verified rates, and exact smoke commands.
 
 `tests/test_providers.py` covers envelopes, unknown/invalid usage, deterministic
 queues, isolated request history, failures, exhaustion, retry classification,

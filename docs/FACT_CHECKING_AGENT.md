@@ -217,3 +217,8 @@ outcomes into awaiting_human_review, revision_required, or review_incomplete.
 Provider/input failures instead end the workflow as failed with prior artifacts
 preserved. Every finding/correction remains in the original result. Completion
 does not clear duration warnings or grant human approval/publication authorization.
+
+Phase 2.7 adds [OpenAIProvider](OPENAI_PROVIDER.md), injected through the unchanged
+interface with local spending reservations. No live review was executed. Mocks and
+synthetic verdicts still demonstrate software behavior only; a live provider would
+not expand this worker's evidence-only scope or grant approval.

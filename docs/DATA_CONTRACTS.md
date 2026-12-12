@@ -1,7 +1,7 @@
 # Agent data contracts — Phase 2.1
 
 Phase 2.1 implements data shapes and validation in `studioflow_ai/models.py`.
-There are no live model requests, database operations, or approval workflow.
+These editorial models perform no network/database operations or approval workflow.
 All examples in `tests/fixtures/synthetic_pilot.json` are fictional.
 Phase 2.2 adds offline generation envelopes and parsing without changing these
 contracts; see [AI_PROVIDERS.md](AI_PROVIDERS.md). Parsing a provider's response
@@ -14,6 +14,12 @@ Phase 2.5 adds a composed ScriptFactCheckReport and narration review models, plu
 FactCheckingRequest/Result; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
 Phase 2.6 adds separate workflow contracts in workflows/contracts.py without
 changing the editorial models; see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md).
+Phase 2.7 adds provider-local OpenAISettings, OpenAIModelPolicy, ModelPricing,
+BudgetLimits, RequestEstimate, and SpendingRecord without modifying any editorial,
+generation, agent, or workflow contract. API strict-schema projection removes
+defaults/URI format, requires all properties, and closes objects; local Pydantic
+and relationship checks remain authoritative. Spending-only SQLite persistence is
+separate from these in-memory models. See [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md).
 
 ## Why Pydantic?
 
@@ -38,7 +44,8 @@ A Pydantic model is an in-memory contract: it describes fields and validates a
 particular object. It does not save records, run SQL, create foreign keys, or
 provide transactions. A database table provides durable storage with its own
 constraints and query behavior. The future SQLite schema may represent these
-contracts across several tables, but no schema or database exists yet.
+contracts across several tables, but no project/workflow storage schema exists yet.
+The Phase 2.7 spending ledger stores only usage/reservations, not these artifacts.
 
 `VideoProject` is an aggregate: a collection of related artifacts checked
 together. It can validate an entire project snapshot without storing it.

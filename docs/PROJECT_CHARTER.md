@@ -95,8 +95,12 @@ workers, and deterministic in-memory orchestration with partial results, events,
 usage provenance, and synthetic demonstrations.
 Factual review is limited to supplied evidence and demonstrated with canned
 verdicts. No real pilot content has been independently verified or approved.
-Future phases may add SQLite
-persistence, live providers, narration, caption alignment, Remotion, and FFmpeg
+Phase 2.7 implements an optional OpenAI Responses adapter and a spending-only
+SQLite ledger: $5/month, $0.50/workflow, 3 attempted generations, and no retries
+by default. This is an allocation inside the total operating budget, not a vendor
+billing limit. No paid request or real credential inspection was performed.
+Future phases may add project/workflow SQLite
+persistence, narration, caption alignment, Remotion, and FFmpeg
 production workflows. FastAPI and React are dashboard candidates. LangGraph,
 PostgreSQL, and Docker require a
 demonstrated need and are deferred.

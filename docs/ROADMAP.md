@@ -1,7 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.6 in-memory orchestration.
+implementation. The current assignment stops after Phase 2.7 OpenAI integration
+and initial spending safeguards. Paid execution remains a separate owner action.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -196,8 +197,33 @@ This checklist defines the gate; it does not claim that future phases are done.
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
-claim review for **“How does a 3D printer know where to move?”** Select any future
-provider separately, retain human review, and meet cost controls before paid
-requests. No live providers/research, independent verification, automatic revision,
-approval execution, external orchestration frameworks, persistence, scheduling,
-or media production is authorized by Phase 2.6.
+claim review for **“How does a 3D printer know where to move?”** Real API execution
+and manually supplied real evidence require separate owner action. Phase 2.8 will
+address project/workflow persistence; the Phase 2.7 spending ledger does not save
+artifacts or support resume. Independent verification, automatic revisions,
+approval execution, external frameworks, scheduling, and media production remain
+outside Phase 2.7.
+
+## Phase 2.7 completion criteria
+
+- Implement official SDK Responses adapter behind the existing synchronous protocol.
+- Explicitly bound output, disable retries/tools/storage, and check model parameters.
+- Project supported strict schemas without changing local business validation.
+- Map safe errors, refusals/incomplete output, actual model/request ID, and usage.
+- Verify standard Terra pricing; reserve Decimal USD in a durable spending-only
+  ledger ($5 monthly, $0.50 workflow, 3 calls by default). Unknown usage stays held.
+- Keep mock execution/default smoke dry-run credential-free and offline. Require
+  explicit provider/live selection for one bounded owner-run smoke request.
+- Preserve all 206 existing tests; test fake clients, SDK serialization, budgets,
+  restarts, error secrecy, and workflow compatibility. Run verifier and offline demos.
+- Document secure credential entry and local accounting limitations in
+  [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md). Do not execute any paid request.
+
+**Phase 2.7 status: implemented.** OpenAI SDK 2.54.0, Responses adapter, strict-schema
+projection, usage/error mapping, spending reservations, and opt-in smoke command
+are present. No live model availability, actual generation, or billing was tested.
+Verification: **264 tests pass** (206 existing + 58 new), including warnings treated
+as errors and offline SDK transport tests. All six environment checks pass
+(Python 3.12.16, Node 22.24.0, npm 10.9.9, Git 2.39.2, FFmpeg/FFprobe 9.1).
+All four existing demonstrations and the new dry-run smoke command pass. Locked
+dependency synchronization succeeds offline. No real credentials were inspected.
