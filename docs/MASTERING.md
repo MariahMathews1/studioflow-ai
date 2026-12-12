@@ -78,6 +78,28 @@ smooth gain with true-peak limiting. This is the case for the pilot: it needs ab
 An independent check with `ebur128` gave −16.0 LUFS and −2.5 dBTP. All 15
 verification checks passed, and the review MP4's SHA-256 was unchanged.
 
+## Generic productions (Phase 5.5D)
+
+`scripts.production_package master` reuses `master_video` unchanged for any
+prepared production. It adds a binding and visual-approval preflight, a
+rendered-still spot check and independent `ebur128` and content re-verification;
+see [PUBLICATION_PACKAGE.md](PUBLICATION_PACKAGE.md).
+
+LiDAR review revision `4dcb0c42-…` (2026-12-12):
+
+| | Integrated | True peak | LRA |
+| --- | --- | --- | --- |
+| Review MP4 (before) | −22.47 LUFS | −3.94 dBTP | 2.9 LU |
+| Mastered MP4 (`loudnorm` after AAC) | −16.05 LUFS | −2.47 dBTP | 2.6 LU |
+| Mastered MP4 (`ebur128`) | −16.0 LUFS | −2.5 dBTP | 2.8 LU |
+
+- **Normalization.** Dynamic.
+- **Checks.** All 26 checks passed.
+- **Streams.** The H.264 stream is bit-identical (2,078 decoded frames,
+  69.267 s).
+- **Narration in the master.** Envelope correlation 0.996, 0 ms offset, 100 %
+  coverage.
+
 ## Background music
 
 Music is disabled (`background_music.enabled: false`). `MasteringSettings.soundtrack`

@@ -953,3 +953,57 @@ never stored as new scene attempts, rewritten assemblies or regenerated content.
   record bound to the composition checksum, and its publication field is a
   literal `not_authorized`. Publication, fact-checking, disclosure review and
   mastering remain independent gates.
+
+## ADR-064 — Separate visual approval, mastering and publication authorisation
+
+**Status:** Implemented in Phase 5.5D.
+
+Any prepared production, whether an assembly or a review revision, is mastered
+by the generic `scripts.production_package`. It wraps the unchanged Phase 4.4
+`master_video`.
+
+- **Bind before mastering.** The visual result must be the exact one the
+  manifest was prepared from: result, composition and outline checksums, plus
+  production id and kind. A review revision additionally needs a *live* owner
+  visual approval matching its composition checksum. The approval snapshot
+  inside the prepared manifest is not trusted.
+- **Check the pixels, not just the metadata.** The review MP4 carries no
+  embedded identity, so a Remotion still of each scene's mid frame is compared
+  with the decoded frame. The threshold is PSNR ≥ 30 dB: matching renders
+  measure 37–46 dB, and a different composition measures 20–24 dB.
+- **Verify independently.** The master is re-measured with `ebur128` and
+  compared against the narration for content, offset and coverage. The video
+  stream must be bit-identical, and the review MP4 unchanged.
+- **Separate root.** Packages live in `data/publication/<project>/<production>/`.
+  `data/exports/` already holds Phase 2.9 workflow exports.
+- **Three independent states.** Visual approval (owner, `visual_only`),
+  mastering verification (tool) and publication authorisation (owner only) are
+  separate states. Generated output always leaves `ai_disclosure`,
+  `final_video_review` and `publication_authorization` blocking, and
+  `publication.status` is always `not_authorized`. Post copy must contain the
+  AI disclosure line verbatim, and every copy claim must map to an approved
+  research claim.
+
+## ADR-065 — Third-party development skills: pinned, local and never runtime prompts
+
+**Status:** Implemented in Phase 5.6A.
+
+Coding-assistant skills are development aids, separate from production-agent
+instructions.
+
+- **Pinned and verified.** Third-party skills are adopted only at a full
+  commit, with a per-skill SHA-256 digest in `.claude/third-party-skills.lock.json`.
+- **Markdown only.** `scripts.dev_skills` copies Markdown only, with git hooks
+  disabled, and refuses a mismatched source or a modified install. No
+  third-party installer or script runs.
+- **Licence decides custody.** Skills without an explicit redistribution grant
+  (the Remotion License) are installed into ignored folders, because this
+  repository is public. Permissively licensed skills may be vendored with
+  their notice when that is justified.
+- **Project rules win.** The committed `studioflow-remotion-development` skill
+  records where generic advice conflicts with StudioFlow: pinned dependencies,
+  local fonts, contract-driven compositions, fixed storyboard timing (no
+  overlapping `TransitionSeries` transitions) and no purchases.
+- **Runtime stays closed.** Production agents never receive third-party skill
+  text. Craft knowledge reaches them only as short, reworded prompt rules
+  backed by validators or tests, under a versioned prompt change.

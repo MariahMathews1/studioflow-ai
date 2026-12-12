@@ -1,8 +1,10 @@
 # LiDAR review preview — visual and factual review (Phase 5.5B)
 
-**Status:** review preview only. It is not mastered, not fact-checked by a human,
-and not authorised for publication. Human review and AI-disclosure review remain
-pending.
+**Status (Phase 5.5D):** review revision `4dcb0c42-…` is visually approved by
+the owner and mastered (verified). It is **not authorised for publication**:
+human factual, storyboard, captions, AI-disclosure and final-video reviews remain
+open; see [Phase 5.5D](#phase-55d-mastering-and-publication-package). The
+5.5B sections below describe the original preview.
 
 ## Identities and output
 
@@ -197,5 +199,65 @@ storyboard, script and timing are unchanged.
 - **History and pilot.** The 5.5B review still verifies against its own
   manifest. Eight pilot stills are byte-identical to the Phase 5.5B baseline, and
   `prepared/current` hashes are unchanged.
-- **Status.** Owner visual approval is pending (`review_edit approve` once
-  satisfied). Publication remains unauthorised. Audio mastering is the next phase.
+- **Status (end of 5.5C).** Owner visual approval was pending. Publication
+  remained unauthorised. See Phase 5.5D below.
+
+## Phase 5.5D mastering and publication package
+
+- **Visual approval.** Recorded on 2026-12-12 at 19:41:08 UTC, after the
+  owner's explicit confirmation: approved by "Channel owner", scope
+  `visual_only`, publication `not_authorized`. It is stored at
+  `review-revisions/0001-4dcb0c42-…/visual-approval.json`.
+- **Label and warning review.** These are assistant findings, recorded in the
+  package. They are not owner approval.
+  - **"Wall"** (`s06_e08`) names the example target in the sensor–wall–back
+    diagram. It matches the approved narration, the storyboard's beat
+    description and the Scene 02 labels. It is illustrative and adds no
+    measurement claim. Supported.
+  - **"÷ 2"** (`s04_e09`) is the storyboard's own beat-02 text and restates
+    the narration and equation. Supported.
+  - **16 `new_factual_claim_review` flags.** Every flagged string is a label
+    or a restatement of approved content.
+  - **Layout heuristics.** 11 `crowded_layout`, 4 `excessive_elements` and 3
+    `possible_text_collision`. Rendered frames, contact sheets and comparisons
+    show no clipped, overlapping or illegible text.
+  - **16 `unsupported_visual_requirement` and issues 6–8.** These are catalog
+    v1 stylistic limits, not factual problems.
+- **Preflight and spot check.** All binding checks pass, and the 15
+  review-video checks pass. The spot check compares six scene mid-frames
+  (46, 272, 603, 936, 1351 and 1831): 39–43 dB PSNR, with every frame above
+  the 30 dB threshold.
+- **Master.** The loudness table is in [MASTERING.md](MASTERING.md#generic-productions-phase-55d).
+  All 26 checks pass. The master is 9.4 MB, SHA-256 `2dc23f1e…`.
+- **Package.**
+  - Location: `data/publication/5055c238-…/4dcb0c42-…/`. The metadata input is
+    `data/publication-inputs/lidar-4dcb0c42-metadata.json`.
+  - **Title:** "How LiDAR Measures Distance With Light".
+  - **Hashtags:** #LiDAR #Physics #Science #STEM #Engineering #LearnOnTikTok.
+  - **Cover:** frame 2072 (the finished point cloud, caption-free).
+  - **Description.** Each of its four factual sentences maps to an approved
+    research claim. It ends with the illustrative-diagram and AI-voice
+    disclosure and the sources.
+- **Platform policy (checked 2026-12-12).**
+  - TikTok's Community Guidelines (integrity and authenticity, effective
+    2026-09-24) require labels on AI-generated content showing realistic
+    scenes or people. They do not address synthetic voices.
+  - The AI-generated content support article was unavailable.
+  - Two owner decisions remain open: how the label applies in the app, and
+    whether to apply it. Applying it is the conservative choice.
+- **Readiness.** 4 of 12 gates are complete: visual approval, mastering,
+  narration sync and the label/warning review. **Open:**
+  - script publication approval (scope `narration_development_only`);
+  - human factual review (the automated fact check supports 4/4 claims and
+    7/7 assertions, but human approval is `not_approved` and the visual
+    fact-check is `not_fact_checked`);
+  - storyboard review;
+  - captions review;
+  - the AI disclosure checklist;
+  - the platform policy;
+  - final video review;
+  - publication authorisation.
+- **Not authorised for publication.**
+- **History and pilot.** All 342 pre-existing files checked are byte-identical,
+  including the pilot master and prepared copies, the 5.5B and 5.5C renders and
+  every revision.

@@ -9,7 +9,10 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 5.5C [versioned visual review editing](docs/REVIEW_EDITING.md),
+The current scope is Phase 5.6A [Remotion development skills evaluation](docs/SKILLS_EVALUATION.md):
+use the `studioflow-remotion-development` skill before renderer or catalog work.
+It builds on Phase 5.5D [generic production mastering and publication package](docs/PUBLICATION_PACKAGE.md),
+building on Phase 5.5C [versioned visual review editing](docs/REVIEW_EDITING.md),
 building on Phase 5.5B [generic production rendering](docs/PRODUCTION_RENDERING.md)
 and the [LiDAR review preview](docs/LIDAR_REVIEW.md),
 building on Phase 5.4.2 [validated offline scene candidate repair](docs/SCENE_REPAIR.md),

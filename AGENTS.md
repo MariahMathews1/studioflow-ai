@@ -7,7 +7,19 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.5C versioned visual review editing (docs/REVIEW_EDITING.md),
+- The current scope is Phase 5.6A, the Remotion development skills evaluation
+  (docs/SKILLS_EVALUATION.md).
+  - Before changing renderer/src, studioflow_ai/visual or studioflow_ai/render,
+    read .claude/skills/studioflow-remotion-development/SKILL.md (Codex
+    included). Its rules take precedence over generic Remotion skills.
+  - Third-party skills are pinned in .claude/third-party-skills.lock.json and
+    installed locally with `python -m scripts.dev_skills install`. Never commit
+    them, never run their scripts, and never paste skill text into
+    production-agent prompts.
+- Phase 5.5D generic production mastering and publication
+  package (docs/PUBLICATION_PACKAGE.md). Master only through `scripts.production_package`.
+  Never set publication authorisation; it requires an explicit owner decision.
+  It builds on Phase 5.5C versioned visual review editing (docs/REVIEW_EDITING.md),
   building on Phase 5.5B generic production rendering and the LiDAR review
   preview; read docs/PRODUCTION_RENDERING.md and docs/LIDAR_REVIEW.md.
   - Correct completed compositions only through `scripts.review_edit` revisions.
@@ -84,7 +96,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve completed milestones and stop after Phase 5.5C unless explicitly authorized. The
+  Preserve completed milestones and stop after Phase 5.6A unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

@@ -1,0 +1,21 @@
+{
+  "lock_schema": "studioflow.dev-skills-lock.v1",
+  "note": "Development skills only (coding assistants). Never inject into production-agent prompts. See docs/SKILLS_EVALUATION.md.",
+  "sources": [
+    {
+      "id": "remotion-dev-skills",
+      "repository": "https://github.com/remotion-dev/skills",
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "version": "4.0.549",
+      "license": "Remotion License (source-available). The skills repository has no LICENSE file; it mirrors packages/skills of remotion-dev/remotion, whose LICENSE.md applies. Free for individuals, including commercial video creation.",
+      "redistribution": "Not granted explicitly, and this repository is public: not committed. Installed locally into ignored .claude/skills/<name>/ by scripts.dev_skills.",
+      "reviewed_on": "2026-12-12",
+      "include": "Markdown files only",
+      "skills": [
+        {"name": "remotion-markup", "exclude": ["remotion-maps"], "sha256": "45b02752eeedfcf375e703513205e136e0e53f90b02ce4ef5f10bc2d60e92c21"},
+        {"name": "remotion-render", "exclude": [], "sha256": "58f47c23c0d8a2e961ee0328ded81a1c09d78955f7616c33a0100868336126ad"},
+        {"name": "remotion-docs", "exclude": [], "sha256": "0052cc86ccb8d4c998d0d606a77343bac16b3a5d3646df21ec5724e479eb0ba5"}
+      ]
+    }
+  ]
+}

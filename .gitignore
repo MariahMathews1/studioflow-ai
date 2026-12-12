@@ -61,3 +61,7 @@ logs/
 .vscode/
 *.swp
 *.swo
+
+# Third-party development skills: pinned in .claude/third-party-skills.lock.json,
+# installed locally by `python -m scripts.dev_skills install`, never committed.
+.claude/skills/remotion-*/

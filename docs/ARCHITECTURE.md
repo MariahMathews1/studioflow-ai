@@ -1,5 +1,16 @@
 # Architecture
 
+## Phase 5.5D: generic production mastering and publication package
+
+`render/production_master.py` checks a prepared production before mastering:
+its visual binding, the live visual approval of a review revision, the review
+MP4 and its audio content, and a Remotion-still PSNR spot check. It then runs
+the unchanged Phase 4.4 `master_video` and re-verifies the master
+independently. `render/publication.py` validates authored post metadata against
+the research claims. It writes a package to `data/publication/<project>/<production>/`
+with readiness gates, and the publication status is always `not_authorized`.
+See [PUBLICATION_PACKAGE.md](PUBLICATION_PACKAGE.md).
+
 ## Phase 5.5C: versioned visual review editing
 
 `visual/review_edit.py` applies explicit per-element edits to a completed

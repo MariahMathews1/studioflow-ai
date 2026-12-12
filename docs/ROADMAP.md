@@ -1,9 +1,11 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.5C versioned visual
-review editing and the corrected LiDAR review preview (unmastered, not for
-publication). Audio mastering is the next phase.
+implementation. The current assignment stops after Phase 5.6A, the evaluation and
+integration of Remotion development skills
+([SKILLS_EVALUATION.md](SKILLS_EVALUATION.md)). Phase 5.6B work requires
+separate authorisation. Both LogicFrame videos have been published manually by
+the owner; the tooling never publishes.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -744,4 +746,110 @@ the owner's explicit live invocation; upstream artifacts and the pilot are prese
     all pass.
 - **Docs.** See [REVIEW_EDITING.md](REVIEW_EDITING.md) and
   [LIDAR_REVIEW.md](LIDAR_REVIEW.md#phase-55c-corrections).
-- **Pending.** Owner visual approval of the revision, then audio mastering.
+- **Pending at the end of 5.5C.** Owner visual approval of the revision, then audio mastering.
+
+## Phase 5.5D completion — generic production mastering and publication package
+
+- **Generic mastering.** `studioflow_ai/render/production_master.py` and
+  `scripts.production_package master`.
+  - **Preflight.** Binds the visual result to the manifest (result,
+    composition and outline checksums, id, kind). For a review revision, it
+    re-derives the revision and requires a live owner visual approval. The
+    review MP4 must pass all checks, including audio content.
+  - **Spot check.** Remotion-still PSNR at each scene's mid frame (≥ 30 dB).
+  - **Mastering.** The unchanged Phase 4.4 two-pass mastering, with the video
+    stream copied.
+  - **Re-verification.** Independent `ebur128` and LRA measurements, an
+    audio-content check against the narration, the decoded frame count, and
+    confirmation that the review MP4 is unchanged.
+- **Publication package.** `studioflow_ai/render/publication.py` and
+  `scripts.production_package package`.
+  - **Copy validation.** The authored metadata's copy claims must map to
+    approved research claims, and the AI disclosure line must appear verbatim.
+    The cover frame must be caption-free.
+  - **Package contents.** The master, the manifest copy, the post copy, a
+    cover frame, source references, an AI disclosure checklist, a readiness
+    report with 12 gates, and `production-package.json` with file checksums.
+  - **Publication status.** Always `not_authorized`.
+- **LiDAR revision `4dcb0c42-…`.**
+  - Owner visual approval was recorded after explicit confirmation.
+  - The "Wall" label and all advisory warnings were reviewed as supported.
+  - Mastered to −16.0 LUFS (ebur128), −2.5 dBTP and 2.8 LU, from −22.47 LUFS,
+    −3.94 dBTP and 2.9 LU. All 26 checks pass, the H.264 stream is
+    bit-identical and spot-check PSNR is 37–43 dB.
+  - Package: `data/publication/5055c238-…/4dcb0c42-…/`. 8 of 12 readiness
+    gates remain open, and the video is **not authorised for publication**.
+- **History and pilot.** All 342 pre-existing artifacts are byte-identical,
+  including the pilot.
+- **Tests.**
+  - **570 Python tests** (564 + 6) and **171 renderer tests** (unchanged).
+  - Typecheck, contract checks, 6/6 environment checks and `git diff --check`
+    all pass.
+- **Docs.** See [PUBLICATION_PACKAGE.md](PUBLICATION_PACKAGE.md),
+  [MASTERING.md](MASTERING.md#generic-productions-phase-55d) and
+  [LIDAR_REVIEW.md](LIDAR_REVIEW.md#phase-55d-mastering-and-publication-package).
+- **Pending (owner).** Script publication approval, human factual review,
+  storyboard and captions review, the AI disclosure checklist, the platform
+  label decision, final video review and explicit publication authorisation.
+
+## Owner-reported milestone — second LogicFrame video (LiDAR) published
+
+- **What the owner reported.** On 2026-12-12 the owner reported that they had
+  published the LiDAR video manually. StudioFlow made no upload, scheduling or
+  publishing action.
+- **Not recorded.** None of the following was supplied, so none is recorded:
+  - the publication date and time;
+  - the post URL or ID;
+  - which file was uploaded (the expected file is the 5.5D
+    `final-master.mp4`, SHA-256 `2dc23f1e…`, but this was not confirmed);
+  - the final title, description and hashtags as posted;
+  - the platform label settings;
+  - a written publication-authorisation record.
+- **Historical records unchanged.**
+  - The 5.5D package's `production-package.json` still says
+    `publication.status: not_authorized`. That is the state at packaging time,
+    and the tooling never sets publication authorisation.
+  - The readiness gates that were open in the package are not marked closed
+    retroactively.
+  - Phase 7 tooling may later record publication metadata from owner-supplied
+    facts.
+
+## Phase 5.6A completion — Remotion development skills evaluation
+
+- **Repositories evaluated.** Three skill repositories were cloned read-only
+  and inspected at pinned commits; nothing from them was executed:
+  - remotion-dev/skills `95b307d6…` (Remotion License, version 4.0.549);
+  - calesthio/generative-media-skills `8c85352d…` (MIT);
+  - diko0071/remotion-video-skills `34dbc3b5…` (MIT, with caveats).
+- **Adopted (development only).**
+  - `remotion-markup`, `remotion-render` and `remotion-docs`: Markdown only,
+    digest-locked in `.claude/third-party-skills.lock.json` and installed
+    locally into ignored folders by `scripts.dev_skills`.
+  - They are not committed, because the Remotion License does not grant
+    redistribution and this repository is public.
+- **Our own skill.** `.claude/skills/studioflow-remotion-development/SKILL.md`
+  (committed) sets precedence, the architecture invariants, the upstream
+  advice that does not apply (dependency upgrades, Google Fonts, Studio,
+  `TransitionSeries` overlaps, licence checkout) and the review workflow.
+- **Rejected.**
+  - The router, upgrade, licence-checkout, create, Studio and Elements skills.
+  - New Remotion packages.
+  - Paid AI contact-sheet review.
+  - Any third-party text in production-agent prompts.
+  - diko0071 as a source: licence ambiguity, bun toolchain, Remotion 4.0.503,
+    paid-API pipeline.
+- **Deferred.** Full calesthio craft skills (practices distilled instead).
+- **Audit.** The renderer is fully frame-driven and deterministic, with local
+  fonts and no CSS animation.
+- **Gaps identified.** Transitions, camera, time-precise collision checks,
+  motion QA, a whole-film contact sheet, narration-pacing, readable-hold and
+  continuity checks.
+- **Phase 5.6B backlog.** B0–B10 with benefit, complexity and acceptance
+  criteria; see [SKILLS_EVALUATION.md](SKILLS_EVALUATION.md#phase-56b-prioritized-backlog).
+- **Tests.**
+  - **578 Python tests** (570 + 8 for `dev_skills`) and **171 renderer tests**
+    (unchanged).
+  - Typecheck, contract checks and 6/6 environment checks pass. The installed
+    skills verify against the lock.
+- **Nothing published, rendered or changed.** No paid calls, no video
+  generation, no changes to either published video and no new dependencies.

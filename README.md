@@ -6,12 +6,24 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.5C versioned visual review editing implemented.**
-Completed compositions can be corrected offline with reasoned, validated,
-append-only review revisions that prepare as new productions without touching
-history; see [REVIEW_EDITING.md](docs/REVIEW_EDITING.md). The corrected LiDAR
-review preview awaits owner visual approval and is not authorised for
-publication. Audio mastering is next.
+**Current status: Phase 5.6A Remotion development skills evaluated.** Pinned
+official Remotion skills install locally for coding assistants, alongside the
+project's own `studioflow-remotion-development` skill. The Phase 5.6B backlog
+is in [SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md). Both LogicFrame videos
+(3D printer and LiDAR) have been published manually by the owner.
+
+Phase 5.5D generic production mastering and publication
+package. Any prepared production can be mastered after binding,
+visual-approval, audio-content and rendered-still checks. Its owner-facing
+publication package records provenance, verification, post copy, sources, an AI
+disclosure checklist and readiness gates; see
+[PUBLICATION_PACKAGE.md](docs/PUBLICATION_PACKAGE.md). The LiDAR video is
+visually approved and mastered (−16.0 LUFS, −2.5 dBTP) but **not authorised for
+publication**: owner reviews remain open.
+
+Phase 5.5C versioned visual review editing: completed compositions can be
+corrected offline with reasoned, validated, append-only review revisions; see
+[REVIEW_EDITING.md](docs/REVIEW_EDITING.md).
 
 Phase 5.5B generic production rendering: a
 generic `Production` Remotion composition renders any prepared project. It combines
