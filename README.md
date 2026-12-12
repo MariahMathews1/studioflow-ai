@@ -6,14 +6,17 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 1 initialization complete.** No AI integrations, video rendering,
-database, dashboard, publishing, or spending enforcement is implemented. The first
+**Current status: Phase 1 complete; Phase 2.1 typed data contracts implemented.**
+No AI integrations, video rendering, database, dashboard, publishing, or spending
+enforcement is implemented. The first
 future pilot is **“How does a 3D printer know where to move?”**
 
 ## Local setup
 
-Run these commands from the repository root. The foundation has **zero third-party
-Python dependencies**, requires no credentials, and makes no paid API calls.
+Run these commands from the repository root. **Pydantic v2** is the only direct
+Python runtime dependency; it is used for typed data validation and JSON handoffs.
+No credentials or paid API calls are needed. Install the dependency versions
+recorded in `uv.lock` using the existing `uv` tool.
 
 Prerequisites:
 
@@ -38,6 +41,7 @@ Select the existing tools for this shell:
 export PATH="/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:$PATH"
 python3.12 -m venv .venv
 source .venv/bin/activate
+uv sync --locked
 python --version
 node --version
 npm --version
@@ -48,9 +52,10 @@ nvm, `nvm use` can select an installed version matching `.nvmrc` instead. Do not
 use the nvm command unless that version is installed. No global installations or
 shell profile changes are required on this machine.
 
-For an existing checkout with `.venv` already created, just select the PATH above
-and run `source .venv/bin/activate`. Virtual environments are machine-specific;
-recreate yours after moving the project or replacing its base interpreter.
+For an existing checkout with `.venv` already created, select the PATH above,
+run `source .venv/bin/activate`, then `uv sync --locked`. Virtual environments are
+machine-specific; recreate yours after moving the project or replacing its base
+interpreter.
 
 Verify and run the tests:
 
@@ -62,16 +67,24 @@ python -m unittest discover -s tests -v
 The verifier checks the running Python interpreter and resolves the other tools
 from PATH. It prints versions and executable paths, exits `0` if all six checks
 pass, and exits `1` otherwise. Version commands time out after ten seconds each.
-The smoke test runs the real verifier and imports the local application package;
-small additional tests cover missing tools, old Node versions, and timeouts.
+The Phase 1 smoke test runs the real verifier and imports the local application
+package; additional foundation tests cover missing tools, old Node versions, and
+timeouts. Phase 2.1 tests cover the nine contracts, references, duration rules,
+review statuses, JSON round trips, and revision-specific approval records.
 
-No `pip install`, `npm install`, or package build step is needed. Run commands
-from the repository root so Python can find the local application and scripts.
-`pyproject.toml` records project metadata and Python compatibility; the flat
-package layout is sufficient for this local application. Packaging can be added
-when there is a concrete distribution requirement. `uv` is optional.
+`uv sync --locked` installs the locked dependencies into `.venv`; the first sync
+needs access to PyPI unless those packages are cached. To keep uv's cache inside
+the repository in a restricted environment, use
+`uv --cache-dir .cache/uv sync --locked`. The cache is ignored by Git. Change
+dependencies with `uv add` or `uv remove` and review both pyproject.toml and
+uv.lock. Do not edit the lockfile by hand.
 
-`.env.example` documents planned configuration only. Phase 1 does not load `.env`.
+No `npm install` or application package build step is needed. Run commands from
+the repository root so Python can find the local application and scripts. The
+flat package layout remains sufficient; packaging can be added when needed.
+
+`.env.example` documents planned configuration only. The application does not
+load `.env`.
 When configuration is implemented, copy the template to `.env` and keep secrets
 out of Git. Budget settings will need real accounting and enforcement before
 paid providers can be enabled.
@@ -87,13 +100,18 @@ studioflow-ai/
 ├── .gitignore                  Secrets, environments, state, and media exclusions
 ├── .nvmrc                      Node major version selection
 ├── .python-version             Python minor version selection
-├── pyproject.toml              Application metadata; no runtime dependencies
+├── pyproject.toml              Application metadata and Pydantic dependency
+├── uv.lock                     Exact dependency versions and artifact hashes
 ├── studioflow_ai/
-│   └── __init__.py             Application package reserved for future workflows
+│   ├── __init__.py             Application package
+│   └── models.py               Nine typed research/script/review contracts
 ├── scripts/
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
-│   └── test_foundation.py      Smoke test and verifier failure-path checks
+│   ├── test_foundation.py      Phase 1 smoke and verifier tests
+│   ├── test_models.py          Contract validation and JSON round-trip tests
+│   └── fixtures/
+│       └── synthetic_pilot.json  Fictional printer pilot data; not verified research
 ├── data/
 │   └── .gitkeep                Local working data placeholder; contents ignored
 └── docs/
@@ -101,6 +119,7 @@ studioflow-ai/
     ├── ARCHITECTURE.md         Planned components, boundaries, and agent roles
     ├── ROADMAP.md              Phase milestones and completion criteria
     ├── DECISIONS.md            Architectural decisions and rationale
+    ├── DATA_CONTRACTS.md       Model relationships, validation, and handoff examples
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -111,6 +130,11 @@ and [architecture](docs/ARCHITECTURE.md). Use the [roadmap](docs/ROADMAP.md) to 
 work within the current phase. Record consequential choices in
 [DECISIONS.md](docs/DECISIONS.md), and evaluate future scripts and videos against
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md).
+
+For Phase 2.1, read [DATA_CONTRACTS.md](docs/DATA_CONTRACTS.md). Models describe
+data shapes and relationships; they do not create a database, run agents, verify
+facts, or authorize publication. The committed printer fixture is explicitly
+synthetic, including its fictional review findings and approval record.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

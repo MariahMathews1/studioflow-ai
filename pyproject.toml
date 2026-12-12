@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Local-first workspace for educational video production."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "pydantic>=2,<3",
+]
 
 # This is an application workspace, not a distributable library yet.
-# uv is optional; setup and tests also work with Python's standard library.
+# uv locks and synchronizes dependencies without building the application.
 [tool.uv]
 package = false

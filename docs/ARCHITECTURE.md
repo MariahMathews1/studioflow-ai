@@ -2,10 +2,18 @@
 
 ## Current implementation
 
-Phase 1 contains an application package placeholder, a read-only environment
-verification script, standard-library tests, and project documentation. There is
-no workflow engine, persistent database, AI client, renderer, or dashboard yet.
-The remaining sections describe the intended architecture, not working features.
+Phase 1 provides environment verification, standard-library tests, and project
+documentation. Phase 2.1 adds nine Pydantic v2 data contracts in
+`studioflow_ai/models.py`, a clearly synthetic pilot fixture, and contract tests.
+Dependencies are declared in pyproject.toml and locked in uv.lock. See
+[DATA_CONTRACTS.md](DATA_CONTRACTS.md) for the implemented validation boundaries.
+
+`ResearchBrief` resolves claim-to-source references; `VideoProject` resolves
+relationships across briefs, scripts, reports, and exact script approval
+revisions. These are in-memory data contracts. There is no workflow engine,
+persistent database, AI client, renderer, dashboard, or approval workflow yet.
+The remaining production flow and components describe future work unless marked
+as implemented.
 
 ## Local-first production flow (planned)
 
@@ -62,19 +70,21 @@ An automated fact checker is an additional review, not proof of truth. The human
 editor resolves contested claims. The workflow manager role has no authority to
 bypass validation, budget checks, or human approval.
 
-## Components and boundaries (planned)
+## Components and boundaries
 
 - **Python application:** orchestrates steps, configuration, validation, file
   management, retries, and cost accounting. Start with explicit functions and
   small modules in `studioflow_ai/`; do not create every future abstraction now.
-- **Pydantic contracts:** validate structured inputs, outputs, and handoff JSON
-  when Phase 2 defines the first real contracts. Include a schema version,
-  project/run identity, producing role, input references, and review status.
+- **Pydantic contracts (implemented in Phase 2.1):** validate structured research,
+  script, review, and approval records. Include schema version, stable IDs,
+  project identity, input references, and report statuses. Run identity and
+  producing-agent execution metadata are deferred until actual workflows exist.
 - **SQLite:** later stores authoritative workflow state, artifact references,
   approval records, and cost entries. It ships with Python, but no database or
   schema is created in Phase 1. Use migrations when persistence is introduced.
-- **JSON handoffs:** readable, versioned artifacts for inspection and replay.
-  They hold intermediate content, not a competing authoritative state store.
+- **JSON handoffs:** serialization and validation are implemented through
+  Pydantic; automated handoff execution is deferred. JSON holds readable,
+  versioned content rather than a competing authoritative workflow state store.
 - **Provider adapters:** future text AI, TTS, and caption alignment interfaces.
   Prefer local options where quality and Apple Silicon resource limits permit.
   No provider or voice model is selected yet; evaluate licenses and actual cost.
@@ -113,6 +123,10 @@ Approval must identify the reviewed final artifact and its version or checksum.
 Any change to script, narration, captions, or video invalidates the old approval.
 An AI quality recommendation cannot substitute for a human approval record.
 Publishing assistance must require that record and a deliberate user action.
+
+Phase 2.1's `ScriptApproval` records an assertion about a specific script ID and
+revision. It does not authenticate a human, check approval policy, invalidate
+approvals, or grant permission to publish; those remain future workflow concerns.
 
 Before any paid integration is enabled, use conventional software to estimate
 and reserve request costs against a monthly budget, then reconcile actual usage.

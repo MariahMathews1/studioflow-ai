@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "10000000-0000-4000-8000-000000000001",
+  "topic": "How does a 3D printer know where to move?",
+  "description": "SYNTHETIC TEST DATA ONLY. No sources were retrieved, no claims verified, no narration timed, and no human approval obtained. All review and approval records below are fictional.",
+  "research_briefs": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "project_id": "10000000-0000-4000-8000-000000000001",
+      "summary": "SYNTHETIC fixture for testing printer research handoffs, not a research brief for production.",
+      "sources": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "title": "SYNTHETIC source: imaginary slicer notes",
+          "url": "https://example.invalid/synthetic-slicer-notes",
+          "publisher": "SYNTHETIC test publisher",
+          "publication_date": "2026-01-01",
+          "retrieval_date": "2026-12-11",
+          "excerpts": ["SYNTHETIC invented excerpt about planned motion instructions."],
+          "notes": "SYNTHETIC provenance. This URL was not fetched and this excerpt is not a quotation from any real source."
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "title": "SYNTHETIC source: imaginary printer controller notes",
+          "url": "https://example.invalid/synthetic-controller-notes",
+          "publisher": "SYNTHETIC test publisher",
+          "retrieval_date": "2026-12-11",
+          "notes": "SYNTHETIC invented notes about a controller example. Not retrieved or verified."
+        }
+      ],
+      "claims": [
+        {
+          "id": "40000000-0000-4000-8000-000000000001",
+          "statement": "SYNTHETIC claim: our imaginary slicer prepares movement instructions.",
+          "source_ids": ["30000000-0000-4000-8000-000000000001"]
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000002",
+          "statement": "SYNTHETIC claim: our imaginary controller uses those instructions to coordinate movement.",
+          "source_ids": [
+            "30000000-0000-4000-8000-000000000001",
+            "30000000-0000-4000-8000-000000000002"
+          ]
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "50000000-0000-4000-8000-000000000001",
+      "project_id": "10000000-0000-4000-8000-000000000001",
+      "revision": 1,
+      "research_brief_id": "20000000-0000-4000-8000-000000000001",
+      "title": "SYNTHETIC printer script, not production narration",
+      "segments": [
+        {
+          "id": "60000000-0000-4000-8000-000000000001",
+          "sequence_order": 1,
+          "narration_text": "SYNTHETIC hook: how might our imaginary printer know where to move?",
+          "estimated_duration_seconds": 10
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000002",
+          "sequence_order": 2,
+          "narration_text": "SYNTHETIC placeholder: imagine a slicer preparing movement instructions.",
+          "estimated_duration_seconds": 35,
+          "claim_ids": ["40000000-0000-4000-8000-000000000001"]
+        },
+        {
+          "id": "60000000-0000-4000-8000-000000000003",
+          "sequence_order": 3,
+          "narration_text": "SYNTHETIC placeholder: imagine a controller coordinating movement from the instructions.",
+          "estimated_duration_seconds": 30,
+          "claim_ids": ["40000000-0000-4000-8000-000000000002"]
+        }
+      ]
+    }
+  ],
+  "fact_check_reports": [
+    {
+      "id": "70000000-0000-4000-8000-000000000001",
+      "project_id": "10000000-0000-4000-8000-000000000001",
+      "script_id": "50000000-0000-4000-8000-000000000001",
+      "script_revision": 1,
+      "status": "supported",
+      "findings": [
+        {
+          "id": "80000000-0000-4000-8000-000000000001",
+          "claim_id": "40000000-0000-4000-8000-000000000001",
+          "status": "supported",
+          "rationale": "SYNTHETIC status for testing only. No real verification occurred.",
+          "source_ids": ["30000000-0000-4000-8000-000000000001"]
+        },
+        {
+          "id": "80000000-0000-4000-8000-000000000002",
+          "claim_id": "40000000-0000-4000-8000-000000000002",
+          "status": "supported",
+          "rationale": "SYNTHETIC status for testing only. No real verification occurred.",
+          "source_ids": ["30000000-0000-4000-8000-000000000002"]
+        }
+      ]
+    }
+  ],
+  "script_approvals": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "project_id": "10000000-0000-4000-8000-000000000001",
+      "script_id": "50000000-0000-4000-8000-000000000001",
+      "script_revision": 1,
+      "approved_by": "SYNTHETIC test reviewer, not a real person or approval",
+      "approved_at": "2026-12-11T12:00:00Z",
+      "notes": "SYNTHETIC record for testing revision references only. Does not authorize production or publishing."
+    }
+  ]
+}

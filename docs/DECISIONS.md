@@ -29,9 +29,8 @@ names do not justify separate processes or mandatory paid requests.
 
 Support Python 3.12 patch releases (`>=3.12,<3.13`), accepting the installed
 3.12.16 rather than requiring exactly 3.12.13. Use `venv`, `unittest`, and
-`subprocess` for the foundation. There are no third-party runtime dependencies.
-Pydantic is planned when real structured handoffs arrive in Phase 2. This avoids
-unused installs while retaining the intended validation approach.
+`subprocess` for the foundation. Phase 1 had no third-party runtime dependencies.
+Phase 2.1 introduces Pydantic for actual structured contracts (see ADR-013).
 
 ## ADR-004 — Simple application layout without distribution tooling
 
@@ -39,10 +38,11 @@ unused installs while retaining the intended validation approach.
 
 Use a flat `studioflow_ai/` package and run commands from the repository root.
 `pyproject.toml` records metadata and compatibility; there is no build backend or
-editable install requirement. The optional uv configuration marks it as a
-non-packaged application. A `src/` layout and build backend can be introduced if
-distribution becomes necessary. The tradeoff is that arbitrary working-directory
-imports are not supported; setup commands explicitly use the project root.
+editable install requirement. The uv configuration marks it as a non-packaged
+application; Phase 2.1 uses uv for dependency locking. A `src/` layout and build
+backend can be introduced if distribution becomes necessary. The tradeoff is that
+arbitrary working-directory imports are not supported; setup commands explicitly
+use the project root.
 
 ## ADR-005 — SQLite state and JSON handoffs
 
@@ -124,3 +124,58 @@ uses timeouts. Tests include a real environment smoke check and small failure
 cases. Tests therefore require the documented local toolchain; this is intentional
 for the foundation. Installation, media encoding, and API connectivity are not
 part of verification.
+
+## ADR-013 — Pydantic v2 contracts and uv dependency locking
+
+**Status:** Implemented in Phase 2.1.
+
+Use `pydantic>=2,<3` as the only direct runtime dependency. It provides typed
+validation, JSON serialization, and validation errors without database or agent
+infrastructure. Use the already-installed uv tool with the existing non-packaged
+pyproject.toml and Python 3.12 `.venv`. Commit uv.lock for exact direct/transitive
+versions and hashes; use `uv sync --locked` for setup. No packaging backend,
+pytest, ORM, or AI SDK is needed. The Phase 1 verifier remains unchanged.
+
+## ADR-014 — Immutable snapshots with aggregate reference validation
+
+**Status:** Implemented in Phase 2.1.
+
+Use one readable `models.py` module, UUID identities, schema version `1.0`, frozen
+Pydantic records, tuple collections, and forbidden extra fields. JSON still uses
+ordinary arrays and strings. Strip surrounding text whitespace and reject blank
+required text, non-finite durations, and coerced integer revision/order values.
+
+ResearchBrief owns sources and claims and resolves source references. VideoProject
+is an in-memory aggregate that resolves scripts to briefs, segment claims within
+the selected brief, findings to narrated claims and available sources, and report
+or approval references to an exact `(script_id, revision)`. Standalone handoffs
+validate local fields only; consumers must validate a complete aggregate for
+cross-artifact integrity. This avoids duplicated nested research in every script
+and report. A database is not required to validate relationships in memory.
+
+## ADR-015 — Separate script targets, draft estimates, and measured audio
+
+**Status:** Implemented in Phase 2.1; audio measurement deferred.
+
+A script targets 75 seconds by default and accepts targets from 65 through 90.
+Segments have positive finite duration estimates; the script's estimated speech
+duration is computed from them rather than stored redundantly. Draft estimates
+may fall outside the target range so a draft can be represented before revision.
+They do not certify format readiness or measure speech. Measured audio duration
+will belong to future audio artifacts and is not accepted in these contracts.
+
+## ADR-016 — Explicit review outcomes and exact approval revisions
+
+**Status:** Implemented as data validation only in Phase 2.1.
+
+Findings distinguish supported, unsupported, uncertain, and contradicted claims.
+Reports default to not_reviewed; empty findings cannot establish support. A
+completed report must cover every claim referenced by its script revision;
+partial coverage is incomplete. A supported report requires all findings to be
+supported; needs_revision requires at least one unresolved finding. Evidence IDs
+are required for supported and contradicted verdicts.
+
+ScriptApproval requires the script ID, positive revision, reviewer identity, and
+timezone-aware timestamp. A new revision does not inherit an old approval. These
+records do not authenticate humans, enforce an approval process, or prove facts.
+Synthetic fixture verdicts and approval records are explicitly fictional.

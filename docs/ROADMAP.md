@@ -1,11 +1,16 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 1 initialization.
+implementation. The current assignment stops after Phase 2.1 data contracts.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
-documented Node 22 PATH. No later phase has been implemented.
+documented Node 22 PATH. These foundation checks remain part of the full suite.
+
+**Phase 2.1 status: implemented.** Nine Pydantic contracts, aggregate reference
+validation, synthetic pilot fixtures, JSON handoffs, and focused unit tests are
+present. Real research, scriptwriting, fact checking, and approval execution
+remain unimplemented; Phase 2 as a whole is not complete.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -48,9 +53,24 @@ This checklist defines the gate; it does not claim that future phases are done.
 - Do not expand to other platforms, unattended publishing, or unnecessary
   infrastructure as part of completing these milestones.
 
-## Immediate next phase after separate authorization
+## Phase 2.1 completion criteria
 
-Phase 2 should begin with the smallest useful research brief, claim-evidence
-record, script, and fact-check contracts for **“How does a 3D printer know where to
-move?”** Start with local fixtures and human review before selecting an AI
-provider. Do not start that work during Phase 1 initialization.
+- Add Pydantic v2 to pyproject.toml and lock its dependencies for `.venv`.
+- Implement VideoProject, Source, ResearchClaim, ResearchBrief, ScriptSegment,
+  VideoScript, FactCheckFinding, FactCheckReport, and ScriptApproval.
+- Validate provenance structure, positive estimates, target duration constraints,
+  local/cross-artifact references, report coverage/status, and script revisions.
+- Support JSON serialization and validated deserialization without provider code.
+- Include visibly synthetic printer fixtures, not purported verified research.
+- Test successful construction, missing/invalid fields, references, durations,
+  review outcomes, JSON round trips, and approval revision identification.
+- Run all Phase 1 and Phase 2.1 tests. Explain the contracts in
+  [DATA_CONTRACTS.md](DATA_CONTRACTS.md) and record the decisions.
+
+## Remaining Phase 2 work after separate authorization
+
+Use the contracts to develop a real source-backed research brief, script, and
+claim review for **“How does a 3D printer know where to move?”** Select any future
+provider separately, retain human review, and meet cost controls before paid
+requests. No live research, agents, approval workflow, or media production is
+authorized by Phase 2.1.

@@ -7,8 +7,9 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current implementation is Phase 1 initialization only. Stop at the
-  foundation unless the user explicitly authorizes another phase.
+- The current scope is Phase 2.1 typed research, script, and fact-check contracts.
+  Preserve the Phase 1 foundation and stop after Phase 2.1 unless the user
+  explicitly authorizes further work. Read docs/DATA_CONTRACTS.md for model rules.
 - First future pilot: “How does a 3D printer know where to move?”
 - Initial output is TikTok only: original faceless educational animation,
   AI narration, animated captions, 9:16, 1080 × 1920, 30 FPS, about 65–90 seconds.
@@ -20,8 +21,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   repositories or global developer settings as part of routine project work.
 - Use Python 3.12. Use Node 22 when JavaScript tooling is introduced. Prefer the
   standard library; justify dependencies by a current requirement.
-- The foundation has no third-party runtime dependencies. Add Pydantic when
-  structured workflow contracts are implemented, not just as an unused install.
+- Pydantic v2 is the only direct runtime dependency. Use `uv sync --locked` to
+  synchronize the existing `.venv`; commit pyproject.toml and uv.lock together
+  for dependency changes. Keep standard-library unittest for tests.
+- Validate JSON handoffs through Pydantic. Validate a VideoProject aggregate for
+  references between artifacts; standalone scripts and reports cannot resolve
+  external IDs. Preserve explicit script revisions and synthetic fixture labels.
 - Separate AI reasoning from deterministic operations. Use ordinary software for
   validation, rendering, file management, state transitions, and cost accounting.
 - Prefer simple functions and explicit data contracts over premature frameworks.
@@ -38,8 +43,8 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 - Keep total monthly operating spend strictly below $50 USD. Favor local work,
   open-source tools, caching, and fewer paid requests. Do not enable paid services
   without explicit authorization and implemented cost controls.
-- No live AI API integrations, paid requests, video generation, dashboard,
-  LangGraph, PostgreSQL, or automatic publishing in Phase 1.
+- No live AI providers, web search, API integrations, actual agents, databases,
+  orchestration frameworks, media generation, publishing, or dashboard in Phase 2.1.
 - Never commit credentials, API keys, `.env`, virtual environments, local
   databases, generated video, downloaded media, or large assets. Do not print
   secrets in logs. Keep local workflow outputs under ignored `data/`.
