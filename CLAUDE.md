@@ -9,7 +9,8 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 3.3 captions; read [CAPTIONS.md](docs/CAPTIONS.md), the
+The current scope is Phase 4.1, the Remotion renderer foundation; read
+[RENDERER.md](docs/RENDERER.md), Phase 3.3 [CAPTIONS.md](docs/CAPTIONS.md), the
 Phase 3.2 [STORYBOARD_AGENT.md](docs/STORYBOARD_AGENT.md), and Phase 3.1 local
 narration in [NARRATION.md](docs/NARRATION.md).
 Phase 2.9 real source preparation and production command remain in force;
@@ -17,7 +18,7 @@ read [CONTENT_PRODUCTION.md](docs/CONTENT_PRODUCTION.md) and
 [PERSISTENCE.md](docs/PERSISTENCE.md). Keep spending history separate and preserve
 all existing behavior in [OPENAI_PROVIDER.md](docs/OPENAI_PROVIDER.md). Do not
 execute paid requests or inspect/configure real credentials during implementation.
-Preserve Phases 1–3.2 and [WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md);
+Preserve Phases 1–3.3 and [WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md);
 see [FACT_CHECKING_AGENT.md](docs/FACT_CHECKING_AGENT.md) for factual review,
 see [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md) for script generation,
 see [RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) for the upstream worker and

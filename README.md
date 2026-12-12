@@ -233,7 +233,13 @@ studioflow-ai/
 │   ├── agents/                 Three workers, requests/results, and prompts
 │   ├── workflows/              In-memory orchestration, states, events, usage
 │   ├── storage/                SQLite projects/runs, persistence service, and export
-│   └── providers/              Mock/OpenAI adapters, contracts, parsing, spending ledger
+│   ├── providers/              Mock/OpenAI adapters, contracts, parsing, spending ledger
+│   └── render/                 Verified renderer asset preparation (Phase 4.1)
+├── renderer/                   Independent Remotion + React + TypeScript project
+│   ├── package.json            Pinned dependencies and npm commands (lockfile alongside)
+│   ├── src/                    Composition, scenes, captions, design system, manifest schema
+│   ├── tests/                  Vitest manifest, timeline, and Scene 01 tests
+│   └── public/fonts/           Vendored Inter woff2 files and OFL license
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
 │   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
@@ -242,6 +248,7 @@ studioflow-ai/
 │   ├── demo_persistence.py     Isolated save/reopen/export success and partial failure
 │   ├── workspace.py            Project registration, saved-run inspection, export CLI
 │   ├── run_content.py          Dry-run default; explicitly opt-in real content workflow
+│   ├── prepare_render.py       Verify production files and prepare renderer assets
 │   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
@@ -256,6 +263,7 @@ studioflow-ai/
 │   ├── test_spending.py            Decimal accounting, limits, and restart persistence
 │   ├── test_persistence.py         Workspace, transactions, service, export, and CLI
 │   ├── test_run_content.py         Source loading, dry-run guards, fake live execution
+│   ├── test_render_prepare.py      Renderer preparation identity and read-only checks
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -278,6 +286,7 @@ studioflow-ai/
     ├── OPENAI_PROVIDER.md      SDK adapter, secure setup, pricing, budgets, smoke command
     ├── PERSISTENCE.md          Workspace schema, repository, spending mapping, CLI, exports
     ├── CONTENT_PRODUCTION.md   Real source format, production command, review/cost report
+    ├── RENDERER.md             Remotion renderer setup, preparation, commands, licenses
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -345,13 +354,20 @@ For Phase 3.2, [STORYBOARD_AGENT.md](docs/STORYBOARD_AGENT.md) explains the
 StoryboardAgent. `python -m scripts.storyboard plan` verifies the approved script and
 narration identity and prints frame-exact scene windows offline. `demo` runs the mock
 provider, and `generate --provider openai --live` makes one bounded, ledger-reserved
-request. Storyboards are unreviewed plans; no renderer exists yet.
+request. Storyboards are unreviewed plans.
 
 For Phase 3.3, [CAPTIONS.md](docs/CAPTIONS.md) explains local synchronized captions:
 `uv sync --locked --extra narration --extra captions`, a one-time
 `python -m scripts.captions download-model`, then offline `plan`/`generate`/`show`.
 Captions use the approved script text with Whisper word timing and are exported as
 captions.json and captions.srt under ignored `data/`.
+
+For Phase 4.1, [RENDERER.md](docs/RENDERER.md) explains the Remotion renderer.
+`python -m scripts.prepare_render ...` verifies and copies the saved production files
+into ignored `renderer/public/prepared/current/`. Then, in `renderer/` with Node 22,
+run `npm ci`, `npm run studio`, `npm run typecheck`, `npm test` and
+`npm run render:scene01`. Scene 01 is animated; the other scenes are labeled preview
+placeholders.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

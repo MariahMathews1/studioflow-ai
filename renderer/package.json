@@ -1,0 +1,33 @@
+{
+  "name": "studioflow-renderer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "StudioFlow AI Remotion renderer (Phase 4.1 foundation).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12 <23"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "render:scene01": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-scene-01-preview.mp4 --frames=0-97",
+    "still:scene01": "remotion still src/index.ts Pilot ../data/renderer/out/pilot-scene-01-frame-060.png --frame=60",
+    "render:pilot-preview": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-full-preview.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -7,15 +7,19 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 3.3 local synchronized captions (docs/CAPTIONS.md),
-  after Phase 3.2 StoryboardAgent (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro
-  narration (docs/NARRATION.md). Preserve Phases 1–3.2 and stop after Phase 3.3
-  unless explicitly authorized. Captions show the approved script verbatim; local
+- The current scope is Phase 4.1, the Remotion renderer foundation (docs/RENDERER.md):
+  verified asset preparation, a validated manifest, an animated Scene 01, word-timed
+  captions, and labeled placeholders for the other scenes. It follows Phase 3.3 local
+  synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
+  (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
+  Preserve Phases 1–3.3 and stop after Phase 4.1 unless explicitly authorized. The
+  renderer reads only the ignored prepared copy, never data/. Placeholders must stay
+  clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local
   Whisper supplies timing only, offline after the separate download, and estimated
   timing must be labeled, never presented as exact. Storyboard timing is
   deterministic from measured narration; the model never chooses times. Visuals must
   not add unsupported claims. Live storyboard generation is one bounded, zero-retry,
-  ledger-reserved request with a traceable execution ID; no renderer exists yet.
+  ledger-reserved request with a traceable execution ID.
   Narration requires recorded owner approval of the exact saved script revision;
   approval never authorizes publication. Keep Kokoro optional, offline after the
   separate model download, and never truncate or rewrite approved text. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,

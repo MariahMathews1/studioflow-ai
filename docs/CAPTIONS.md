@@ -139,7 +139,7 @@ silently reused.
 Inter, weight 700 (600 allowed), 64 px. Off-white `#F8FAFC` text, with the active
 word highlighted cyan `#22D3EE`. At most two lines, inside the storyboard caption
 safe area **x=72, y=1320, width=936, height=260**. The validator ties the area to
-`ChannelStyle.caption_reserved_area`. No renderer is implemented.
+`ChannelStyle.caption_reserved_area`. Phase 4.1 renders this style in Remotion (see [RENDERER.md](RENDERER.md)).
 
 ## Limitations
 

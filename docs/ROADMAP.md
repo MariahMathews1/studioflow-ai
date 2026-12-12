@@ -363,3 +363,32 @@ The pilot caption plan passes every identity check. Both extras installed and
 imported in a throwaway venv. No model was downloaded and no audio was transcribed;
 the narration and storyboard were not regenerated. Rendering, publishing and
 frontend remain future work.
+
+## Phase 4.1 completion criteria
+
+- An independent Remotion + React + TypeScript project in `renderer/` with exact
+  pinned dependencies, a lockfile, all Remotion packages on one version, and Node 22.
+  npm commands for Studio, type checking, tests and preview renders.
+- A reusable channel design system: palette, typography, and locally vendored,
+  OFL-licensed Inter. No runtime external font requests.
+- A safe asset preparation operation that verifies script revision, approval,
+  workflow identity, narration fingerprint and hashes, storyboard execution and
+  caption integrity. It writes an ignored renderer manifest and an audio copy without
+  modifying originals.
+- Typed interfaces with runtime validation. A 1080 × 1920, 30 FPS, 2194-frame `Pilot`
+  composition with the original narration, frame-based scene selection and
+  storyboard safe areas.
+- Animated Scene 01 (frames 0–97). Word-timed captions in the caption safe area.
+  Labeled placeholders for scenes 02–06. A Scene 01 preview render verified with
+  FFprobe. See [RENDERER.md](RENDERER.md).
+
+**Phase 4.1 status: implemented.** Verification: **408 Python tests pass** (403
+existing + 5 render-preparation tests) with warnings treated as errors. All six
+environment checks pass. `npm run typecheck` is clean and **18 Vitest tests pass**.
+Real pilot preparation passed every identity check and left the originals
+byte-identical. Remotion Studio served the full timeline with the prepared manifest,
+audio and fonts. The Scene 01 render was checked with FFprobe: h264 1080 × 1920,
+30/1 fps, 98 frames, 3.267 s, AAC 48 kHz audio whose levels match the source
+narration. Narration, captions and storyboard were not regenerated, and no paid
+request was made. The remaining storyboard components, final scenes 02–06,
+review/approval of renders, publishing and the dashboard remain future work.

@@ -598,3 +598,40 @@ otherwise. Only `download-model` uses the network. Outputs live under
 `data/captions/.../<narration fingerprint>/<caption fingerprint>/`, written through a
 temporary directory. An intact identical output is reused, an edited one is refused,
 and `--force` supersedes rather than deletes.
+
+## ADR-048 — Prepared, verified copy as the only renderer input
+
+**Status:** Implemented in Phase 4.1.
+
+Remotion reads only `renderer/public/prepared/current/`, which is ignored by Git.
+`studioflow_ai/render/prepare.py` reuses the storyboard input loader and the
+storyboard and caption loaders. It cross-checks every identity field, the hashes and
+total frames, copies the narration WAV through a temporary folder after a SHA-256
+check, and swaps the folder into place. The renderer never touches `data/`, so
+production files cannot be altered by preview work, and a failed check leaves the
+previous preparation in place. The renderer validates the manifest again at runtime
+with zod plus cross-field timeline checks. Two-sided validation keeps the Python and
+TypeScript contracts honest without a shared code generator.
+
+## ADR-049 — Vendored Inter fonts and original code-generated graphics
+
+**Status:** Implemented in Phase 4.1.
+
+Inter 400/600/700 Latin woff2 files from `@fontsource/inter` 5.3.1 (OFL-1.1) are
+committed with their license under `renderer/public/fonts/` and loaded with
+`@remotion/fonts`. This avoids Google Fonts runtime requests and keeps renders
+deterministic offline. Scene graphics are original SVG driven by
+`useCurrentFrame()`. Motion math is kept in pure, unit-tested modules. No stock
+imagery is used.
+
+## ADR-050 — Exact pins: Remotion 4.0.549, React 19, zod 4, TypeScript 5.9
+
+**Status:** Implemented in Phase 4.1.
+
+All `@remotion/*` packages are pinned to 4.0.549 and the lockfile confirms that every
+transitive Remotion package matches. zod 4 matches Remotion's own zod-based
+schema tooling (since 4.0.426). TypeScript stays on 5.9.3 rather than the new native
+7.x line, for tooling compatibility. Vitest 5 requires Node 22.12+, which sets the
+renderer's `engines` field. Remotion is source-available, not open source. It is free
+for individuals and companies of up to 3 people, so the owner must confirm license
+status before monetized publication.

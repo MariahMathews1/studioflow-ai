@@ -239,4 +239,4 @@ This example is not model output. A hand-written scene-03 draft was run through
   unsupported claim. Human visual review remains required.
 - A single invalid model response fails the whole request (no repair, no retry).
   The failure and its spending stay traceable.
-- No renderer, captions, assets or approval of storyboards exist yet.
+- Storyboards are not reviewed or approved. Captions (Phase 3.3) and a renderer preview (Phase 4.1, [RENDERER.md](RENDERER.md)) exist, but the planned components are mostly not implemented.

@@ -195,9 +195,13 @@ role. Operational failures stop execution and preserve the successful prefix.
   character-by-character to the approved script (which stays authoritative), labels
   interpolated or mismatched words, and groups words into non-overlapping captions
   exported as captions.json and captions.srt. See [CAPTIONS.md](CAPTIONS.md).
-- **Remotion / React / TypeScript:** future deterministic scene composition and
-  animated captions. Introduce a renderer directory and JavaScript manifest in
-  the rendering phase, when contracts and real scenes exist.
+- **Remotion renderer (foundation implemented in Phase 4.1):** studioflow_ai/render
+  verifies the saved storyboard, narration and captions, and writes a derived manifest
+  and audio copy to ignored renderer/public/prepared/current/. The independent
+  renderer/ project (Remotion 4.0.549, React 19, TypeScript) validates that manifest
+  at runtime. It composes the 1080 × 1920, 30 FPS pilot with an animated Scene 01,
+  word-timed captions and labeled placeholders for the other scenes. See
+  [RENDERER.md](RENDERER.md).
 - **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
   Their installed versions are checked. FFprobe measures narration audio (Phase 3.1);
   video processing is not implemented.
