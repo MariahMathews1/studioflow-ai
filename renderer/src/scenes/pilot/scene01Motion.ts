@@ -1,6 +1,8 @@
 /** Deterministic nozzle choreography for scene 01 (pure: no React/Remotion imports). */
+import { easings } from "../../motion/easing";
+import { type Point, lerpPoint as lerp, quadPoint } from "../../motion/geometry";
 
-export type Point = { x: number; y: number };
+export type { Point };
 
 export const BED = { left: 230, right: 850, top: 1110, height: 26 } as const;
 export const START: Point = { x: 540, y: 860 };
@@ -18,14 +20,9 @@ export const TIMING = {
   trailFrames: 22,
 } as const;
 
-const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 /** Smooth ease-in-out (cubic), used for every move. */
-export const ease = (t: number) => {
-  const x = clamp(t);
-  return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
-};
-const lerp = (a: Point, b: Point, t: number): Point => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-const quad = (a: Point, c: Point, b: Point, t: number): Point => lerp(lerp(a, c, t), lerp(c, b, t), t);
+export const ease = easings.inOutCubic;
+const quad = quadPoint;
 
 /** Nozzle tip position at a (possibly fractional) scene-local frame. */
 export function tipAt(frame: number): Point {

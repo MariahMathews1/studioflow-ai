@@ -237,8 +237,10 @@ studioflow-ai/
 │   └── render/                 Verified renderer asset preparation (Phase 4.1)
 ├── renderer/                   Independent Remotion + React + TypeScript project
 │   ├── package.json            Pinned dependencies and npm commands (lockfile alongside)
-│   ├── src/                    Composition, scenes, captions, design system, manifest schema
-│   ├── tests/                  Vitest manifest, timeline, and Scene 01 tests
+│   ├── src/                    Composition, captions, design system, manifest schema;
+│   │                           motion/ utilities, graphics/ primitives, storyboard/ registry,
+│   │                           scenes/pilot/ compositions and geometry
+│   ├── tests/                  Vitest manifest, timeline, motion, registry, and scene tests
 │   └── public/fonts/           Vendored Inter woff2 files and OFL license
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
@@ -366,8 +368,10 @@ For Phase 4.1, [RENDERER.md](docs/RENDERER.md) explains the Remotion renderer.
 `python -m scripts.prepare_render ...` verifies and copies the saved production files
 into ignored `renderer/public/prepared/current/`. Then, in `renderer/` with Node 22,
 run `npm ci`, `npm run studio`, `npm run typecheck`, `npm test` and
-`npm run render:scene01`. Scene 01 is animated; the other scenes are labeled preview
-placeholders.
+`npm run render:scene01`. Phase 4.2 adds a reusable graphics library, a storyboard
+component registry and animated Scenes 02–03. `npm run render:scenes01-03` renders
+frames 0–739 to `data/renderer/out/pilot-scenes-01-03-preview.mp4`. Scenes 04–06
+remain labeled preview placeholders.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

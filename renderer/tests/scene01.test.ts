@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseManifest } from "../src/data/schema";
-import { BED, START, TARGET_A, TARGET_B, TIMING, tipAt, trailPoints } from "../src/scenes/scene01Motion";
+import { BED, START, TARGET_A, TARGET_B, TIMING, tipAt, trailPoints } from "../src/scenes/pilot/scene01Motion";
 
 describe("scene 01 nozzle motion", () => {
   it("starts, visits both targets and settles", () => {

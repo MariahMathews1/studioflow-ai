@@ -635,3 +635,33 @@ schema tooling (since 4.0.426). TypeScript stays on 5.9.3 rather than the new na
 renderer's `engines` field. Remotion is source-available, not open source. It is free
 for individuals and companies of up to 3 people, so the owner must confirm license
 status before monetized publication.
+
+## ADR-051 — Reusable primitives, honest registry, bound hand-built compositions
+
+**Status:** Implemented in Phase 4.2.
+
+The renderer has three layers: pure frame-based motion utilities; prop-driven React
+and SVG primitives with no pilot content; and pilot compositions that hold all scene
+geometry in local config files. The storyboard says *what* each beat shows but
+carries no coordinates, so a generic "render any storyboard" engine would have to
+invent geometry. Instead, a typed registry records which storyboard component
+types have primitives. A tested check keeps it in step with Python's
+`ComponentType`. Each composition declares a binding: script ID, scene ID, the exact
+beat component sequence and minimum beat lengths. Anything that does not match
+falls back to the labeled placeholder with its reason. Compositions read beat
+windows from the manifest, so small retimings keep animation anchored to the
+narration. The Python `renderer_status` stays `planned`, so the storyboard prompt
+and its spec do not change. A Python-side status change can follow once the
+storyboard agent should rely on it.
+
+## ADR-052 — Global backdrop and position-matched scene continuity
+
+**Status:** Implemented in Phase 4.2.
+
+The channel backdrop is now rendered once by `Pilot` on the global frame, instead of
+inside each scene. Its drifting dot grid is therefore continuous across scene cuts.
+Scene 01's pixels are unchanged, which was verified byte-for-byte on stills.
+Continuity between scenes comes from shared geometry rather than a transition
+framework: Scene 02's final instruction-mark positions are exported and are where
+Scene 03's marks begin, and one model profile drives the wireframe, the slice
+contours and every layer.

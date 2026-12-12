@@ -392,3 +392,32 @@ audio and fonts. The Scene 01 render was checked with FFprobe: h264 1080 × 1920
 narration. Narration, captions and storyboard were not regenerated, and no paid
 request was made. The remaining storyboard components, final scenes 02–06,
 review/approval of renders, publishing and the dashboard remain future work.
+
+## Phase 4.2 completion criteria
+
+- A reusable, frame-driven graphics library with no new dependencies. It covers
+  illustration containers, grids, axes, arrows, diagram nodes, moving markers, path
+  tracing, isometric shapes, layer stacks, labels, animated text, and motion and
+  easing utilities, all reusing the channel tokens, fonts and safe areas.
+- A typed component registry that maps storyboard component types to React
+  primitives with honest implemented/planned status. Pilot compositions, with
+  explicit local geometry, are kept separate from the reusable primitives. Bindings
+  render a composition only for the matching script, beat components and beat
+  lengths; anything else falls back to the labeled placeholder.
+- Animated Scene 02 (model → slicer → layer-organized instruction marks) and
+  Scene 03 (G-code label → grid → continuous illustrative square route). Beat
+  boundaries are verified against the prepared manifest. Scene 01, narration,
+  captions, storyboard timing and validation are unchanged.
+- Tests for motion utilities, components, beat selection and timeline boundaries.
+  Stills of every new beat. A Scenes 01–03 preview render verified with FFprobe.
+  See [RENDERER.md](RENDERER.md).
+
+**Phase 4.2 status: implemented.** Verification: **408 Python tests pass** with
+warnings treated as errors, and all six environment checks pass. `npm run typecheck`
+is clean and **39 Vitest tests pass** (18 existing + 21 new). Scene 01 stills at
+frames 5, 20, 60 and 90 are byte-identical to the Phase 4.1 renders. The
+`render:scenes01-03` output was checked with FFprobe: h264 1080 × 1920, 30/1 fps,
+740 frames, 24.667 s, AAC 48 kHz stereo audio whose levels match the source
+narration. No paid request was made, and no production artifact was regenerated or
+modified. Scenes 04–06, the three planned components, transitions, music, publishing
+and the dashboard remain future work.

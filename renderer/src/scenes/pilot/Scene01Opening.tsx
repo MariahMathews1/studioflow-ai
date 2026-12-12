@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, typography } from "../design/tokens";
-import type { Scene } from "../data/schema";
+import { colors } from "../../design/tokens";
+import type { Scene } from "../../data/schema";
+import { AnimatedText } from "../../graphics";
 import { BED, CANDIDATES, TARGET_A, TARGET_B, TIMING, tipAt, trailPoints, type Point } from "./scene01Motion";
 
 /**
@@ -24,9 +25,9 @@ export const Scene01Opening: React.FC<{ scene: Scene }> = ({ scene }) => {
 
   return (
     <AbsoluteFill>
-      <Backdrop frame={frame} />
+      {/* The channel Backdrop is rendered once by Pilot, on the global frame. */}
       <AbsoluteFill style={{ opacity: exit }}>
-        <Title text={title} frame={frame} fps={fps} />
+        <AnimatedText text={title} frame={frame} fps={fps} top={300} />
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
           <defs>
             <filter id="s01-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -58,60 +59,6 @@ export const Scene01Opening: React.FC<{ scene: Scene }> = ({ scene }) => {
         </svg>
       </AbsoluteFill>
     </AbsoluteFill>
-  );
-};
-
-const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
-  const dots = interpolate(frame, [0, 18], [0, 0.55], { extrapolateRight: "clamp" });
-  return (
-    <AbsoluteFill
-      style={{
-        background: `radial-gradient(ellipse 85% 55% at 50% 48%, #16233D 0%, ${colors.background} 70%)`,
-      }}
-    >
-      <svg width={1080} height={1920} style={{ position: "absolute", opacity: dots }}>
-        <defs>
-          <pattern id="s01-dots" width="44" height="44" patternUnits="userSpaceOnUse"
-            patternTransform={`translate(0 ${-frame * 0.35})`}>
-            <circle cx="22" cy="22" r="1.8" fill={colors.line} />
-          </pattern>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#s01-dots)" />
-      </svg>
-    </AbsoluteFill>
-  );
-};
-
-const Title: React.FC<{ text: string; frame: number; fps: number }> = ({ text, frame, fps }) => {
-  const words = text.split(" ");
-  const underline = interpolate(frame, [22, 36], [0, 1], {
-    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic),
-  });
-  return (
-    <div style={{ position: "absolute", top: 300, left: 72, width: 936, textAlign: "center" }}>
-      <div style={{ display: "inline-flex", gap: 26, fontSize: typography.display.size,
-        fontWeight: 700, letterSpacing: typography.display.letterSpacing, lineHeight: 1.05 }}>
-        {words.map((word, index) => {
-          const enter = spring({ frame: frame - 3 - index * 5, fps, config: { damping: 14, mass: 0.7 } });
-          const last = index === words.length - 1;
-          return (
-            <span key={index} style={{
-              position: "relative", display: "inline-block",
-              color: last ? colors.cyan : colors.text,
-              opacity: enter, transform: `translateY(${(1 - enter) * 48}px)`,
-              textShadow: last ? `0 0 34px ${colors.cyan}66` : "0 6px 24px rgba(0,0,0,0.45)",
-            }}>
-              {word}
-              {last ? (
-                <span style={{ position: "absolute", left: 0, bottom: -14, height: 9, borderRadius: 5,
-                  width: `${underline * 100}%`, background: colors.amber,
-                  boxShadow: `0 0 18px ${colors.amber}99` }} />
-              ) : null}
-            </span>
-          );
-        })}
-      </div>
-    </div>
   );
 };
 

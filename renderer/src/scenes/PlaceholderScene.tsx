@@ -3,9 +3,10 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { colors } from "../design/tokens";
 import type { Scene } from "../data/schema";
 import { beatIndexAtFrame } from "../data/timeline";
+import { isComponentType, isImplemented } from "../storyboard/components";
 
 /** TEMPORARY development placeholder generated from real storyboard metadata. Not final artwork. */
-export const PlaceholderScene: React.FC<{ scene: Scene }> = ({ scene }) => {
+export const PlaceholderScene: React.FC<{ scene: Scene; reasons?: readonly string[] }> = ({ scene, reasons = [] }) => {
   const local = useCurrentFrame();
   const frame = scene.start_frame + local;
   const beatIndex = Math.max(0, beatIndexAtFrame(scene, frame));
@@ -13,6 +14,8 @@ export const PlaceholderScene: React.FC<{ scene: Scene }> = ({ scene }) => {
   const beatProgress = (frame - beat.start_frame) / (beat.end_frame - beat.start_frame);
   const enter = interpolate(local, [0, 8], [0, 1], { extrapolateRight: "clamp" });
   const span = scene.end_frame - scene.start_frame;
+  const support = !isComponentType(beat.component) ? "unknown component"
+    : isImplemented(beat.component) ? "primitives available · composition pending" : "component planned";
 
   return (
     <AbsoluteFill style={{ background: colors.background, color: colors.text, opacity: enter }}>
@@ -30,7 +33,7 @@ export const PlaceholderScene: React.FC<{ scene: Scene }> = ({ scene }) => {
         <div style={{ marginTop: 44, padding: 34, borderRadius: 28, background: colors.surface,
           border: `2px solid ${colors.line}` }}>
           <div style={{ fontSize: 30, fontWeight: 600, color: colors.purple, letterSpacing: 2 }}>
-            {beat.beat_id} · {beat.component} · {beat.animation} · component planned
+            {beat.beat_id} · {beat.component} · {beat.animation} · {support}
           </div>
           <div style={{ marginTop: 16, display: "flex", gap: 14, flexWrap: "wrap" }}>
             {beat.on_screen_text.map((text) => (
@@ -43,6 +46,9 @@ export const PlaceholderScene: React.FC<{ scene: Scene }> = ({ scene }) => {
             <div style={{ width: `${Math.min(1, beatProgress) * 100}%`, height: 10, borderRadius: 5, background: colors.cyan }} />
           </div>
         </div>
+        {reasons.length ? (
+          <div style={{ marginTop: 22, fontSize: 28, color: colors.muted }}>Not composed: {reasons.join("; ")}</div>
+        ) : null}
         <div style={{ marginTop: 34, position: "relative", height: 22 }}>
           {scene.beats.map((b, i) => (
             <div key={b.beat_id} style={{ position: "absolute", top: 0, height: 22, borderRadius: 6,

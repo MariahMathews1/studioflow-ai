@@ -1,22 +1,26 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Captions } from "./components/Captions";
 import { SafeAreaGuides } from "./components/SafeAreaGuides";
-import type { RenderManifest, Scene } from "./data/schema";
+import type { RenderManifest } from "./data/schema";
 import { colors, fontFamily } from "./design/tokens";
+import { Backdrop } from "./graphics";
 import { PlaceholderScene } from "./scenes/PlaceholderScene";
-import { Scene01Opening } from "./scenes/Scene01Opening";
+import { PILOT_COMPOSITIONS } from "./scenes/pilot/compositions";
+import { resolveComposition } from "./storyboard/resolve";
 
 export type PilotProps = {
   manifest: RenderManifest | null;
   showGuides: boolean;
 };
 
-/** Completed scene components; every other storyboard scene renders a labeled placeholder. */
-const COMPLETED: Record<string, React.FC<{ scene: Scene }>> = { "scene-01": Scene01Opening };
-
+/**
+ * Scenes render through a bound composition when one matches (same script, same beat
+ * components, long enough beats); every other scene renders a labeled placeholder.
+ */
 export const Pilot: React.FC<PilotProps> = ({ manifest, showGuides }) => {
+  const frame = useCurrentFrame();
   if (!manifest) {
     return (
       <AbsoluteFill style={{ background: colors.background, color: colors.text, fontFamily,
@@ -28,12 +32,13 @@ export const Pilot: React.FC<PilotProps> = ({ manifest, showGuides }) => {
   return (
     <AbsoluteFill style={{ background: colors.background, fontFamily }}>
       <Audio src={staticFile(manifest.audio.file)} />
+      <Backdrop frame={frame} />
       {manifest.scenes.map((scene) => {
-        const Component = COMPLETED[scene.scene_id] ?? PlaceholderScene;
+        const { composition, reasons } = resolveComposition(PILOT_COMPOSITIONS, scene, manifest.identity.script_id);
         return (
           <Sequence key={scene.scene_id} name={scene.scene_id} from={scene.start_frame}
             durationInFrames={scene.end_frame - scene.start_frame}>
-            <Component scene={scene} />
+            {composition ? <composition.Component scene={scene} /> : <PlaceholderScene scene={scene} reasons={reasons} />}
           </Sequence>
         );
       })}

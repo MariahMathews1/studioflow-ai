@@ -199,8 +199,11 @@ role. Operational failures stop execution and preserve the successful prefix.
   verifies the saved storyboard, narration and captions, and writes a derived manifest
   and audio copy to ignored renderer/public/prepared/current/. The independent
   renderer/ project (Remotion 4.0.549, React 19, TypeScript) validates that manifest
-  at runtime. It composes the 1080 × 1920, 30 FPS pilot with an animated Scene 01,
-  word-timed captions and labeled placeholders for the other scenes. See
+  at runtime. It composes the 1080 × 1920, 30 FPS pilot with word-timed captions.
+  Phase 4.2 adds frame-based motion utilities, reusable graphics primitives and a
+  typed registry from storyboard component types to those primitives. Hand-built
+  pilot compositions (Scenes 01–03) render only through bindings that match the
+  script and beat components; other scenes stay labeled placeholders. See
   [RENDERER.md](RENDERER.md).
 - **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
   Their installed versions are checked. FFprobe measures narration audio (Phase 3.1);
