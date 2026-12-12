@@ -154,6 +154,11 @@ def _load_existing(directory: Path) -> NarrationManifest:
     return manifest
 
 
+def load_narration(directory: Path) -> NarrationManifest:
+    """Load a saved narration only if narration.json and every audio hash are intact."""
+    return _load_existing(Path(directory))
+
+
 def generate_narration(
     repository: WorkspaceRepository, data_dir: Path, provider: NarrationProvider, *,
     workflow_id: UUID, script_id: UUID, revision: int, settings: NarrationSettings,

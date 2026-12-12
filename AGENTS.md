@@ -7,8 +7,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–2.9 and stop after Phase 3.1 unless explicitly authorized.
+- The current scope is Phase 3.2 StoryboardAgent (docs/STORYBOARD_AGENT.md), after
+  Phase 3.1 local Kokoro narration (docs/NARRATION.md). Preserve Phases 1–3.1 and
+  stop after Phase 3.2 unless explicitly authorized. Storyboard timing is
+  deterministic from measured narration; the model never chooses times. Visuals must
+  not add unsupported claims. Live storyboard generation is one bounded, zero-retry,
+  ledger-reserved request with a traceable execution ID; no renderer exists yet.
   Narration requires recorded owner approval of the exact saved script revision;
   approval never authorizes publication. Keep Kokoro optional, offline after the
   separate model download, and never truncate or rewrite approved text. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,

@@ -14,7 +14,7 @@ from .providers import (
 )
 from .service import (
     DEFAULT_SAMPLE_TEXT, ExistingOutputError, FFprobeError, generate_narration, generate_sample,
-    measure_duration, plan_narration, timing_report,
+    load_narration, measure_duration, plan_narration, timing_report,
 )
 
 __all__ = [
@@ -24,6 +24,6 @@ __all__ = [
     "NarrationManifest", "NarrationModelMissingError", "NarrationProvider",
     "NarrationProviderError", "NarrationSettings", "ScriptMismatchError", "SegmentAudio",
     "SynthesizedSpeech", "TimingReport", "download_kokoro_model", "find_approval",
-    "generate_narration", "generate_sample", "list_approvals", "load_saved_script",
+    "generate_narration", "generate_sample", "list_approvals", "load_narration", "load_saved_script",
     "measure_duration", "plan_narration", "record_approval", "script_sha256", "timing_report",
 ]

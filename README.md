@@ -341,6 +341,12 @@ For Phase 3.1, [NARRATION.md](docs/NARRATION.md) explains local Kokoro-82M narra
 owner approval of the exact saved script revision; approval never authorizes
 publication. Outputs and approvals stay under ignored `data/`.
 
+For Phase 3.2, [STORYBOARD_AGENT.md](docs/STORYBOARD_AGENT.md) explains the
+StoryboardAgent. `python -m scripts.storyboard plan` verifies the approved script and
+narration identity and prints frame-exact scene windows offline. `demo` runs the mock
+provider, and `generate --provider openai --live` makes one bounded, ledger-reserved
+request. Storyboards are unreviewed plans; no renderer exists yet.
+
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;
 ordinary software should validate data, manage files and workflow state, render

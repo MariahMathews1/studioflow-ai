@@ -548,3 +548,28 @@ fingerprint of script, settings and model, and reused when intact. `--force`
 supersedes the old output instead of deleting it. A SQLite approvals table can
 replace the files later, through an explicit schema migration.
 
+## ADR-044 — The model plans visuals; software owns time
+
+**Status:** Implemented in Phase 3.2.
+
+The StoryboardDraft schema contains no time fields. The model ties each beat to a
+verbatim narration cue. Deterministic code maps cues onto FFprobe-measured segment
+windows (each window keeps its trailing pause) at 30 FPS, rounding the total up so
+the audio is never cut. It enforces one scene per segment, contiguous beats of at
+least 0.4 s, and claim scoping (segment ⊇ scene ⊇ beat). It also flags visible text
+that is absent from the narration and cited claims. Invalid output fails with fixed
+codes, without repair or retry. Beat times are labeled word-proportional estimates.
+
+## ADR-045 — One bounded live storyboard call per execution, traced before the request
+
+**Status:** Implemented in Phase 3.2.
+
+The live storyboard reuses OpenAIProvider and the existing spending ledger. The
+budget scope is a new execution_id, under the $5 monthly and $0.50 limits, with
+`max_calls_per_workflow=1`. execution.json links that ID to the project, workflow,
+script hash and narration fingerprint before any request. A failure leaves
+failure.json, and any reservation stays in the ledger. A further live run for the
+same narration requires `--allow-another`. Results are files under ignored data/
+rather than a new workspace table, which keeps workspace schema v1 unchanged.
+StoryboardAgent lives in studioflow_ai/storyboard/ to avoid a narration → storage →
+workflows → agents import cycle.

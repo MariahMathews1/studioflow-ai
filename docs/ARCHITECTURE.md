@@ -184,6 +184,12 @@ role. Operational failures stop execution and preserve the successful prefix.
   Kokoro-82M, or a fake one for tests), assembles narration.wav with the stdlib wave
   module, and records FFprobe-measured timing and provenance in narration.json. See
   [NARRATION.md](NARRATION.md).
+- **StoryboardAgent (implemented in Phase 3.2):** studioflow_ai/storyboard verifies
+  the saved script, approval and narration manifest, makes one AIProvider call for a
+  time-free StoryboardDraft, then deterministically maps narration cues onto measured
+  segment windows to produce a frame-exact Storyboard. It uses the channel style and
+  a planned (not yet rendered) component vocabulary. See
+  [STORYBOARD_AGENT.md](STORYBOARD_AGENT.md).
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

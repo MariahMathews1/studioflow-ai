@@ -2,7 +2,7 @@
 
 Each phase has an observable completion gate. Plans below do not imply a working
 implementation. The current assignment stops after Phase 2.9 production-command
-preparation. Phase 3.1 (local narration) is authorized and implemented; see below.
+preparation. Phases 3.1 (local narration) and 3.2 (StoryboardAgent) are authorized and implemented; see below.
 No billable API execution is authorized during implementation.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
@@ -317,3 +317,25 @@ imported cleanly in a throwaway Python 3.12 arm64 venv. No model weights were
 downloaded, no speech was synthesized and no paid calls were made during
 implementation. The owner generates the pilot narration separately. Captions,
 storyboard, assets, rendering and publishing remain Phase 3+/4 plans.
+
+## Phase 3.2 completion criteria
+
+- Add StoryboardAgent on the existing AIProvider pattern, with typed Pydantic
+  storyboard contracts: scenes, segment references, beats, animation, on-screen
+  text, graphic elements, layout, motion, transitions, assets and claim references.
+- Load and verify the exact saved script, approval and narration manifest: project,
+  workflow, revision, script hash, narration fingerprint and audio hashes.
+- Use measured narration as authoritative. Deterministic code tiles the full audio
+  timeline, including pauses, with no gaps, overlaps or out-of-range times.
+- Define the channel style and a 10-component vocabulary, all marked planned (no
+  renderer implemented).
+- Allow one explicitly authorized, bounded, zero-retry live request through the
+  existing spending ledger under a separate execution ID. Dry-run, mock demo and
+  inspection CLI. See [STORYBOARD_AGENT.md](STORYBOARD_AGENT.md).
+
+**Phase 3.2 status: implemented.** Verification: **386 tests pass** (366 existing +
+20 storyboard tests) with warnings treated as errors; all six environment checks
+pass. The pilot dry-run passes every identity check and tiles 2,194 frames
+(73.125 s audio). Its estimated maximum request cost is $0.061. No paid request was
+made. The existing narration, workspace and spending ledger were not modified. The
+Remotion renderer, captions, asset production and publishing remain future work.
