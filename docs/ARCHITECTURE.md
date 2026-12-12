@@ -14,8 +14,13 @@ revisions. These are in-memory data contracts. Phase 2.2 adds the `AIProvider`
 protocol, generation envelopes, deterministic `MockAIProvider`, provider errors,
 and structured parsing in `studioflow_ai/providers/`. See
 [AI_PROVIDERS.md](AI_PROVIDERS.md) for injection and offline examples.
-There is no workflow engine, persistent database, live AI client, specialized
-agent, renderer, dashboard, or approval workflow yet.
+Phase 2.3 adds the first specialized worker in `studioflow_ai/agents/`:
+ResearchAgent receives an AIProvider and extracts a ResearchBrief from supplied
+source excerpts. It checks returned sources against authoritative input records
+and preserves simulation/not-fact-checked labels. See
+[RESEARCH_AGENT.md](RESEARCH_AGENT.md). There is no workflow engine, persistent
+database, live AI client, scriptwriting/fact-checking agent, renderer, dashboard,
+or approval workflow yet.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -74,6 +79,12 @@ An automated fact checker is an additional review, not proof of truth. The human
 editor resolves contested claims. The workflow manager role has no authority to
 bypass validation, budget checks, or human approval.
 
+The implemented ResearchAgent covers extraction from supplied excerpts only;
+source discovery/retrieval remains future work. It makes one provider call and
+reuses structured parsing. No generic agent base class or registry is introduced.
+A future scriptwriter will consume its brief and reference claim IDs, carrying
+simulation and review metadata alongside the artifact.
+
 ## Components and boundaries
 
 - **Python application:** orchestrates steps, configuration, validation, file
@@ -97,6 +108,12 @@ bypass validation, budget checks, or human approval.
   Live text adapters, TTS, and caption alignment are deferred. Prefer local
   options where quality and Apple Silicon resource limits permit. No live
   provider or voice model is selected; evaluate licenses and actual cost later.
+- **Research worker (implemented in Phase 2.3):** ResearchRequest distinguishes
+  provenance metadata from excerpt evidence. Persistent system instructions are
+  a Python constant; task/source material is separate JSON data. ResearchResult
+  contains the brief and selected usage/simulation metadata, without raw generation
+  envelopes. Grounding rejects unknown sources, altered records, project drift,
+  and citations lacking excerpts. This does not establish factual verification.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

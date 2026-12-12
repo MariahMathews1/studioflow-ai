@@ -26,6 +26,10 @@ criteria; it does not create scripts, assets, narration, or video.
   independent confirmation.
 - Track uncertainty and disagreement explicitly. Do not invent citations,
   quotations, measurements, demonstrations, or performance statistics.
+- For the Phase 2.3 research worker, supply actual supporting material in source
+  excerpts. Titles, URLs, and provenance notes alone are not evidence. Keep source
+  records unchanged and retain simulation/synthetic labels with handoffs. Passing
+  structural checks must never be presented as factual verification.
 - Label analogies and simplifications. Explain their limits when omitting those
   limits would mislead. Avoid presenting one implementation as universal.
 - A fact-checking agent can miss errors. Human review must resolve unsupported

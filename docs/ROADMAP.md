@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.2 offline providers.
+implementation. The current assignment stops after Phase 2.3 offline research.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -16,7 +16,16 @@ remain unimplemented; Phase 2 as a whole is not complete.
 deterministic offline mock, safe errors, usage reporting, and structured response
 parsing are implemented. The full suite passes 69 tests (38 existing, 31 provider
 tests), and environment verification passes all six checks. No live integration,
-paid request, specialized agent, or real pilot research is implemented.
+paid request, specialized agent, or real pilot research was implemented in 2.2.
+
+**Phase 2.3 status: implemented.** ResearchAgent accepts typed topics and supplied
+sources, calls an injected provider once, parses ResearchBrief output, checks
+source grounding, and preserves simulation/not-fact-checked labels. The offline
+demo uses synthetic material only. No real research has been verified;
+scriptwriting, fact checking, and Phase 2 as a whole remain incomplete.
+The complete suite passes 97 tests (69 existing plus 28 research-agent tests),
+including execution with socket/DNS entry points blocked. All six environment
+checks pass with the documented Node PATH and Python virtual environment.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -88,10 +97,24 @@ This checklist defines the gate; it does not claim that future phases are done.
 - Document architecture, examples, limitations, and future adapter requirements
   in [AI_PROVIDERS.md](AI_PROVIDERS.md). Add no dependencies or live integrations.
 
+## Phase 2.3 completion criteria
+
+- Add a small agents package and inject the existing AIProvider protocol.
+- Validate research context and require excerpt evidence, not metadata alone.
+- Separate system instructions from untrusted JSON task/source data.
+- Include ResearchBrief schema information and reuse structured response parsing.
+- Reject unknown IDs, altered source records, missing evidence, and project drift.
+- Preserve usage and simulation metadata; never imply factual verification.
+- Reuse safe errors; add no retries, fallbacks, paid calls, or live tools.
+- Demonstrate the synthetic pilot with `.venv/bin/python -m scripts.demo_research`.
+- Keep all 69 existing tests passing and add focused research/offline tests; run
+  the complete suite and environment verification. Document behavior and limits
+  in [RESEARCH_AGENT.md](RESEARCH_AGENT.md).
+
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Select any future
 provider separately, retain human review, and meet cost controls before paid
-requests. No live research, agents, approval workflow, or media production is
-authorized by Phase 2.2.
+requests. No live research, other specialized agents, approval workflow, or media
+production is authorized by Phase 2.3.

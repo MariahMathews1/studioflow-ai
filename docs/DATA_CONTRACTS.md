@@ -1,11 +1,13 @@
 # Agent data contracts — Phase 2.1
 
 Phase 2.1 implements data shapes and validation in `studioflow_ai/models.py`.
-There are no live agents, research requests, database operations, or approval
-workflow. All examples in `tests/fixtures/synthetic_pilot.json` are fictional.
+There are no live model requests, database operations, or approval workflow.
+All examples in `tests/fixtures/synthetic_pilot.json` are fictional.
 Phase 2.2 adds offline generation envelopes and parsing without changing these
 contracts; see [AI_PROVIDERS.md](AI_PROVIDERS.md). Parsing a provider's response
 does not replace `VideoProject` aggregate validation or factual verification.
+Phase 2.3 adds ResearchRequest/ResearchResult and a supplied-evidence worker without
+changing the nine existing models; see [RESEARCH_AGENT.md](RESEARCH_AGENT.md).
 
 ## Why Pydantic?
 
@@ -195,3 +197,8 @@ prove that a URL exists, an excerpt is genuine, a source is reliable, a cited
 source supports the claim, or a reviewer actually checked it. Those require
 source inspection, editorial judgment, and future human review processes.
 See [CONTENT_GUIDELINES.md](CONTENT_GUIDELINES.md) for the evidence requirements.
+
+The research worker requires explicit excerpts, not provenance notes alone, for
+every cited source. Generated records must match authoritative supplied records.
+Its ResearchResult labels simulation/synthetic inputs and always reports
+not_fact_checked; validation does not create a FactCheckReport or approval.

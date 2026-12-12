@@ -6,8 +6,8 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1, 2.1, and 2.2 complete.** Typed data contracts and an
-offline AI provider interface with deterministic mocks are implemented.
+**Current status: Phases 1, 2.1, 2.2, and 2.3 complete.** Typed data contracts,
+offline providers, and a supplied-evidence ResearchAgent are implemented.
 No live AI integrations, video rendering, database, dashboard, publishing, or
 spending enforcement is implemented. The first future pilot is
 **“How does a 3D printer know where to move?”**
@@ -74,6 +74,18 @@ timeouts. Phase 2.1 tests cover the nine contracts, references, duration rules,
 review statuses, JSON round trips, and revision-specific approval records.
 Phase 2.2 tests cover provider envelopes, deterministic mocks, simulated usage and
 failures, structured parsing, and execution with network entry points blocked.
+Phase 2.3 adds input validation, request/prompt construction, source grounding,
+safe failures, simulation labels, contract compatibility, and offline demo tests.
+
+Run the synthetic research demonstration without network access or credentials:
+
+```sh
+.venv/bin/python -m scripts.demo_research
+```
+
+It prints a JSON research result labeled simulated and not fact-checked. The mock
+returns canned content; it does not conduct real research. See
+[RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) for the interface and evidence rules.
 
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
@@ -108,13 +120,16 @@ studioflow-ai/
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
 │   ├── models.py               Nine typed research/script/review contracts
+│   ├── agents/                 Research worker, request/result, and system prompt
 │   └── providers/              Generation contracts, protocol, mock, errors, parsing
 ├── scripts/
+│   ├── demo_research.py        Offline synthetic research demonstration
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
 │   ├── test_models.py          Contract validation and JSON round-trip tests
 │   ├── test_providers.py       Offline providers and structured response tests
+│   ├── test_research_agent.py  Research inputs, grounding, safety, and offline demo
 │   └── fixtures/
 │       └── synthetic_pilot.json  Fictional printer pilot data; not verified research
 ├── data/
@@ -126,6 +141,7 @@ studioflow-ai/
     ├── DECISIONS.md            Architectural decisions and rationale
     ├── DATA_CONTRACTS.md       Model relationships, validation, and handoff examples
     ├── AI_PROVIDERS.md         Offline provider interface, mocks, and examples
+    ├── RESEARCH_AGENT.md       Supplied-evidence worker and offline demonstration
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -145,7 +161,13 @@ synthetic, including its fictional review findings and approval record.
 For Phase 2.2, read [AI_PROVIDERS.md](docs/AI_PROVIDERS.md). Future consumers can
 receive an `AIProvider` through dependency injection; `MockAIProvider` currently
 returns queued synthetic responses entirely offline. Pydantic parsing checks
-response structure, not factual accuracy. No specialized agents are implemented.
+response structure, not factual accuracy.
+
+For Phase 2.3, [RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) explains the first
+specialized worker. ResearchAgent receives an AIProvider, uses supplied excerpts,
+and rejects invented or altered source records. A valid source reference does not
+prove substantive support. Results remain explicitly not fact-checked; no
+scriptwriting/fact-checking agent, retrieval integration, or live provider exists.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

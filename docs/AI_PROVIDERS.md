@@ -2,8 +2,10 @@
 
 Phase 2.2 implements an offline language-model interface, deterministic mock,
 generation envelopes, safe provider exceptions, and structured response parsing
-in `studioflow_ai/providers/`. No live client, agent, credentials, paid calls,
-web research, retries, cost ledger, or workflow execution is implemented.
+in `studioflow_ai/providers/`. Phase 2.3 uses these interfaces in an offline
+[ResearchAgent](RESEARCH_AGENT.md) without changing the provider layer.
+No live client, credentials, paid calls, web research, retries, cost ledger, or
+multi-agent workflow execution is implemented.
 
 ## Interface and dependency injection
 
@@ -242,8 +244,8 @@ adapter, SDK, credential loading, pricing, or provider selection is included now
 The current interface supports one synchronous text response, not streaming,
 async calls, conversations, tools, multimodal output, batches, or concurrency.
 Mock history is unbounded, in-memory, and intended for small serial tests. There
-is no persistent audit trail, agent, caching, tokenizer, retry engine, pricing,
-budget enforcement, research execution, or publishing integration. Error
+is no persistent audit trail, caching, tokenizer, retry engine, pricing,
+budget enforcement, live research, or publishing integration. Error
 classification and completion statuses may need careful extension for future
 providers. Phase 2.2 ends here.
 

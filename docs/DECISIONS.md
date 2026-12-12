@@ -224,3 +224,42 @@ detail to avoid exposing untrusted content. No JSON repair, schema dialect
 translation, project lookups, factual verification, or approval workflow is added.
 ResearchBrief local checks still run; cross-artifact checks remain an explicit
 VideoProject validation step.
+
+## ADR-020 — A small research worker with an injected provider
+
+**Status:** Implemented in Phase 2.3.
+
+Add ResearchAgent with synchronous `run(ResearchRequest) -> ResearchResult`.
+Inject AIProvider; reuse GenerationRequest, ResearchBrief schema, structured
+parsing, usage metadata, and provider errors. Make one call with no retries or
+fallback. No base agent framework, workflow engine, SDK, or new dependency is
+needed. Existing model and provider files are unchanged.
+
+## ADR-021 — Supplied source records remain authoritative
+
+**Status:** Implemented in Phase 2.3.
+
+Require at least one source with excerpts. Metadata/notes alone do not qualify;
+notes may contain disclaimers rather than evidence. Separate metadata and evidence
+in task JSON. Generated sources may be a subset, but must match supplied normalized
+records exactly. Reject unknown IDs, altered/missing provenance, project drift,
+and citations without excerpts. Do not repair responses or drop invalid claims.
+This requires faithful copying but catches provenance drift. Valid references
+still cannot establish relevance or substantive factual support.
+
+## ADR-022 — Separate prompts and preserve unverified/simulation labels
+
+**Status:** Implemented in Phase 2.3.
+
+Keep one persistent prompt as a Python constant in agents/prompts.py, avoiding
+file-loading and template machinery. Serialize task/source inputs separately as
+JSON and instruct the model to treat them as untrusted data. This separation does
+not guarantee a future model's resistance to prompt injection.
+
+Return the brief and selected execution metadata in ResearchResult, excluding raw
+generation envelopes. Preserve provider/usage simulation labels, the explicit
+synthetic-input flag, and fixed not_fact_checked status. Prefix the brief summary
+with an unverified/simulation warning so bare exports retain visible context.
+No source/claim text is rewritten. Input failures use fixed ResearchInputError;
+output failures reuse InvalidResponseError with safe issue codes. Mock history
+remains in memory and is not logged.
