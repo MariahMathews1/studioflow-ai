@@ -17,7 +17,7 @@ export const productionManifestBaseSchema = manifestBaseSchema.extend({
   schema: z.literal(PRODUCTION_SCHEMA),
   production: z.object({
     production_id: z.string().uuid(),
-    kind: z.enum(["scene_assembly", "single_generation"]),
+    kind: z.enum(["scene_assembly", "single_generation", "review_revision"]),
     static_prefix: z.string().regex(/^prepared\/productions\/[0-9a-f-]{36}\/[0-9a-f-]{36}$/),
     visual_execution_id: z.string().uuid(),
     visual_result_sha256: sha256,
@@ -29,6 +29,18 @@ export const productionManifestBaseSchema = manifestBaseSchema.extend({
     visual_fact_check_status: z.string(),
     human_review_status: z.string(),
     review_preview_only: z.literal(true),
+    /** Phase 5.5C: present only for a versioned review revision of an assembly. */
+    review_revision: z.object({
+      revision_id: z.string().uuid(),
+      sequence: z.number().int().positive(),
+      revision_chain: z.array(z.string().uuid()).min(1),
+      base_kind: z.enum(["scene_assembly", "review_revision"]),
+      base_result_sha256: sha256,
+      assembly_result_sha256: sha256,
+      edited_scene_ids: z.array(z.string()).min(1),
+      human_visual_review: z.enum(["pending", "approved"]),
+      publication_status: z.literal("not_authorized"),
+    }).optional(),
   }),
   visual: z.object({ composition: z.unknown(), outline: z.unknown() }),
   provenance: manifestBaseSchema.shape.provenance.extend({ composition_is_synthetic: z.boolean() }),

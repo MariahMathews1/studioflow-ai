@@ -1,8 +1,9 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.5B generic production
-rendering and the first LiDAR review preview (unmastered, not for publication).
+implementation. The current assignment stops after Phase 5.5C versioned visual
+review editing and the corrected LiDAR review preview (unmastered, not for
+publication). Audio mastering is the next phase.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -708,3 +709,39 @@ the owner's explicit live invocation; upstream artifacts and the pilot are prese
     H.264 and MP3 audio (`review-preview-v2-ide-mp3.mp4`).
   - **543 Python tests** (+7), and the 169 renderer tests are unchanged.
   - The pilot is unchanged.
+
+## Phase 5.5C completion — versioned visual review and editing
+
+- **Generic review-edit workflow.** The workflow is offline: no provider,
+  credential or ledger. It consists of `studioflow_ai/visual/review_edit.py` and
+  `scripts.review_edit` (`plan`, `accept`, `approve`, `inspect`).
+  - **Edits.** Reasoned per-element `set`, `add_element` and `remove_element`
+    operations on completed scenes.
+  - **Dry run first.** Every edit gets a dry run with the Python and renderer
+    TypeScript validators. Claim links, qualification tags, recurring-object
+    elements and unchanged scenes are preserved.
+  - **Revisions.** Append-only `review-revisions/` record checksums, changes,
+    reasons and review flags, and are re-derived from base and edits on every
+    load.
+  - **Production kind.** A revision prepares as a new `review_revision`
+    production, without touching historical exports.
+  - **Approval.** Visual approval is a separate record that cannot authorise
+    publication.
+  - **Frame windows.** `prepare_production frames` renders scene, beat or
+    frame windows for review.
+- **LiDAR revision `4dcb0c42-…`.** It corrects review issues 1–5 and 9 (Scenes
+  02, 04, 05 and 06) using existing components only.
+  - The new review MP4 passes all 15 video and audio-content checks; its MP3
+    IDE copy verifies.
+  - Unchanged scenes are pixel-identical at 12 representative frames, and all
+    157 earlier artifacts are byte-identical.
+  - The pilot stills are byte-identical.
+  - Issues 6–8 remain catalog v1 limitations.
+- **Tests.**
+  - **564 Python tests** (543 + 21) and **171 renderer tests** (169 + 2; the
+    external validation hook is skipped in normal runs).
+  - Typecheck, contract checks, 6/6 environment checks and `git diff --check`
+    all pass.
+- **Docs.** See [REVIEW_EDITING.md](REVIEW_EDITING.md) and
+  [LIDAR_REVIEW.md](LIDAR_REVIEW.md#phase-55c-corrections).
+- **Pending.** Owner visual approval of the revision, then audio mastering.

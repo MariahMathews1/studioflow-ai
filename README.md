@@ -6,7 +6,14 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.5B generic production rendering implemented.** A
+**Current status: Phase 5.5C versioned visual review editing implemented.**
+Completed compositions can be corrected offline with reasoned, validated,
+append-only review revisions that prepare as new productions without touching
+history; see [REVIEW_EDITING.md](docs/REVIEW_EDITING.md). The corrected LiDAR
+review preview awaits owner visual approval and is not authorised for
+publication. Audio mastering is next.
+
+Phase 5.5B generic production rendering: a
 generic `Production` Remotion composition renders any prepared project. It combines
 validated AI-generated visuals with real narration and word-timed captions; see
 [PRODUCTION_RENDERING.md](docs/PRODUCTION_RENDERING.md). The first LiDAR review

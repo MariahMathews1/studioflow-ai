@@ -12,7 +12,7 @@ from uuid import UUID
 
 from studioflow_ai.narration import NarrationError
 from studioflow_ai.render import RenderPreparationError, prepare_production
-from studioflow_ai.render.production import PUBLIC_DIR, ide_review_copy, verify_review_video
+from studioflow_ai.render.production import PUBLIC_DIR, ide_review_copy, render_review_range, review_window, verify_review_video
 from studioflow_ai.storage import DEFAULT_DATABASE, StorageError, WorkspaceRepository
 from studioflow_ai.storyboard.service import StoryboardError, dumps, load_inputs
 
@@ -75,10 +75,32 @@ def run(args) -> int:
         return 1
 
 
+def frames_main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Review window for scenes, beats or a frame range of a prepared production.")
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--scene", action="append", default=[])
+    parser.add_argument("--beat", action="append", default=[])
+    parser.add_argument("--frames", help="inclusive range, e.g. 1118-1584")
+    parser.add_argument("--render", type=Path, help="render only this window to a NEW MP4 (Node 22 on PATH)")
+    args = parser.parse_args(argv)
+    try:
+        frames = tuple(int(v) for v in args.frames.split("-", 1)) if args.frames else None
+        window = review_window(args.manifest, args.scene, args.beat, frames)
+        if args.render:
+            window = {**window, "rendered": render_review_range(window, args.render)}
+        print(dumps(window))
+        return 0
+    except (RenderPreparationError, ValueError, OSError, KeyError) as exc:
+        print(dumps({"error": type(exc).__name__, "message": str(exc)}))
+        return 1
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["verify"]:
         raise SystemExit(verify_main(sys.argv[2:]))
+    if sys.argv[1:2] == ["frames"]:
+        raise SystemExit(frames_main(sys.argv[2:]))
     if sys.argv[1:2] == ["ide-copy"]:
         raise SystemExit(ide_copy_main(sys.argv[2:]))
     raise SystemExit(main())

@@ -7,8 +7,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.5B generic production rendering and the LiDAR review
+- The current scope is Phase 5.5C versioned visual review editing (docs/REVIEW_EDITING.md),
+  building on Phase 5.5B generic production rendering and the LiDAR review
   preview; read docs/PRODUCTION_RENDERING.md and docs/LIDAR_REVIEW.md.
+  - Correct completed compositions only through `scripts.review_edit` revisions.
+    Never rewrite attempts, assemblies, prepared productions or renders.
+  - Visual approval never authorises publication.
   - Render productions only through the generic `Production` composition. Never
     add topic-specific scenes.
   - Prepare into `prepared/productions/<project>/<production>/`, never into
@@ -80,7 +84,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve completed milestones and stop after Phase 5.5B unless explicitly authorized. The
+  Preserve completed milestones and stop after Phase 5.5C unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

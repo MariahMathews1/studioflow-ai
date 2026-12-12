@@ -13,9 +13,15 @@ contains no topic-specific React scenes, geometry or logic. The output is a
 | Manifest contract | `renderer/src/production/manifest.ts` | Zod schema plus cross-artifact rules, checked before any frame renders |
 | Composition | `renderer/src/production/Production.tsx`, `Root.tsx` id `Production` | `VisualCompositionView` + `<Audio>` + `Captions` |
 | Verification | `prepare_production verify` | FFprobe checks of the rendered MP4 against its manifest, plus audio-content checks against the narration |
+| Scene/frame review | `prepare_production frames` | Storyboard-derived windows, representative frames and Remotion commands; `--render` writes only that window to a new MP4 |
 | IDE playback copy | `prepare_production ide-copy` | Verified copy with bit-identical H.264 and MP3 audio, for editors without an AAC decoder |
 
 The Pilot, the `Visual-composition` entry and the synthetic demos are unchanged.
+
+`--visual-result` also accepts a Phase 5.5C review revision's `result.json`. It is
+prepared as production kind `review_revision`, in a folder named after the
+revision ID, with `production.review_revision` provenance. See
+[REVIEW_EDITING.md](REVIEW_EDITING.md).
 
 ## Preparation checks
 

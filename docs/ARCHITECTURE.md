@@ -1,5 +1,15 @@
 # Architecture
 
+## Phase 5.5C: versioned visual review editing
+
+`visual/review_edit.py` applies explicit per-element edits to a completed
+composition: an assembly or an earlier revision. Python validation and the
+renderer validator (`renderer/tests/externalValidation.test.ts`) must both pass.
+Revisions are written as append-only `review-revisions/` alongside the scene
+store and re-derived from base + edits on load. `render/production.py` prepares
+them as `review_revision` productions and provides storyboard-derived frame
+windows for range review. See [REVIEW_EDITING.md](REVIEW_EDITING.md).
+
 ## Phase 5.5B: generic production rendering
 
 `render/production.py` binds one current, integrity-checked visual result to its

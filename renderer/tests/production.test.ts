@@ -42,6 +42,22 @@ function fixtureProduction(): any {
 }
 
 describe("production manifest", () => {
+  it("accepts a versioned review revision whose publication stays unauthorised (Phase 5.5C)", () => {
+    const m = fixtureProduction();
+    const revision = { revision_id: "00000000-0000-4000-8000-000000000099", sequence: 1,
+      revision_chain: ["00000000-0000-4000-8000-000000000099"], base_kind: "scene_assembly",
+      base_result_sha256: "e".repeat(64), assembly_result_sha256: "e".repeat(64), edited_scene_ids: ["scene-02"],
+      human_visual_review: "approved", publication_status: "not_authorized" };
+    m.production = { ...m.production, kind: "review_revision", review_revision: revision };
+    expect(parseProductionManifest(m, PATH).manifest.production.review_revision?.human_visual_review).toBe("approved");
+    for (const bad of [{ publication_status: "authorized" }, { revision_chain: [] }, { edited_scene_ids: [] },
+      { human_visual_review: "published" }]) {
+      const copy = clone(m);
+      copy.production.review_revision = { ...revision, ...bad };
+      expect(() => parseProductionManifest(copy, PATH), JSON.stringify(bad)).toThrow(ProductionManifestError);
+    }
+  });
+
   it("accepts a consistent production and derives the storyboard timeline exactly", () => {
     const { manifest, prepared } = parseProductionManifest(fixtureProduction(), PATH);
     expect(prepared.timeline.totalFrames).toBe(manifest.video.duration_in_frames);

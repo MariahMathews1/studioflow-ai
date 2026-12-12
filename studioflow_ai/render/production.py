@@ -18,6 +18,7 @@ from uuid import UUID
 
 from studioflow_ai.storyboard.service import StoryboardInputs
 from studioflow_ai.visual.agent import VisualCompositionRequest
+from studioflow_ai.visual.review_edit import REVISIONS, ReviewEditError, verify_revision, visual_approval
 from studioflow_ai.visual.scene_store import SceneStore
 from studioflow_ai.visual.service import CompositionStorageError, load_result
 from studioflow_ai.visual.validation import outline_from_storyboard, validate_composition
@@ -61,6 +62,20 @@ def load_visual(result_file: Path) -> dict:
         if str(result_file) not in info["current_assemblies"] or info["status"] != "awaiting_human_review":
             raise RenderPreparationError("The assembly is stale or its scene operation is incomplete.")
         kind = "scene_assembly"
+    revision = None
+    if execution_dir.parent.parent.name == REVISIONS:
+        # A versioned review revision: re-derived from its verified base chain and edits.
+        try:
+            record, base = verify_revision(result_file)
+            approval = visual_approval(execution_dir.parent, record)
+        except (ReviewEditError, CompositionStorageError):
+            raise RenderPreparationError("The review revision or its base chain failed integrity checks.") from None
+        kind, production_id, selection = "review_revision", record.revision_id, base["selection"]
+        revision = {"revision_id": str(record.revision_id), "sequence": record.sequence,
+                    "revision_chain": [*base["chain"], str(record.revision_id)], "base_kind": record.base_kind,
+                    "base_result_sha256": record.base_result_sha256, "assembly_result_sha256": _sha(base["assembly"]),
+                    "edited_scene_ids": [s.scene_id for s in record.scenes],
+                    "human_visual_review": "approved" if approval else "pending", "publication_status": "not_authorized"}
     composition = result.composition.model_dump(mode="json")
     outline = result.outline.model_dump(mode="json")
     try:
@@ -73,7 +88,7 @@ def load_visual(result_file: Path) -> dict:
     if not files_match or result.validation_status != "passed" or not validate_composition(composition, outline).ok:
         raise RenderPreparationError("The exported composition differs from its validated result.")
     return {"result": result, "request": request, "kind": kind, "production_id": production_id,
-            "selection": selection, "result_sha256": _sha(result_file), "composition": composition, "outline": outline}
+            "selection": selection, "revision": revision, "result_sha256": _sha(result_file), "composition": composition, "outline": outline}
 
 
 def verify_visual(inputs: StoryboardInputs, storyboard, visual: dict) -> None:
@@ -140,6 +155,8 @@ def prepare_production(data_dir: Path, inputs: StoryboardInputs, *, visual_resul
         "creative_warning_count": len(result.creative_warnings), "visual_fact_check_status": result.visual_fact_check_status,
         "human_review_status": result.human_review_status, "review_preview_only": True,
     }
+    if visual["revision"] is not None:
+        payload["production"]["review_revision"] = visual["revision"]
     payload["visual"] = {"composition": visual["composition"], "outline": visual["outline"]}
     source_audio = inputs.narration_directory / inputs.manifest.narration_file
     temporary = None
@@ -332,3 +349,54 @@ def ide_review_copy(video: Path, output: Path, manifest_file: Path, ffmpeg: str 
         output.unlink(missing_ok=True)  # never leave an unverified copy that looks usable
         raise RenderPreparationError("Review copy failed verification: " + ", ".join(k for k, ok in checks.items() if not ok))
     return report
+
+
+def review_window(manifest_file: Path, scene_ids=(), beat_ids=(), frames: tuple[int, int] | None = None) -> dict:
+    """Frame window(s) for reviewing selected scenes/beats (or an explicit range) of a
+    prepared production, derived from the manifest outline (the storyboard timing).
+    Returns the inclusive render range, representative frames per beat and the exact
+    Remotion commands; it renders nothing itself."""
+    manifest_file = Path(manifest_file)
+    manifest = json.loads(manifest_file.read_text("utf-8"))
+    total, cursor, beats = manifest["video"]["duration_in_frames"], 0, []
+    for scene in manifest["visual"]["outline"]["scenes"]:
+        for beat in scene["beats"]:
+            beats.append({"scene_id": scene["scene_id"], "beat_id": beat["beat_id"],
+                          "start_frame": cursor, "end_frame": cursor + beat["duration_frames"]})
+            cursor += beat["duration_frames"]
+    wanted = [b for b in beats if b["scene_id"] in set(scene_ids) or b["beat_id"] in set(beat_ids)]
+    if frames is not None:
+        first, last = frames
+        if not 0 <= first <= last < total:
+            raise RenderPreparationError(f"Frames must lie within 0–{total - 1}.")
+        wanted = [b for b in beats if b["start_frame"] <= last and b["end_frame"] > first]
+    elif not wanted or len(wanted) != len({b["beat_id"] for b in wanted}) or (
+            set(scene_ids) - {b["scene_id"] for b in beats}) or (set(beat_ids) - {b["beat_id"] for b in beats}):
+        raise RenderPreparationError("Name existing scene or beat IDs, or an explicit frame range.")
+    else:
+        first, last = min(b["start_frame"] for b in wanted), max(b["end_frame"] for b in wanted) - 1
+    for beat in wanted:  # early, middle and late in every beat, clamped to the requested range
+        a, b = max(beat["start_frame"], first), min(beat["end_frame"] - 1, last)
+        beat["representative_frames"] = sorted({min(b, a + 6), (a + b) // 2, max(a, b - 4)})
+    props = json.dumps({"manifestPath": manifest["production"]["static_prefix"] + "/production-manifest.json"})
+    return {"start_frame": first, "end_frame": last, "frame_count": last - first + 1, "beats": wanted,
+            "render_command": ["npx", "remotion", "render", "src/index.ts", "Production", "<output.mp4>",
+                               f"--frames={first}-{last}", "--codec=h264", "--audio-codec=aac", f"--props={props}"],
+            "still_command": ["npx", "remotion", "still", "src/index.ts", "Production", "<output.png>",
+                              "--frame=<N>", f"--props={props}"],
+            "working_directory": "renderer", "publication_status": "not_authorized"}
+
+
+def render_review_range(window: dict, output: Path, renderer_dir: Path = Path("renderer")) -> dict:
+    """Renders only the window's frames to a NEW file (never overwrites). Review only."""
+    import subprocess
+    output = Path(output).resolve()
+    if output.exists():
+        raise RenderPreparationError("The review range output already exists; nothing was overwritten.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    command = [str(output) if part == "<output.mp4>" else part for part in window["render_command"]]
+    completed = subprocess.run(command, cwd=renderer_dir, capture_output=True, text=True)
+    if completed.returncode != 0 or not output.exists():
+        raise RenderPreparationError("The review range could not be rendered.")
+    return {"output": str(output), "start_frame": window["start_frame"], "end_frame": window["end_frame"],
+            "publication_status": "not_authorized"}

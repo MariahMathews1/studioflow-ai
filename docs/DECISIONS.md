@@ -925,3 +925,31 @@ The AAC review stays the mastering input. Editors whose embedded player lacks
 AAC, such as VS Code's Electron FFmpeg, get a separate verified playback copy
 with a bit-identical H.264 stream and MP3 audio. The AAC file is never replaced
 or re-muxed.
+
+## ADR-063 — Versioned review revisions of completed compositions
+
+**Status:** Implemented in Phase 5.5C.
+
+Corrections found by watching a review render are made as explicit, reasoned
+edits to the elements of completed scenes. They are stored as append-only
+revisions on top of a current assembly, or on an earlier revision. They are
+never stored as new scene attempts, rewritten assemblies or regenerated content.
+
+- **Outside the scene store.** Revisions live beside the scene store, not in it,
+  so selection, continuation and spending accounting are untouched. The
+  original assembly stays current, and its productions stay valid.
+- **Integrity by re-derivation.** A revision stores its exact edit bytes and
+  base checksum, and loading re-applies the edits. A stored composition that
+  does not equal base + edits is refused, as is a base that changed or went
+  stale.
+- **Both validators gate acceptance.** The renderer's TypeScript validator runs
+  through the declared vitest dev dependency. No new tooling is added, so the
+  composition that is accepted is exactly the one the renderer will draw.
+- **Editorial invariants are enforced.** Claim links, illustrative and
+  qualification tags, and recurring-object elements cannot be dropped, and
+  timing and identity cannot be edited. New visible text is flagged for fact
+  review.
+- **Approvals are separate.** Owner visual approval is a separate, single-use
+  record bound to the composition checksum, and its publication field is a
+  literal `not_authorized`. Publication, fact-checking, disclosure review and
+  mastering remain independent gates.

@@ -75,7 +75,7 @@ Checked for every frame:
     `s03_e03/e05`). Directions are correct.
   - Scene 01's marker travels one way (`s01_e05`), matching the opening question.
 
-## Visual issues found (not fixed: original artifacts preserved)
+## Visual issues found in the 5.5B preview (issues 1–5 and 9 corrected in [Phase 5.5C](#phase-55c-corrections); originals preserved)
 
 | # | Scene / element | Frames | Issue | Severity |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ No new unsupported factual claim was found. The assembly's 46 creative warnings
 above; the flagged elements carry supported wording. Visual fact-check status
 remains `not_fact_checked` until the owner reviews it.
 
-## Recommended corrections (owner decision; not applied)
+## Recommended corrections (5.5B; applied in Phase 5.5C)
 
 The accepted composition artifacts were **not** rewritten. Fixing issues 1–5
 requires versioned review edits of the selected scene results. Phase 5.4.2 repair
@@ -127,3 +127,75 @@ edits:
   the labelled axis points on the top layer, and keep axis labels clear of points.
 - **Issue 4:** label the second node, or remove it and the ray.
 - **Issue 5:** move "Laser pulse" above y 520 or inside the panel.
+
+## Phase 5.5C corrections
+
+The issues above were corrected by versioned review revision
+`4dcb0c42-f60d-4d44-8b66-36d2c2c4d865` (sequence 1, base: assembly `1b90c544-…`),
+built with the generic workflow in [REVIEW_EDITING.md](REVIEW_EDITING.md):
+
+- edit input: `data/review-edits/lidar-review-edit-01.json` (sha256 `4ee9105a…`);
+- revised composition sha256: `8264932b…`.
+
+The original attempts, repairs, assembly, prepared production and 5.5B renders are
+byte-identical: all 157 files checked before and after. Narration, captions,
+storyboard, script and timing are unchanged.
+
+| # | Correction | Elements |
+| --- | --- | --- |
+| 1 | The beam is split into two edge-to-edge legs of the same `path_tracing` style, inside the original beat-02 trace window. Leg 1 runs from the Sensor's right edge to Mirror 1's left edge (0.30–0.50). Leg 2 leaves Mirror 1's top edge vertically and enters Mirror 2's left edge (0.52–0.92). No line crosses a label. | `s05_e07` parts, `s05_e08`, new `s05_e12` |
+| 2 | Nodes are lowered (Sensor and Mirror 1 to y 0.56, Mirror 2 to y 0.24). The tag stays anchored to the panel corner, as catalog v1 requires, and no longer covers anything. | `s05_e07` |
+| 3 | The cloud has 12 dots instead of 28: 6 in beat 01, 3 in beat 03 and 3 in beat 05. All are well spaced and clear of the X/Y/Z labels, the "(x, y, z)" label and the "Illustrative" tag. The labelled axis points are painted on top (layer 13). | `s06_e02`, `s06_e07`, `s06_e11`, `s06_e06` |
+| 4 | The second node is labelled "Wall", and the diagram is 430 px wide for text fit. The pulse runs Sensor → Wall → back. The ray now runs from the Wall's top edge to the highlighted (x, y, z) point. | `s06_e08`, `s06_e09`, `s06_e10` |
+| 5 | "Laser pulse" moved inside the panel (y 590–675, x 350–730), above the outward path. | `s02_e05` |
+| 9 | The storyboard's beat-02 "÷ 2" now appears under the one-way panel (beat 02, 0.62–0.85) and exits as the equation builds (beat 03, 0–0.08). Storyboard timing is untouched; the equation's own build is unchanged. | new `s04_e09` |
+
+- **Remaining limitations (not addressed: catalog v1).**
+  - Issue 6: hard cuts.
+  - Issue 7: there is no deflection indicator or dimming. Leg 2's vertical turn
+    now visually echoes "Mirror 1: vertical", but "Mirror 2: horizontal" is
+    still carried only by narration and highlight.
+  - Issue 8: the upper-half layout of Scenes 01, 02 and 04.
+- **Facts and qualifications.**
+  - Preserved: every claim link, "One Blickfeld device", "One device's design",
+    "Not every LiDAR", "Conceptual schematic", "Illustrative" and the equation.
+  - New text and warnings:
+    - "÷ 2" is storyboard text.
+    - "Wall" is flagged `new_text_requires_fact_review` for Scene 06; it
+      repeats the Scene 02 storyboard label.
+    - Four new advisory creative warnings: `excessive_elements` and
+      `crowded_layout` (Scene 04), `crowded_layout` (Scene 05 beat 05), and
+      `new_factual_claim_review` for `s04_e09`.
+  - Visual fact-check status remains `not_fact_checked`.
+
+### Verification of the revision
+
+- **Validation.** Python validator: passed. Renderer TypeScript validator and
+  pre-render preparation: passed. Unchanged scenes 01 and 03 are identical in the
+  composition JSON.
+- **Render.**
+  - Output: `data/renderer/out/productions/5055c238-…/4dcb0c42-…/review-preview.mp4`,
+    10.6 MB.
+  - H.264 1080 × 1920, 30 fps, 2,078 decoded frames, 69.267 s, AAC stereo.
+  - All 15 `verify` checks pass. Audio: RMS −26.02 dBFS against −26.0 for the
+    narration, envelope correlation 1.0, waveform correlation 0.9989, 0 ms
+    offset, 100 % speech coverage, no caption over silence.
+- **IDE copy.** `review-preview-ide-mp3.mp4` passes all checks, with a
+  bit-identical H.264 stream.
+- **Unchanged pixels.**
+  - Lossless Remotion stills of 12 representative frames are pixel-identical
+    between the two productions: 6, 46, 89, 458, 523, 600, 674, 752, 801, 1124,
+    1156 and 1190, covering Scene 01, Scene 03, Scene 04 beat 01 and Scene 05
+    beat 01.
+  - Decoded MP4 frames: Scene 01 matches 92/92 and Scene 03 matches 302/303.
+    Differences elsewhere are encoder effects (see REVIEW_EDITING.md).
+- **Review artifacts.** In the same folder:
+  - `frames/`: 60 frames, 3 per beat, with `index.json`;
+  - `contact-sheets/scene-0N.png`;
+  - `comparisons/`: 14 before | after pairs (left = 5.5B, right = revision)
+    for Scenes 02, 04, 05 and 06.
+- **History and pilot.** The 5.5B review still verifies against its own
+  manifest. Eight pilot stills are byte-identical to the Phase 5.5B baseline, and
+  `prepared/current` hashes are unchanged.
+- **Status.** Owner visual approval is pending (`review_edit approve` once
+  satisfied). Publication remains unauthorised. Audio mastering is the next phase.
