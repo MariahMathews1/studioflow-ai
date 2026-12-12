@@ -93,8 +93,20 @@ class SceneResult(ContractModel):
     validation_status: Literal["passed"] = "passed"
     creative_warnings: tuple[CreativeWarning, ...] = ()
     layout_adjustments: tuple[LayoutAdjustment, ...] = ()
+    # Offline repair provenance (Phase 5.4.2). attempt_id is then the repair ID;
+    # provider/model/request_id describe the source attempt, whose usage stays
+    # recorded there and in the ledger only (usage None: never double counted).
+    repaired_from_attempt_id: UUID | None = None
+    repair_method: Literal["offline_layout", "human_edit"] | None = None
     human_review_status: Literal["pending"] = "pending"
     publication_status: Literal["not_authorized"] = "not_authorized"
+
+    @model_validator(mode="after")
+    def validate_repair_provenance(self) -> Self:
+        if (self.repaired_from_attempt_id is None) != (self.repair_method is None) or (
+                self.repaired_from_attempt_id is not None and self.usage is not None):
+            raise ValueError("inconsistent offline repair provenance")
+        return self
 
 
 class SceneRequest(ContractModel):

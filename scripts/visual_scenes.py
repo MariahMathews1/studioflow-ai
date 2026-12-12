@@ -14,6 +14,7 @@ from studioflow_ai.visual.agent import VisualCompositionInputError
 from studioflow_ai.visual.demo import demo_inputs
 from studioflow_ai.visual.scene_agent import ObjectBinding, RecurringGraphic, SceneContent, SceneOperation
 from studioflow_ai.visual.scene_store import SceneStore
+from studioflow_ai.visual.scene_repair import plan_repair, save_repair
 from studioflow_ai.visual.scene_workflow import assemble_saved, plan_scenes, run_scenes
 from studioflow_ai.visual.service import CompositionStorageError, VisualCompositionExecutionError, load_inputs
 
@@ -44,6 +45,13 @@ def add_commands(commands):
     demo.add_argument("--failure-middle", action="store_true")
     for name in ("scene-show", "scene-assemble"):
         commands.add_parser(name).add_argument("--execution-dir", type=Path, required=True)
+    repair = commands.add_parser("scene-repair", help="Offline, explicit repair of a saved failed scene candidate; no provider call")
+    repair.add_argument("--execution-dir", type=Path, required=True)
+    repair.add_argument("--scene-id", required=True)
+    repair.add_argument("--candidate-file", type=Path, help="Explicit human-edited SceneContent JSON (elements, object_bindings)")
+    action = repair.add_mutually_exclusive_group()
+    action.add_argument("--save", action="store_true", help="Save a versioned repair artifact without accepting it")
+    action.add_argument("--accept", action="store_true", help="Save and accept, only if the scene passes full validation")
 
 
 def mock_content(operation, scene_id):
@@ -71,6 +79,15 @@ def verify_saved_context(operation, workspace, data_dir):
 
 def run(args, *, client_factory=None):
     try:
+        if args.command == "scene-repair":
+            store = SceneStore(args.execution_dir)
+            if args.save or args.accept:
+                output = save_repair(store, args.scene_id, args.candidate_file, accept=args.accept)
+            else:
+                output, _ = plan_repair(store, args.scene_id, args.candidate_file)
+                output["storage_writes"] = False
+            print(json.dumps(output, indent=2))
+            return 1 if args.accept and not output["accepted"] else 0
         if args.command in {"scene-show", "scene-assemble"}:
             store = SceneStore(args.execution_dir)
             output = store.inspect() if args.command == "scene-show" else assemble_saved(store)

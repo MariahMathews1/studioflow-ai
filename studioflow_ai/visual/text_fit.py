@@ -160,7 +160,11 @@ def _clear(box, old_box, element, others):
     return box == old_box or all(not _visible_together(element, other) or _area(box, _occupied(other)) == 0 for other in others)
 
 
-def _variants(element, scene):
+def _variants(element, scene, coregistered=False):
+    """Wording-preserving candidates. ``coregistered`` (offline repair only) lets a
+    centred node widening ignore overlays drawn in the same box: unit-space
+    geometry such as a beam through part centres stays aligned when the centre is
+    unchanged. Every result is still fully validated by the caller."""
     comp, box = element.component, element.box
     others = [e for e in scene.elements if e.element_id != element.element_id]
     if comp.type == "animated_text":
@@ -214,9 +218,11 @@ def _variants(element, scene):
                 return SimpleNamespace(x=box.x + value.x * box.width, y=box.y + value.y * box.height,
                                        width=value.width * box.width, height=value.height * box.height)
             new, old = pixels(rect), pixels(r)
+            centred = abs((rect.x + rect.width / 2) - (r.x + r.width / 2)) < 1e-9
             if (rect.y + rect.height > 1 or comp.title is not None and rect.y * box.height < 80
                     or any(_area(new, pixels(other.rect)) for k, other in enumerate(parts) if k != index)
-                    or any(_visible_together(element, other) and _area(new, _occupied(other)) > _area(old, _occupied(other)) for other in others)):
+                    or any(_visible_together(element, other) and _area(new, _occupied(other)) > _area(old, _occupied(other))
+                           and not (coregistered and centred and other.box == box) for other in others)):
                 continue
             # Callouts can occupy space independently of parts: leave such panels
             # to the model/human rather than guess their intended relationship.
@@ -227,15 +233,34 @@ def _variants(element, scene):
             yield element.model_copy(update={"component": comp.model_copy(update={"parts": tuple(parts)})})
 
 
-def fit_composition(data, outline):
+FIT_POLICIES = ("text-fit-v1", "offline-repair-v1")
+
+
+def _text_issues(report):
+    return [i for i in report.issues if i.code == "text_does_not_fit"]
+
+
+def _other_issues(report):
+    return {(i.code, i.path) for i in report.issues if i.code != "text_does_not_fit"}
+
+
+def fit_composition(data, outline, *, policy="text-fit-v1"):
     """One finite pass (<= 30 variants per element), full validation each time.
 
-    Only a strict reduction in text failures is accepted. Other violations block
-    adjustment entirely. Repeated calls on a successful configuration do nothing.
+    text-fit-v1 (generation path): only a strict reduction in text failures is
+    accepted and any other violation blocks adjustment entirely.
+    offline-repair-v1 (explicit offline repair only): text failures may be reduced
+    alongside other violations, which are never repaired, hidden or allowed to
+    grow: every accepted variant leaves the non-text issues a subset of before.
+    Repeated calls on a successful configuration do nothing.
     """
+    if policy not in FIT_POLICIES:
+        raise ValueError("unknown text-fit policy")
+    repair = policy == "offline-repair-v1"
     report = validate_composition(data, outline)
     changes = []
-    if report.codes != ["text_does_not_fit"]:
+    if (report.codes != ["text_does_not_fit"] if not repair
+            else report.composition is None or "text_does_not_fit" not in report.codes):
         return report, tuple(changes)
     current = report.composition
     for si, scene in enumerate(current.scenes):
@@ -243,14 +268,18 @@ def fit_composition(data, outline):
             prefix = f"scenes.{si}.elements.{ei}."
             if not any(issue.path.startswith(prefix) for issue in report.issues):
                 continue
-            for candidate in _variants(element, current.scenes[si]):
+            for candidate in _variants(element, current.scenes[si], coregistered=repair):
                 elements = list(current.scenes[si].elements)
                 elements[ei] = candidate
                 scenes = list(current.scenes)
                 scenes[si] = scenes[si].model_copy(update={"elements": tuple(elements)})
                 updated = current.model_copy(update={"scenes": tuple(scenes)})
                 checked = validate_composition(updated.model_dump(mode="json"), outline)
-                if set(checked.codes) - {"text_does_not_fit"} or len(checked.issues) >= len(report.issues):
+                if repair:
+                    if (checked.composition is None or not _other_issues(checked) <= _other_issues(report)
+                            or len(_text_issues(checked)) >= len(_text_issues(report))):
+                        continue
+                elif set(checked.codes) - {"text_does_not_fit"} or len(checked.issues) >= len(report.issues):
                     continue
                 for prop in ("box", "component.text_style", "component.font_px", "component.parts", "component.direction"):
                     def value(e):

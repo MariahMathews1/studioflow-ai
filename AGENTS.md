@@ -7,8 +7,11 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.4.1 text-fit reliability/recovery preparation; read
-  docs/TEXT_FIT_RECOVERY.md. Preserve wording, original LiDAR execution/Scene 01,
+- The current scope is Phase 5.4.2 validated offline scene candidate repair; read
+  docs/SCENE_REPAIR.md. Offline repair is explicit, makes no provider call, and never
+  invents coverage, wording or concepts. Acceptance requires the unchanged
+  validators, and original attempts are never modified. This builds on Phase 5.4.1
+  text-fit reliability/recovery preparation; read docs/TEXT_FIT_RECOVERY.md. Preserve wording, original LiDAR execution/Scene 01,
   upstream artifacts, failed attempts and spending history. Keep validators and
   renderer rules unchanged; local fitting is finite and fully revalidated, not AI
   retries. One explicit text-fit-only exception may authorize a third attempt for
@@ -67,7 +70,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve completed milestones and stop after Phase 5.4.1 unless explicitly authorized. The
+  Preserve completed milestones and stop after Phase 5.4.2 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

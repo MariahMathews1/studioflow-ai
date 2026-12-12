@@ -1,8 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.4.1 text-fit reliability
-and preparation of a bounded recovery for the existing LiDAR execution.
+implementation. The current assignment stops after Phase 5.4.2 validated offline
+repair of a saved failed scene candidate in the existing LiDAR execution.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -644,3 +644,30 @@ remain subsequent work.
 See [TEXT_FIT_RECOVERY.md](TEXT_FIT_RECOVERY.md) for the exact owner-only Scene 02
 recovery and Scenes 03–06 continuation commands. Actual recovery remains pending
 the owner's explicit live invocation; upstream artifacts and the pilot are preserved.
+
+## Phase 5.4.2 completion — validated offline scene candidate repair
+
+- Diagnosed the live LiDAR Scene 05 failure (attempt 7 of 8):
+  - `scene-05-beat-05` lacks an `animated_text` element, with 12 of 12 elements used.
+  - Two text-fit issues: a heading that wraps in a 110 px box, and two 245 px node
+    labels in 207 px parts.
+  - The 5.4.1 pass was blocked by the mixed codes, and also by the beam overlay
+    drawn in the same box.
+- Added an explicit, offline `scene-repair` command (dry run / `--save` /
+  `--accept`, optional `--candidate-file`). It constructs no provider and opens no
+  ledger or credentials.
+  - The `offline-repair-v1` layout policy reduces text failures without hiding or
+    adding others, and allows centred widening under co-registered overlays.
+    `text-fit-v1` is unchanged.
+  - Coverage and other violations become exact requirements; nothing is invented.
+- Versioned, append-only `repairs/` records hold provenance digests, change
+  history, requirements and review flags. Acceptance requires the full unchanged
+  validator.
+- Accepted repairs complete their failed source attempt for selection, assembly
+  and continuation, with no attempt, ledger row, reservation or ceiling change.
+- **529 Python tests** (516 + 13) and **162 renderer tests** (156 + 6) pass, along
+  with typecheck, contract checks and 6/6 environment checks. The shared
+  repair-parity corpus gives identical codes in both languages.
+- The real execution and the spending database are byte-identical. Scene 05 is not
+  yet accepted: a human-edit proposal awaits owner review. Scene 06 can then use
+  the 8th and final call. See [SCENE_REPAIR.md](SCENE_REPAIR.md).

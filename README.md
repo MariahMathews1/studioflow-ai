@@ -6,7 +6,14 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.4.1 text-fit reliability implemented.** Safe diagnostics,
+**Current status: Phase 5.4.2 validated offline scene repair implemented.** An
+explicit `scene-repair` command completes a saved failed scene candidate offline.
+It applies only wording-preserving layout fixes, reports uncovered storyboard beats
+as exact requirements, and accepts an explicit human edit only after full
+validation, with no provider call. See [SCENE_REPAIR.md](docs/SCENE_REPAIR.md) for the
+live LiDAR Scene 05 diagnosis, dry-run report and Scene 06 continuation.
+
+Phase 5.4.1 text-fit reliability: safe diagnostics,
 compact catalog guidance and a finite wording-preserving layout pass improve visual
 generation. [TEXT_FIT_RECOVERY.md](docs/TEXT_FIT_RECOVERY.md) documents the existing
 LiDAR Scene 02 failure and one opt-in recovery attempt under its original budget.

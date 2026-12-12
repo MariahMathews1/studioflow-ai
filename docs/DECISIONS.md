@@ -853,3 +853,37 @@ $0.50 operation/$5 monthly limits and zero SDK retries. Normal scene and origina
 content-workflow call defaults stay unchanged. This is a bounded opt-in exception,
 not a general retry loop or crash-recovery framework. No paid request is authorized
 during implementation.
+
+## ADR-061 — Explicit offline repair of saved scene candidates
+
+**Status:** Implemented in Phase 5.4.2.
+
+A saved, schema-valid failed candidate can be completed offline when an explicit
+command asks for it. Provider calls are never the default remedy once the call
+ceiling is nearly spent. The unchanged validators remain authoritative.
+Deterministic repair is limited to the existing wording-preserving layout variants,
+under a separate `offline-repair-v1` policy:
+
+- It may reduce text failures alongside other violations, but never adds, hides or
+  repairs them.
+- It allows centred node widening beneath an overlay drawn in the identical box,
+  because unit-space alignment is preserved.
+
+Generation keeps `text-fit-v1` unchanged.
+
+Storyboard coverage is never synthesised automatically. Choosing on-screen wording,
+placement and emphasis, and dropping elements to stay within the 12-element
+limit, are editorial decisions. Repair reports the exact beat requirement with
+the storyboard's own text, and accepts only an explicit human-edited candidate.
+New viewer-visible strings in such edits are flagged for fact review.
+
+Repairs are append-only `repairs/{sequence}-{uuid}` versions:
+
+- Digests pin the untouched source candidate and the repaired candidate.
+- Records carry the change history.
+- `result.json` exists only after full validation.
+
+An accepted repair is a `SceneResult` linked to its source attempt. Its usage is
+null, so tokens are never double counted, and it adds no attempt, ledger row,
+reservation or call grant. Later explicit regeneration supersedes it without
+fallback.

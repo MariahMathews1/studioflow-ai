@@ -2,15 +2,18 @@
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
+from typing import Literal, Self
 from uuid import UUID
 
-from pydantic import AwareDatetime, ValidationError
+from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from studioflow_ai.models import ContractModel
 from studioflow_ai.providers import ProviderError, TokenUsage
+from studioflow_ai.storyboard.contracts import ComponentType
 from .agent import VisualCompositionInputError, VisualCompositionRequest, combined_simulation
 from .scene_agent import SceneContent, SceneOperation, SceneRequest, SceneResult, validate_scene_result
 from .text_fit import LayoutAdjustment, TextFitDiagnostic
@@ -46,6 +49,72 @@ class TextRecoveryGrant(ContractModel):
     failed_attempt_ids: tuple[UUID, UUID]
     authorized_at: AwareDatetime
     policy: str = "text-fit-v1"
+
+
+Sha256Hex = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class RepairRequirement(ContractModel):
+    """A violation offline repair does not fix: it needs a human-edited candidate."""
+    rule_code: str
+    path: str
+    message: str
+    beat_id: str | None = None
+    component: ComponentType | None = None
+    duration_frames: int | None = None
+    storyboard_on_screen_text: tuple[str, ...] = ()
+    storyboard_visual_description: str | None = None
+    storyboard_motion: str | None = None
+    claim_ids: tuple[UUID, ...] = ()
+    element_count: int
+    element_limit: int = 12
+    reason: str
+
+
+class ContentChange(ContractModel):
+    change: Literal["added", "removed", "modified"]
+    element_id: str
+    fields: tuple[str, ...] = ()
+
+
+class SceneRepairRecord(ContractModel):
+    """Provenance and change history of one versioned offline repair. No provider call."""
+    repair_schema: Literal["studioflow.scene-repair.v1"] = "studioflow.scene-repair.v1"
+    repair_id: UUID
+    sequence: int = Field(ge=1)
+    execution_id: UUID
+    scene_id: str
+    created_at: AwareDatetime
+    policy: Literal["offline-repair-v1"] = "offline-repair-v1"
+    source_attempt_id: UUID
+    source_candidate_sha256: str = Sha256Hex
+    source_failure_codes: tuple[str, ...]
+    origin: Literal["source_candidate", "human_edit"]
+    human_edit_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    candidate_sha256: str = Sha256Hex
+    before_codes: tuple[str, ...]
+    after_codes: tuple[str, ...]
+    layout_adjustments: tuple[LayoutAdjustment, ...] = ()
+    content_changes: tuple[ContentChange, ...] = ()
+    requirements: tuple[RepairRequirement, ...] = ()
+    review_warnings: tuple[str, ...] = ()
+    status: Literal["validated", "requires_human_edit"]
+    accepted: bool
+    provider_calls: Literal[0] = 0
+    human_review_status: Literal["pending"] = "pending"
+    publication_status: Literal["not_authorized"] = "not_authorized"
+
+    @model_validator(mode="after")
+    def validate_record(self) -> Self:
+        if ((self.status == "validated") != (not self.after_codes and not self.requirements)
+                or self.accepted and self.status != "validated"
+                or (self.origin == "human_edit") != (self.human_edit_sha256 is not None)):
+            raise ValueError("inconsistent repair record")
+        return self
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def read_model(path: Path, model):
@@ -119,8 +188,23 @@ class SceneStore:
     def scene_ids(self):
         return [scene.scene_id for scene in self.operation.request.storyboard.storyboard.scenes]
 
+    def _repair_results(self) -> dict[UUID, SceneResult]:
+        """Accepted offline repair results, validated without consulting attempts."""
+        results = {}
+        for path in sorted((self.directory / "repairs").glob("[0-9]*/result.json")):
+            result = read_model(path, SceneResult)
+            try:
+                validate_scene_result(self.operation, result)
+            except (ProviderError, VisualCompositionInputError):
+                raise CompositionStorageError() from None
+            if result.repaired_from_attempt_id is None or path.parent.name[5:] != str(result.attempt_id):
+                raise CompositionStorageError()
+            results[result.attempt_id] = result
+        return results
+
     def attempts(self) -> list[tuple[Path, SceneAttempt, SceneResult | None, SceneFailure | None]]:
         attempts = []
+        repaired = self._repair_results()
         for path in sorted((self.directory / "attempts").glob("*")):
             start = read_model(path / "started.json", SceneAttempt)
             if (start.execution_id != self.operation.execution_id or start.scene_id not in self.scene_ids
@@ -147,15 +231,64 @@ class SceneStore:
                     or start.text_fit_recovery and not recovery_ok
                     or start.text_fit_recovery and any(row[1].text_fit_recovery for row in attempts)):
                 raise CompositionStorageError()
-            previous = {row[1].attempt_id: row[2] for row in attempts if row[2] is not None}
+            previous = {**repaired, **{row[1].attempt_id: row[2] for row in attempts if row[2] is not None}}
             if any(aid not in previous or self.scene_ids.index(previous[aid].scene.scene_id) >= self.scene_ids.index(start.scene_id)
                    for aid in start.previous_attempt_ids):
                 raise CompositionStorageError()
             attempts.append((path, start, result, failure))
         return attempts
 
+    def repairs(self, attempts=None) -> list[tuple[Path, SceneRepairRecord, SceneResult | None]]:
+        """Versioned offline repairs. Each names its failed source attempt and keeps
+        that attempt's files byte-identical (checked by digest)."""
+        attempts = self.attempts() if attempts is None else attempts
+        by_id = {start.attempt_id: (path, start, result, failure) for path, start, result, failure in attempts}
+        rows, accepted = [], set()
+        for path in sorted((self.directory / "repairs").glob("[0-9]*")):
+            record = read_model(path / "repair.json", SceneRepairRecord)
+            source = by_id.get(record.source_attempt_id)
+            result = read_model(path / "result.json", SceneResult) if (path / "result.json").exists() else None
+            try:
+                intact = (source is not None and file_sha256(source[0] / "candidate.json") == record.source_candidate_sha256
+                          and file_sha256(path / "candidate.json") == record.candidate_sha256)
+            except OSError:
+                intact = False
+            if (not intact or record.execution_id != self.operation.execution_id or record.sequence != len(rows) + 1
+                    or path.name != f"{record.sequence:04d}-{record.repair_id}"
+                    or source[1].scene_id != record.scene_id or source[2] is not None or source[3] is None
+                    or record.accepted != (result is not None)):
+                raise CompositionStorageError()
+            if result is not None:
+                try:
+                    validate_scene_result(self.operation, result)
+                except (ProviderError, VisualCompositionInputError):
+                    raise CompositionStorageError() from None
+                if (result.attempt_id != record.repair_id or result.repaired_from_attempt_id != record.source_attempt_id
+                        or result.scene.scene_id != record.scene_id or record.source_attempt_id in accepted):
+                    raise CompositionStorageError()
+                accepted.add(record.source_attempt_id)
+            rows.append((path, record, result))
+        return rows
+
+    def _accepted(self, attempts) -> dict[UUID, SceneResult]:
+        return {record.source_attempt_id: result for _, record, result in self.repairs(attempts) if result is not None}
+
+    def latest(self) -> dict[str, SceneResult | None]:
+        """Outcome of each attempted scene's LATEST attempt: its result, an accepted
+        offline repair of that failed attempt, or None (failed/interrupted)."""
+        attempts = self.attempts()
+        accepted = self._accepted(attempts)
+        return {start.scene_id: result if result is not None else accepted.get(start.attempt_id)
+                for _, start, result, _ in attempts}
+
     def selected(self) -> tuple[SceneResult, ...]:
-        latest = {result.scene.scene_id: result for _, _, result, _ in self.attempts() if result is not None}
+        attempts = self.attempts()
+        accepted = self._accepted(attempts)
+        latest = {}
+        for _, start, result, _ in attempts:
+            chosen = result if result is not None else accepted.get(start.attempt_id)
+            if chosen is not None:
+                latest[start.scene_id] = chosen
         return tuple(latest[sid] for sid in self.scene_ids if sid in latest)
 
     def recovery_plan(self, scene_id: str) -> dict:
@@ -239,13 +372,20 @@ class SceneStore:
 
     def inspect(self) -> dict:
         attempts = self.attempts()
+        repairs = self.repairs(attempts)
+        accepted = {record.source_attempt_id: result for _, record, result in repairs if result is not None}
         selected = {result.scene.scene_id: result for result in self.selected()}
         rows = []
         for sid in self.scene_ids:
             history = [row for row in attempts if row[1].scene_id == sid]
             latest = history[-1] if history else None
-            rows.append({"scene_id": sid, "status": ("pending" if latest is None else "completed" if latest[2] else "failed" if latest[3] else "interrupted"),
+            done = latest is not None and (latest[2] is not None or latest[1].attempt_id in accepted)
+            rows.append({"scene_id": sid, "status": ("pending" if latest is None else "completed" if done else "failed" if latest[3] else "interrupted"),
                          "selected_attempt_id": str(selected[sid].attempt_id) if sid in selected else None,
+                         "offline_repairs": [{"repair_id": str(record.repair_id), "source_attempt_id": str(record.source_attempt_id),
+                                              "origin": record.origin, "status": record.status, "accepted": record.accepted,
+                                              "record": str(path / "repair.json")}
+                                             for path, record, _ in repairs if record.scene_id == sid],
                          "attempts": [{"attempt_id": str(start.attempt_id), "regeneration": start.regeneration,
                                        "text_fit_recovery": start.text_fit_recovery,
                                        "result": str(path / "result.json") if result else None,
@@ -258,6 +398,7 @@ class SceneStore:
         assembly_files = sorted((self.directory / "assemblies").glob("*/*/result.json"))
         current_assemblies = []
         successful = {str(result.attempt_id): result for _, _, result, _ in attempts if result is not None}
+        successful.update({str(result.attempt_id): result for result in accepted.values()})
         for path in assembly_files:
             result = load_result(path)
             selection = None
@@ -281,6 +422,7 @@ class SceneStore:
                 "budget_workflow_id": str(self.operation.execution_id) if self.operation.spending_ledger_path else None,
                 "spending_ledger_path": self.operation.spending_ledger_path,
                 "maximum_attempted_calls": len(rows) + sum(start.regeneration for _, start, _, _ in attempts),
+                "provider_attempts_recorded": len(attempts), "offline_repairs_accepted": len(accepted),
                 "human_review_status": "pending", "publication_status": "not_authorized",
                 "input_is_synthetic": self.operation.request.context.input_is_synthetic,
                 "is_simulated": combined_simulation(self.operation.request, self.operation.mode == "mock" or any(r.provider_is_simulated for r in selected.values())),

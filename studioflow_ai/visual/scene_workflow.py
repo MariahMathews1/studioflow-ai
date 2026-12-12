@@ -107,7 +107,7 @@ def assemble_scenes(operation: SceneOperation, results: tuple[SceneResult, ...])
 
 def assemble_saved(store: SceneStore) -> dict:
     with store.lock():
-        latest = {start.scene_id: result for _, start, result, _ in store.attempts()}
+        latest = store.latest()  # an accepted offline repair completes its failed attempt
         if any(result is None for result in latest.values()):
             # Earlier versions remain inspectable, but a failed replacement must
             # never silently fall back to the older scene in a new assembly.
@@ -116,8 +116,13 @@ def assemble_saved(store: SceneStore) -> dict:
         result = assemble_scenes(store.operation, selected)
         selected_ids = {scene.scene.scene_id: scene.attempt_id for scene in selected}
         stale = []
-        for _, start, scene, _ in store.attempts():
-            if scene is not None and scene.attempt_id == selected_ids.get(scene.scene.scene_id):
+        attempts = store.attempts()
+        starts = {start.attempt_id: start for _, start, _, _ in attempts}
+        chosen = [(start, scene) for _, start, scene, _ in attempts if scene is not None]
+        # A repair inherits the continuity context its source attempt was generated with.
+        chosen += [(starts[r.source_attempt_id], scene) for _, r, scene in store.repairs(attempts) if scene is not None]
+        for start, scene in chosen:
+            if scene.attempt_id == selected_ids.get(scene.scene.scene_id):
                 if any(aid not in selected_ids.values() for aid in start.previous_attempt_ids):
                     stale.append(CreativeWarning(code="stale_continuity_context", scene_id=scene.scene.scene_id))
         result = result.model_copy(update={"creative_warnings": (*result.creative_warnings, *stale)})
@@ -149,11 +154,12 @@ def run_scenes(store: SceneStore, provider_factory, *, scene_id: str | None = No
     targets = [scene_id] if scene_id else store.scene_ids
     with store.lock():
         attempts = store.attempts()
+        latest = store.latest()
         pending = []
         for sid in targets:
             history = [row for row in attempts if row[1].scene_id == sid]
             if history and not (regenerate or recover_text_fit):
-                if history[-1][2] is not None:
+                if latest[sid] is not None:  # includes an accepted offline repair
                     continue
                 return {**store.inspect(), "action_required": "Explicitly regenerate the failed/interrupted scene; no automatic retry."}
             if recover_text_fit:

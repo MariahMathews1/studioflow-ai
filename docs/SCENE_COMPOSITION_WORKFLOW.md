@@ -262,3 +262,10 @@ Neither live quality nor live schema acceptance is established by offline tests.
   fixture reuse and produce advisory warnings, not production storytelling.
 - No paid requests, real credential inspection, production media/source changes,
   publishing, dependency additions or lockfile changes.
+
+## Offline repair (Phase 5.4.2)
+
+A failed scene whose latest attempt saved a candidate can be completed without a
+provider call using `scene-repair`. The command applies validated layout fixes only,
+plus an explicit human edit for anything else. An accepted repair is that scene's
+selected version for continuation and assembly. See [SCENE_REPAIR.md](SCENE_REPAIR.md).

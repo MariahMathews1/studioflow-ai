@@ -177,3 +177,10 @@ completed, Scene 02 failed twice, Scenes 03–06 pending, awaiting the owner's l
   pre-development hashes; no fourth attempt, recovery grant or upstream regeneration.
 - Recovery plan copy: `data/preparation/text-fit-recovery-plan.json` (ignored).
   No new dependencies, lockfile changes, validator relaxations or pilot changes.
+
+## Phase 5.4.2 follow-up
+
+Scene 05 of this execution later failed with mixed codes (`beat_component_missing`
+plus `text_does_not_fit`), so the `text-fit-v1` pass did not run. The offline,
+explicitly invoked repair workflow and the Scene 06 continuation are documented in
+[SCENE_REPAIR.md](SCENE_REPAIR.md). `text-fit-v1` itself is unchanged.

@@ -1,5 +1,16 @@
 # Architecture
 
+## Phase 5.4.2: offline scene candidate repair
+
+`visual/scene_repair.py` is invoked only by the explicit `scene-repair` command. It
+loads the latest failed attempt's saved candidate, or a human-edited replacement,
+and runs the unchanged validator. It then applies the `offline-repair-v1`
+wording-preserving layout policy from `text_fit.py`. `scene_store.py` keeps
+append-only `repairs/` versions verified by digest. An accepted repair's
+`SceneResult` completes its source attempt in `selected()`/`latest()`, which
+`scene_workflow.py` uses for continuation and assembly. No provider, credential or
+ledger is touched. See [SCENE_REPAIR.md](SCENE_REPAIR.md).
+
 ## Phase 5.4: bounded sequential visual scenes
 
 `visual/scene_agent.py` adds a one-scene provider call returning existing visual

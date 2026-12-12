@@ -1,0 +1,2320 @@
+{
+  "description": "Offline scene repair parity corpus (Phase 5.4.2). Geometry reproduces the live Scene 05 failure pattern: 12 of 12 elements, a 20-character heading in an 880x110 box, two 8-character node labels in 207px parts with a co-registered beam overlay, and no animated_text in the final beat. Wording is generic. Python and the renderer must report exactly these codes. SYNTHETIC TEST DATA.",
+  "outline": {
+    "identity": {
+      "storyboard_id": "00000000-0000-4000-8000-000000000001",
+      "script_id": "00000000-0000-4000-9000-000000000001",
+      "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "narration_fingerprint": "1111111111111111",
+      "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+    },
+    "scenes": [
+      {
+        "scene_id": "scene-05",
+        "claim_ids": [
+          "00000000-0000-4000-a000-000000000005"
+        ],
+        "beats": [
+          {
+            "beat_id": "scene-05-beat-01",
+            "component": "path_tracing",
+            "is_illustrative_example": false,
+            "claim_ids": [
+              "00000000-0000-4000-a000-000000000005"
+            ],
+            "duration_frames": 77
+          },
+          {
+            "beat_id": "scene-05-beat-02",
+            "component": "technical_diagram",
+            "is_illustrative_example": false,
+            "claim_ids": [
+              "00000000-0000-4000-a000-000000000005"
+            ],
+            "duration_frames": 153
+          },
+          {
+            "beat_id": "scene-05-beat-03",
+            "component": "technical_diagram",
+            "is_illustrative_example": false,
+            "claim_ids": [
+              "00000000-0000-4000-a000-000000000005"
+            ],
+            "duration_frames": 64
+          },
+          {
+            "beat_id": "scene-05-beat-04",
+            "component": "technical_diagram",
+            "is_illustrative_example": false,
+            "claim_ids": [
+              "00000000-0000-4000-a000-000000000005"
+            ],
+            "duration_frames": 38
+          },
+          {
+            "beat_id": "scene-05-beat-05",
+            "component": "animated_text",
+            "is_illustrative_example": false,
+            "claim_ids": [
+              "00000000-0000-4000-a000-000000000005"
+            ],
+            "duration_frames": 135
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "failed candidate",
+      "composition": {
+        "composition_schema": "studioflow.visual-composition.v1",
+        "catalog_version": "1.0",
+        "composition_id": "scene-repair-pattern",
+        "title": "SYNTHETIC TEST DATA: offline scene repair pattern",
+        "identity": {
+          "storyboard_id": "00000000-0000-4000-8000-000000000001",
+          "script_id": "00000000-0000-4000-9000-000000000001",
+          "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "narration_fingerprint": "1111111111111111",
+          "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+        },
+        "is_synthetic_test_data": true,
+        "notice": "SYNTHETIC TEST DATA: simulated or synthetic development content. UNSUITABLE FOR PUBLICATION.",
+        "scenes": [
+          {
+            "scene_id": "scene-05",
+            "elements": [
+              {
+                "element_id": "s05_e01",
+                "layer": 1,
+                "box": {
+                  "x": 100,
+                  "y": 245,
+                  "width": 880,
+                  "height": 110
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Different directions",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e02",
+                "layer": 2,
+                "box": {
+                  "x": 110,
+                  "y": 520,
+                  "width": 360,
+                  "height": 360
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.12,
+                        "y": 0.36,
+                        "width": 0.72,
+                        "height": 0.28
+                      },
+                      "label": "Sensor"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.2,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e03",
+                "layer": 3,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.12
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.18,
+                    "end": 0.37,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e04",
+                "layer": 4,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.98,
+                      "y": 0.675
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.39,
+                    "end": 0.58,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e05",
+                "layer": 5,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.54
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.94
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.6,
+                    "end": 0.79,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e06",
+                "layer": 6,
+                "box": {
+                  "x": 812,
+                  "y": 458,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.34,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.4,
+                    "end": 0.52,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e07",
+                "layer": 7,
+                "box": {
+                  "x": 850,
+                  "y": 680,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.55,
+                    "end": 0.61,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.61,
+                    "end": 0.73,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e08",
+                "layer": 8,
+                "box": {
+                  "x": 812,
+                  "y": 880,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.76,
+                    "end": 0.82,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.82,
+                    "end": 0.94,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e09",
+                "layer": 9,
+                "box": {
+                  "x": 90,
+                  "y": 240,
+                  "width": 900,
+                  "height": 150
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One example device",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.08,
+                    "end": 0.32,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e10",
+                "layer": 10,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.02,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Sensor"
+                    },
+                    {
+                      "part_id": "mirror_1",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.36,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 1"
+                    },
+                    {
+                      "part_id": "mirror_2",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.66,
+                        "y": 0.12,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 2"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.12,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": "mirror_1"
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.05,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": "mirror_2"
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": "Conceptual schematic"
+              },
+              {
+                "element_id": "s05_e11",
+                "layer": 11,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.135,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.475,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.775,
+                      "y": 0.22
+                    },
+                    {
+                      "x": 0.96,
+                      "y": 0.22
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.3,
+                    "end": 0.92,
+                    "easing": "linear",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e12",
+                "layer": 12,
+                "box": {
+                  "x": 118,
+                  "y": 1000,
+                  "width": 844,
+                  "height": 80
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Mirror 1: vertical",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 2
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.08,
+                    "end": 0.48,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.0,
+                    "end": 0.18,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        "beat_component_missing",
+        "text_does_not_fit"
+      ]
+    },
+    {
+      "name": "deterministic layout repair (coverage still missing)",
+      "composition": {
+        "composition_schema": "studioflow.visual-composition.v1",
+        "catalog_version": "1.0",
+        "composition_id": "scene-repair-pattern",
+        "title": "SYNTHETIC TEST DATA: offline scene repair pattern",
+        "identity": {
+          "storyboard_id": "00000000-0000-4000-8000-000000000001",
+          "script_id": "00000000-0000-4000-9000-000000000001",
+          "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "narration_fingerprint": "1111111111111111",
+          "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+        },
+        "is_synthetic_test_data": true,
+        "notice": "SYNTHETIC TEST DATA: simulated or synthetic development content. UNSUITABLE FOR PUBLICATION.",
+        "scenes": [
+          {
+            "scene_id": "scene-05",
+            "elements": [
+              {
+                "element_id": "s05_e01",
+                "layer": 1,
+                "box": {
+                  "x": 100,
+                  "y": 245,
+                  "width": 880,
+                  "height": 110
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Different directions",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e02",
+                "layer": 2,
+                "box": {
+                  "x": 110,
+                  "y": 520,
+                  "width": 360,
+                  "height": 360
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.12,
+                        "y": 0.36,
+                        "width": 0.72,
+                        "height": 0.28
+                      },
+                      "label": "Sensor"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.2,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e03",
+                "layer": 3,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.12
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.18,
+                    "end": 0.37,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e04",
+                "layer": 4,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.98,
+                      "y": 0.675
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.39,
+                    "end": 0.58,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e05",
+                "layer": 5,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.54
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.94
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.6,
+                    "end": 0.79,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e06",
+                "layer": 6,
+                "box": {
+                  "x": 812,
+                  "y": 458,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.34,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.4,
+                    "end": 0.52,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e07",
+                "layer": 7,
+                "box": {
+                  "x": 850,
+                  "y": 680,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.55,
+                    "end": 0.61,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.61,
+                    "end": 0.73,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e08",
+                "layer": 8,
+                "box": {
+                  "x": 812,
+                  "y": 880,
+                  "width": 40,
+                  "height": 40
+                },
+                "component": {
+                  "type": "moving_object",
+                  "path": [
+                    {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "accent",
+                  "radius_px": 8
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.76,
+                    "end": 0.82,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "emphasize",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.82,
+                    "end": 0.94,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e09",
+                "layer": 9,
+                "box": {
+                  "x": 90,
+                  "y": 240,
+                  "width": 900,
+                  "height": 150
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One example device",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.08,
+                    "end": 0.32,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e10",
+                "layer": 10,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.02,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Sensor"
+                    },
+                    {
+                      "part_id": "mirror_1",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.3338888888888889,
+                        "y": 0.4,
+                        "width": 0.2822222222222222,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 1"
+                    },
+                    {
+                      "part_id": "mirror_2",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.633888888888889,
+                        "y": 0.12,
+                        "width": 0.2822222222222222,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 2"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.12,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": "mirror_1"
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.05,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": "mirror_2"
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": "Conceptual schematic"
+              },
+              {
+                "element_id": "s05_e11",
+                "layer": 11,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.135,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.475,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.775,
+                      "y": 0.22
+                    },
+                    {
+                      "x": 0.96,
+                      "y": 0.22
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.3,
+                    "end": 0.92,
+                    "easing": "linear",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e12",
+                "layer": 12,
+                "box": {
+                  "x": 118,
+                  "y": 1000,
+                  "width": 844,
+                  "height": 80
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Mirror 1: vertical",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 2
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.08,
+                    "end": 0.48,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.0,
+                    "end": 0.18,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        "beat_component_missing"
+      ]
+    },
+    {
+      "name": "human-edited candidate before layout repair",
+      "composition": {
+        "composition_schema": "studioflow.visual-composition.v1",
+        "catalog_version": "1.0",
+        "composition_id": "scene-repair-pattern",
+        "title": "SYNTHETIC TEST DATA: offline scene repair pattern",
+        "identity": {
+          "storyboard_id": "00000000-0000-4000-8000-000000000001",
+          "script_id": "00000000-0000-4000-9000-000000000001",
+          "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "narration_fingerprint": "1111111111111111",
+          "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+        },
+        "is_synthetic_test_data": true,
+        "notice": "SYNTHETIC TEST DATA: simulated or synthetic development content. UNSUITABLE FOR PUBLICATION.",
+        "scenes": [
+          {
+            "scene_id": "scene-05",
+            "elements": [
+              {
+                "element_id": "s05_e01",
+                "layer": 1,
+                "box": {
+                  "x": 100,
+                  "y": 245,
+                  "width": 880,
+                  "height": 110
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Different directions",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e02",
+                "layer": 2,
+                "box": {
+                  "x": 110,
+                  "y": 520,
+                  "width": 360,
+                  "height": 360
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.12,
+                        "y": 0.36,
+                        "width": 0.72,
+                        "height": 0.28
+                      },
+                      "label": "Sensor"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.2,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e03",
+                "layer": 3,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.12
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.18,
+                    "end": 0.37,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e04",
+                "layer": 4,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.98,
+                      "y": 0.675
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.39,
+                    "end": 0.58,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e05",
+                "layer": 5,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.54
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.94
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.6,
+                    "end": 0.79,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e06",
+                "layer": 9,
+                "box": {
+                  "x": 90,
+                  "y": 240,
+                  "width": 900,
+                  "height": 150
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One example device",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.08,
+                    "end": 0.32,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e07",
+                "layer": 10,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.02,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Sensor"
+                    },
+                    {
+                      "part_id": "mirror_1",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.36,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 1"
+                    },
+                    {
+                      "part_id": "mirror_2",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.66,
+                        "y": 0.12,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 2"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.12,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": "mirror_1"
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.05,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": "mirror_2"
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": "Conceptual schematic"
+              },
+              {
+                "element_id": "s05_e08",
+                "layer": 11,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.135,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.475,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.775,
+                      "y": 0.22
+                    },
+                    {
+                      "x": 0.96,
+                      "y": 0.22
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.3,
+                    "end": 0.92,
+                    "easing": "linear",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e09",
+                "layer": 12,
+                "box": {
+                  "x": 118,
+                  "y": 1000,
+                  "width": 844,
+                  "height": 80
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Mirror 1: vertical",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 2
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.08,
+                    "end": 0.48,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.0,
+                    "end": 0.18,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e10",
+                "layer": 13,
+                "box": {
+                  "x": 118,
+                  "y": 990,
+                  "width": 844,
+                  "height": 100
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One device's design",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": null
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-05",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e11",
+                "layer": 14,
+                "box": {
+                  "x": 100,
+                  "y": 1110,
+                  "width": 880,
+                  "height": 130
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Not every LiDAR",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-05",
+                    "start": 0.3,
+                    "end": 0.6,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        "text_does_not_fit"
+      ]
+    },
+    {
+      "name": "human-edited candidate after layout repair",
+      "composition": {
+        "composition_schema": "studioflow.visual-composition.v1",
+        "catalog_version": "1.0",
+        "composition_id": "scene-repair-pattern",
+        "title": "SYNTHETIC TEST DATA: offline scene repair pattern",
+        "identity": {
+          "storyboard_id": "00000000-0000-4000-8000-000000000001",
+          "script_id": "00000000-0000-4000-9000-000000000001",
+          "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "narration_fingerprint": "1111111111111111",
+          "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+        },
+        "is_synthetic_test_data": true,
+        "notice": "SYNTHETIC TEST DATA: simulated or synthetic development content. UNSUITABLE FOR PUBLICATION.",
+        "scenes": [
+          {
+            "scene_id": "scene-05",
+            "elements": [
+              {
+                "element_id": "s05_e01",
+                "layer": 1,
+                "box": {
+                  "x": 100,
+                  "y": 245,
+                  "width": 880,
+                  "height": 110
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Different directions",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e02",
+                "layer": 2,
+                "box": {
+                  "x": 110,
+                  "y": 520,
+                  "width": 360,
+                  "height": 360
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.12,
+                        "y": 0.36,
+                        "width": 0.72,
+                        "height": 0.28
+                      },
+                      "label": "Sensor"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.0,
+                    "end": 0.2,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e03",
+                "layer": 3,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.12
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.18,
+                    "end": 0.37,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e04",
+                "layer": 4,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 400
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.675
+                    },
+                    {
+                      "x": 0.98,
+                      "y": 0.675
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.39,
+                    "end": 0.58,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e05",
+                "layer": 5,
+                "box": {
+                  "x": 400,
+                  "y": 430,
+                  "width": 480,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.025,
+                      "y": 0.54
+                    },
+                    {
+                      "x": 0.9,
+                      "y": 0.94
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-01",
+                    "start": 0.6,
+                    "end": 0.79,
+                    "easing": "linear",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.0,
+                    "end": 0.12,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e06",
+                "layer": 9,
+                "box": {
+                  "x": 90,
+                  "y": 240,
+                  "width": 900,
+                  "height": 150
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One example device",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.08,
+                    "end": 0.32,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e07",
+                "layer": 10,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "technical_diagram",
+                  "title": null,
+                  "gizmo": false,
+                  "parts": [
+                    {
+                      "part_id": "sensor",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.02,
+                        "y": 0.4,
+                        "width": 0.23,
+                        "height": 0.2
+                      },
+                      "label": "Sensor"
+                    },
+                    {
+                      "part_id": "mirror_1",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.3338888888888889,
+                        "y": 0.4,
+                        "width": 0.2822222222222222,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 1"
+                    },
+                    {
+                      "part_id": "mirror_2",
+                      "kind": "node",
+                      "rect": {
+                        "x": 0.633888888888889,
+                        "y": 0.12,
+                        "width": 0.2822222222222222,
+                        "height": 0.2
+                      },
+                      "label": "Mirror 2"
+                    }
+                  ],
+                  "connections": [],
+                  "callouts": []
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.12,
+                    "end": 0.3,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": "mirror_1"
+                  },
+                  {
+                    "operation": "highlight",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.05,
+                    "end": 0.4,
+                    "easing": "out_cubic",
+                    "target": "mirror_2"
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": "Conceptual schematic"
+              },
+              {
+                "element_id": "s05_e08",
+                "layer": 11,
+                "box": {
+                  "x": 90,
+                  "y": 460,
+                  "width": 900,
+                  "height": 500
+                },
+                "component": {
+                  "type": "path_tracing",
+                  "points": [
+                    {
+                      "x": 0.135,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.475,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 0.775,
+                      "y": 0.22
+                    },
+                    {
+                      "x": 0.96,
+                      "y": 0.22
+                    }
+                  ],
+                  "closed": false,
+                  "color_role": "primary",
+                  "stroke_px": 5,
+                  "ghost_opacity": 0.0
+                },
+                "animations": [
+                  {
+                    "operation": "trace",
+                    "beat_id": "scene-05-beat-02",
+                    "start": 0.3,
+                    "end": 0.92,
+                    "easing": "linear",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e09",
+                "layer": 12,
+                "box": {
+                  "x": 118,
+                  "y": 1000,
+                  "width": 844,
+                  "height": 80
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Mirror 1: vertical",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": 2
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-03",
+                    "start": 0.08,
+                    "end": 0.48,
+                    "easing": "out_cubic",
+                    "target": null
+                  },
+                  {
+                    "operation": "exit",
+                    "beat_id": "scene-05-beat-04",
+                    "start": 0.0,
+                    "end": 0.18,
+                    "easing": "in_out_sine",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e10",
+                "layer": 13,
+                "box": {
+                  "x": 118,
+                  "y": 990,
+                  "width": 844,
+                  "height": 100
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "One device's design",
+                  "text_style": "body",
+                  "align": "center",
+                  "emphasis_word": null
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-05",
+                    "start": 0.05,
+                    "end": 0.35,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              },
+              {
+                "element_id": "s05_e11",
+                "layer": 14,
+                "box": {
+                  "x": 100,
+                  "y": 1110,
+                  "width": 880,
+                  "height": 130
+                },
+                "component": {
+                  "type": "animated_text",
+                  "text": "Not every LiDAR",
+                  "text_style": "heading",
+                  "align": "center",
+                  "emphasis_word": 1
+                },
+                "animations": [
+                  {
+                    "operation": "enter",
+                    "beat_id": "scene-05-beat-05",
+                    "start": 0.3,
+                    "end": 0.6,
+                    "easing": "out_cubic",
+                    "target": null
+                  }
+                ],
+                "claim_ids": [
+                  "00000000-0000-4000-a000-000000000005"
+                ],
+                "illustrative_label": null
+              }
+            ]
+          }
+        ]
+      },
+      "expect": []
+    }
+  ]
+}
