@@ -7,8 +7,13 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.1, structured visual composition contracts
-  (docs/VISUAL_COMPOSITION.md). Pydantic models in studioflow_ai/visual are the single
+- The current scope is Phase 5.2, generic visual composition rendering
+  (docs/VISUAL_COMPOSITION.md): renderer/src/composition renders validated compositions
+  through one adapter per component type, reusing src/graphics primitives. Invalid input
+  must throw, never render a placeholder as artwork. Timing comes only from the
+  storyboard outline. Primitive changes must keep the pilot pixel-identical. Demos stay
+  labeled synthetic and unsuitable for publication. It builds on Phase 5.1, structured
+  visual composition contracts. Pydantic models in studioflow_ai/visual are the single
   source; regenerate the committed JSON Schema, catalog and renderer Zod schema with
   `python -m scripts.export_visual_contracts` and never edit generated files.
   Compositions hold no frames or seconds (only beat fractions) and no code, CSS, URLs
@@ -28,7 +33,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–4.4 and stop after Phase 5.1 unless explicitly authorized. The
+  Preserve Phases 1–5.1 and stop after Phase 5.2 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

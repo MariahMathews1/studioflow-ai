@@ -22,8 +22,8 @@ export const AnimationStep = z.strictObject({
 export type AnimationStep = z.infer<typeof AnimationStep>;
 
 export const AxisLabels = z.strictObject({
-  x: z.string().min(1).max(32).regex(new RegExp("^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$")),
-  y: z.string().min(1).max(32).regex(new RegExp("^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$")),
+  x: z.string().min(1).max(12).regex(new RegExp("^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$")),
+  y: z.string().min(1).max(12).regex(new RegExp("^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$")),
 });
 export type AxisLabels = z.infer<typeof AxisLabels>;
 

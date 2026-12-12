@@ -109,6 +109,12 @@ function checkComponent(c: Collector, path: string, element: Element): Set<strin
       if (box.width % comp.cell_px || box.height % comp.cell_px) {
         c.add("invalid_geometry", `${path}.cell_px`, "Cell size must divide the box width and height.");
       }
+      if (comp.axes !== null) {
+        const anchors = [["x", box.x + box.width - 12, box.y + box.height + 14], ["y", box.x - 54, box.y - 26]] as const;
+        for (const [axis, x, y] of anchors) {
+          c.place(`${path}.axes.${axis}`, [x, y, textWidth(comp.axes[axis], M.axis_label_font_px), 52]);
+        }
+      }
       c.unique(`${path}.points`, comp.points.map((p) => p.point_id));
       comp.points.forEach((point, i) => {
         if (point.label === null) return;
@@ -123,8 +129,13 @@ function checkComponent(c: Collector, path: string, element: Element): Set<strin
     case "path_tracing":
       c.path(`${path}.points`, box, comp.points, comp.closed);
       return null;
-    case "layer_stack":
+    case "layer_stack": {
+      const rim = Math.max(...comp.profile) * box.width / 2 * M.iso_tilt;
+      if ((box.height - 2 * rim - (comp.layer_count - 1) * comp.gap_px) / comp.layer_count < M.min_layer_height_px) {
+        c.add("box_too_small", `${path}.layer_count`, "Box is too short for these layers and gap.");
+      }
       return new Set(Array.from({ length: comp.layer_count }, (_, i) => String(i)));
+    }
     case "technical_diagram": {
       const ids = comp.parts.map((p) => p.part_id);
       c.unique(`${path}.parts`, ids);

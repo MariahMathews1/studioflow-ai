@@ -131,6 +131,8 @@ export type LayerStackProps = {
   /** Number of layers built; a fractional part drops the next layer into place. */
   built: number;
   stateOf?: (index: number) => LayerState;
+  /** Optional 0..1 crossfade of a layer to the active style (continuous highlight); pilot leaves it unset. */
+  activeAmount?: (index: number) => number;
   glowFilter?: string;
 };
 
@@ -142,7 +144,7 @@ const LAYER_STYLE = {
 
 /** Isometric stack of slabs that builds upward and can separate into an exploded view. */
 export const LayerStack: React.FC<LayerStackProps> = ({
-  cx, baseY, layers, layerHeight, gap, built, stateOf = () => "pending", glowFilter,
+  cx, baseY, layers, layerHeight, gap, built, stateOf = () => "pending", activeAmount, glowFilter,
 }) => (
   <g>
     {layers.map((layer, index) => {
@@ -151,10 +153,17 @@ export const LayerStack: React.FC<LayerStackProps> = ({
       const drop = (1 - enter) ** 2 * 60;
       const bottomY = baseY - index * (layerHeight + gap) - drop;
       const style = LAYER_STYLE[stateOf(index)];
+      const active = activeAmount ? Math.min(1, Math.max(0, activeAmount(index))) : 0;
+      const slab = (s: (typeof LAYER_STYLE)[LayerState], opacity: number, glow: number) => (
+        <IsoSlab cx={cx} bottomY={bottomY} topY={bottomY - layerHeight} topRadius={layer.topRadius}
+          bottomRadius={layer.bottomRadius} sideFill={s.side} topFill={s.top} stroke={s.stroke}
+          opacity={opacity} glowFilter={glowFilter} glow={glow} />
+      );
       return (
-        <IsoSlab key={index} cx={cx} bottomY={bottomY} topY={bottomY - layerHeight} topRadius={layer.topRadius}
-          bottomRadius={layer.bottomRadius} sideFill={style.side} topFill={style.top} stroke={style.stroke}
-          opacity={enter} glowFilter={glowFilter} glow={style.glow} />
+        <g key={index}>
+          {slab(style, enter, style.glow)}
+          {active > 0 ? slab(LAYER_STYLE.active, enter * active, active) : null}
+        </g>
       );
     })}
   </g>

@@ -76,7 +76,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(set(entry["operations"]) <= operations)
                 self.assertTrue(set(entry["entrance_operations"]) <= set(entry["operations"]))
                 self.assertIn("exit", entry["operations"])
-                self.assertEqual(entry["generic_rendering"], "not_implemented")
+                self.assertEqual(entry["generic_rendering"], "implemented")
                 self.assertTrue(entry["renderer_primitives"] and entry["limitations"])
                 self.assertGreater(entry["layout"]["min_width_px"], 0)
                 required = {k for k, v in entry["properties"].items() if v["required"]}
@@ -92,8 +92,8 @@ class CatalogTests(unittest.TestCase):
 
 
 class ExampleTests(unittest.TestCase):
-    def test_six_synthetic_demonstrations(self):
-        self.assertEqual(EXAMPLES, ["animated-text", "flow-diagram", "lidar-synthetic", "speed-graph", "square-path",
+    def test_seven_synthetic_demonstrations(self):
+        self.assertEqual(EXAMPLES, ["animated-text", "flow-diagram", "layers-and-code", "lidar-synthetic", "speed-graph", "square-path",
                                     "technical-illustration"])
 
     def test_examples_validate_against_their_outlines_and_round_trip(self):

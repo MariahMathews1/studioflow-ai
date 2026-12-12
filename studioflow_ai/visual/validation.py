@@ -204,6 +204,10 @@ def _component(c: _Collector, path: str, element: VisualElement) -> set[str] | N
     if kind == "coordinate_grid":
         if box.width % comp.cell_px or box.height % comp.cell_px:
             c.add("invalid_geometry", f"{path}.cell_px", "Cell size must divide the box width and height.")
+        if comp.axes is not None:
+            for axis, x, y in (("x", box.x + box.width - 12, box.y + box.height + 14), ("y", box.x - 54, box.y - 26)):
+                text = getattr(comp.axes, axis)
+                c.place(f"{path}.axes.{axis}", (x, y, text_width(text, M["axis_label_font_px"]), 52))
         c.unique(f"{path}.points", [p.point_id for p in comp.points])
         for i, point in enumerate(comp.points):
             if point.label is not None:
@@ -218,6 +222,9 @@ def _component(c: _Collector, path: str, element: VisualElement) -> set[str] | N
         c.path(f"{path}.points", box, comp.points, comp.closed)
         return None
     if kind == "layer_stack":
+        rim = max(comp.profile) * box.width / 2 * M["iso_tilt"]
+        if (box.height - 2 * rim - (comp.layer_count - 1) * comp.gap_px) / comp.layer_count < M["min_layer_height_px"]:
+            c.add("box_too_small", f"{path}.layer_count", "Box is too short for these layers and gap.")
         return {str(i) for i in range(comp.layer_count)}
     if kind == "technical_diagram":
         ids = [p.part_id for p in comp.parts]

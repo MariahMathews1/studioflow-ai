@@ -243,7 +243,7 @@ studioflow-ai/
 │   ├── src/                    Composition, captions, design system, manifest schema;
 │   │                           motion/ utilities, graphics/ primitives, storyboard/ registry,
 │   │                           scenes/pilot/ compositions and geometry; composition/
-│   │                           generated Zod schema and validator
+│   │                           generated Zod schema, validator, generic renderer and adapters
 │   ├── tests/                  Vitest manifest, timeline, motion, registry, and scene tests
 │   └── public/fonts/           Vendored Inter woff2 files and OFL license
 ├── scripts/
@@ -396,8 +396,12 @@ composition contracts. These are the typed, validated configuration a future Vis
 Composition Agent will produce from the ten component types, with no topic-specific
 React code. `python -m scripts.export_visual_contracts` regenerates the committed
 catalog, the JSON Schema and the renderer's Zod schema from the Pydantic models;
-`--check` verifies that they are current. Nothing renders from a composition yet, and
-the pilot keeps its hand-built scenes.
+`--check` verifies that they are current. Phase 5.2 adds the generic renderer, which
+draws any validated composition through one adapter per component type and reuses the
+graphics primitives. In Studio (`npm run studio`), the **Synthetic-demos** folder previews
+the seven synthetic examples, each labeled unsuitable for publication.
+`npm run render:demo-lidar` renders the synthetic LiDAR demo. The pilot keeps its
+hand-built scenes.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

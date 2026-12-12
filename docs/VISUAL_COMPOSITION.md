@@ -1,13 +1,16 @@
-# Visual composition contracts (Phase 5.1)
+# Visual composition contracts and generic rendering (Phases 5.1–5.2)
 
 Phase 5.1 defines the data a future Visual Composition Agent will produce: typed,
 validated **visual compositions** built from the ten existing storyboard component
 types, with no topic-specific React code. It adds contracts, a component catalog, a
 deterministic validator and examples.
 
-**What Phase 5.1 does not include:**
-- no agent, and no paid request;
-- no generic renderer: nothing renders from a composition yet;
+Phase 5.2 adds the deterministic **generic renderer**: any validated composition renders
+in Remotion through one adapter per component type, reusing the existing graphics
+primitives (see [Generic rendering](#generic-rendering-phase-52)).
+
+**What these phases do not include:**
+- no agent, no AI-generated configuration, and no paid request;
 - no change to the pilot, which keeps its hand-built scenes.
 
 ## Files
@@ -25,8 +28,14 @@ deterministic validator and examples.
 | `renderer/src/composition/schema.generated.ts` | Generated Zod schema (do not edit). |
 | `renderer/src/composition/validate.ts` | The same rules and codes in TypeScript. |
 | `renderer/src/composition/catalog.ts` | Typed view of the generated catalog JSON. |
-| `contracts/visual/examples/` | Six synthetic example compositions, each with a storyboard outline. |
-| `contracts/visual/fixtures/invalid-cases.json` | 50 shared invalid cases, each with its expected rule codes. |
+| `contracts/visual/examples/` | Seven synthetic example compositions, each with a storyboard outline. |
+| `contracts/visual/fixtures/invalid-cases.json` | 53 shared invalid cases, each with its expected rule codes. |
+| `renderer/src/composition/timeline.ts` | Beat/scene frame windows from the outline; per-element animation state. |
+| `renderer/src/composition/layout.ts` | Unit space → pixels, flow/graph/stack layout (same metrics as the validators). |
+| `renderer/src/composition/adapters.tsx` | One adapter per component type, mapping onto `src/graphics` primitives. |
+| `renderer/src/composition/prepare.ts` | Validate-or-throw (`CompositionRenderError`) and timeline. |
+| `renderer/src/composition/VisualCompositionView.tsx` | The generic Remotion composition. |
+| `renderer/src/composition/demos.ts` | The examples registered as Studio demos. |
 
 After changing the models or catalog, regenerate:
 
@@ -76,8 +85,8 @@ It also records:
 - easings, the timing rules and the safety rules.
 
 `renderer_status` is `primitives_implemented`, meaning configurable React primitives exist
-for every property. `generic_rendering` is `not_implemented`, which is the honest current
-state. Capabilities the primitives cannot draw are not offered. For example:
+for every property. `generic_rendering` is `implemented` since Phase 5.2: the generic
+renderer draws every type through an adapter. Capabilities the primitives cannot draw are not offered. For example:
 - the pilot's printer drawing (`FilamentPrinter`) is listed as pilot-specific;
 - the grid has no numbered ticks;
 - graphs use word labels only;
@@ -167,7 +176,14 @@ it in both test suites.
 | square-path | Grid, illustrative square route, marker following it, arrival burst | Pilot Scene 03 grid and route |
 | speed-graph | Speed-versus-time curve, slope and value highlights, tracing point | Pilot Scene 06 graph treatment |
 | technical-illustration | Controller → motor diagram, callout, generic frame line art | Generic parts |
+| layers-and-code | Layer stack build, explode, layer highlight; code typing and key highlight | Pilot Scenes 02–03 treatments |
 | lidar-synthetic | Sensor, coordinate grid, obstacle point, illustrative ray and pulse | Invented; describes no real device |
+
+Phase 5.2 added layers-and-code so that the examples cover all ten component types and
+all eleven operations. It also adjusted three examples after rendering them:
+- the technical illustration's "Frame" label moved out of the illustrative-label corner;
+- the LiDAR ray now starts at the sensor's top edge instead of crossing its label;
+- the speed graph's value marker moved so its label no longer crosses the curve.
 
 ## Known limitations
 
@@ -181,11 +197,107 @@ it in both test suites.
 - **The render manifest carries no claim IDs,** so the renderer can check claims only
   against an outline exported from the saved storyboard.
 - **Element overlap is allowed;** layer order decides what paints in front.
-- **No generic renderer yet:** compositions are validated but not rendered. Mapping
-  components to primitives is planned for a later phase, as is the agent.
+- **Overlay labels are not validated:** some primitives place their own overlay labels,
+  such as motion-graph value and slope labels and the part labels of motors and ticks.
+  Only their widths are checked, so a long overlay label can still cross other artwork.
+  The rendered demos were inspected for this.
+- **Pixel-level checks:** layer-stack explode separation is subtle at small gaps, and
+  motor parts need about 76 px of extra height when labeled.
+
+## Generic rendering (Phase 5.2)
+
+**Pipeline:** `VisualCompositionView` takes `{composition, outline}` JSON. Inside it:
+1. `prepareComposition` runs the full validator against the outline. Any issue throws
+   `CompositionRenderError` with the rule codes, so Studio and renders fail; nothing is
+   drawn as a placeholder.
+2. `buildTimeline` turns the outline's beat durations into frame windows. Beats tile
+   scenes and scenes tile the video, so the duration comes from the storyboard.
+3. Each scene plays in a `Sequence`. Its elements are painted in ascending layer order,
+   each as its own full-frame SVG canvas plus HTML overlay, so layer order holds across
+   SVG and HTML primitives.
+4. Each element's state is computed from its steps at the scene-local frame.
+5. `ADAPTERS[type]` maps the props and state onto the existing primitives.
+
+The shared `Backdrop` (navy vignette with a drifting dot grid), Inter, the channel
+palette and the safe-area guide overlay are reused.
+
+**Animation execution:** a step's window is
+`[beat.start + beat.duration × start, beat.start + beat.duration × end)`, eased by the
+step's easing.
+- **Visibility:** an element appears when its first step starts and disappears when its
+  exit ends. The exit fades it out.
+- **Repeated operations:** several steps of one operation split it into consecutive
+  parts, using the mean of the steps' progress. This stays continuous and monotonic
+  across beats.
+- **Highlights:** a new highlight target rises as earlier targets fade by the same
+  amount, and the latest one holds.
+
+These rules are also stated in the catalog's `timing_rules`. Everything is a pure
+function of the frame, with no randomness and no evaluated expressions. Curves are
+piecewise-linear interpolation of sample data.
+
+| Operation | What the adapter drives |
+| --- | --- |
+| enter | AnimatedText word reveal (stagger spread over the window) · grid and axes draw-on · marker scale-in · panel then parts (staggered) · flow stages (staggered) · code panel · graph axes · mechanical outline draw-on |
+| exit | Element opacity → 0, then hidden |
+| trace | TracedPath progress · graph curve draw |
+| move_along_path | Marker on the route (by length) · graph tracing point from `trace_from` · mechanical moving part |
+| highlight | Flow and diagram node glow · motor glow · timing ticks lit · layer crossfade to amber · code key glow with others dimmed · graph value bar or slope triangle with the curve dimmed |
+| connect | Arrows between consecutive stages or between part edges (staggered) |
+| reveal_labels | Grid points and labels · diagram callouts · mechanical labels (staggered) |
+| type | CodeSnippet typed characters with a caret |
+| build | LayerStack built count (layers drop in) |
+| explode | LayerStack gap from 0 to `gap_px` |
+| emphasize | Headline underline · path glow · marker arrival burst (plays once) |
+
+**Contract and implementation mismatches found and resolved:**
+- **Axis labels:** coordinate-grid axis labels are drawn outside the grid box. They are
+  now limited to 12 characters and placement-checked against the safe areas (new
+  fixture cases).
+- **Layer-stack height:** a stack could be configured with more layers and gap than
+  its box can hold. A minimum layer height is now enforced (`box_too_small`).
+- **Continuous layer highlight:** `LayerStack` had only discrete layer states. It gained
+  an optional `activeAmount` crossfade so highlights don't snap. The pilot doesn't
+  set it, and 8 pilot stills were byte-identical before and after.
+- **Execution rules:** the rules for repeated steps, highlight handover, the code
+  snippet without a `type` step, and the illustrative-label position (box top-right)
+  are now stated in the catalog.
+
+**Studio previews** (from `renderer/`): `npm run studio`, then open the
+**Synthetic-demos** folder. It contains:
+- `Demo-animated-text`
+- `Demo-flow-diagram`
+- `Demo-square-path`
+- `Demo-speed-graph`
+- `Demo-technical-illustration`
+- `Demo-layers-and-code`
+- `Demo-lidar-synthetic`
+
+Each demo carries an amber **SYNTHETIC DEVELOPMENT DEMO · UNSUITABLE FOR PUBLICATION**
+badge. A readout in the platform-UI strip shows the beat, the component, the beat frame
+and percentage, and the video frame; step through it with the arrow keys. Set
+`showGuides: true` to overlay the safe areas, or `showTimeline: false` to hide the
+readout.
+
+**Rendering demos:**
+- `npm run render:demo-lidar` writes `../data/renderer/out/demos/demo-lidar-synthetic.mp4`.
+- For any still: `npx remotion still src/index.ts Demo-<id> <out.png> --frame=<n>`.
 
 ## Verification
 
-- **Python:** 428 tests pass (415 existing plus 13 new) with warnings treated as errors.
-- **Renderer:** 119 Vitest tests pass (53 existing plus 66 new), and `npm run typecheck` is clean.
-- **Pilot unchanged:** Remotion still lists the `Pilot` composition (2194 frames).
+**Phase 5.1:**
+- **Python:** 428 tests pass.
+- **Renderer:** 119 Vitest tests pass, and `npm run typecheck` is clean.
+
+**Phase 5.2:**
+- **Python:** 428 tests pass with warnings treated as errors. The shared corpus is now 53 cases.
+- **Renderer:** 143 Vitest tests pass (119 plus 24), and `npm run typecheck` is clean.
+- **Contract files:** `export_visual_contracts --check` reports them up to date.
+- **LiDAR demo:** checked with FFprobe as H.264 High, 1080 × 1920, 30/1 fps, 360 decoded
+  frames, 12.000 s. The largest frame-to-frame luma change is 0.79 (mean 0.22), so there are
+  no jumps.
+- **Stills:** 24 representative stills cover all ten types and eleven operations, in
+  `data/renderer/out/demos/stills/` with `contact-sheet.png`. Inspected: no caption-area
+  intrusion, clipping or text overflow.
+- **Invalid input:** an invalid composition aborts `remotion still` with `CompositionRenderError`.
+- **Pilot:** Remotion still lists the Pilot composition (2194 frames).

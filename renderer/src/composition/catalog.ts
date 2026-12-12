@@ -11,7 +11,7 @@ type Area = { x: number; y: number; width: number; height: number };
 export type CatalogComponent = {
   description: string;
   renderer_status: "primitives_implemented";
-  generic_rendering: "not_implemented";
+  generic_rendering: "implemented";
   renderer_primitives: string[];
   properties: Record<string, unknown>;
   operations: Record<string, string>;
@@ -38,6 +38,7 @@ export type ComponentCatalog = {
     code_padding_px: { horizontal: number; vertical: number }; code_token_padding_px: number; code_token_gap_em: number;
     code_line_height: number; code_caption_px: number;
     graph_inset_px: { left: number; right: number; top: number; bottom: number };
+    axis_label_font_px: number; iso_tilt: number; min_layer_height_px: number;
   };
   easings: string[];
   operations: Record<string, string>;

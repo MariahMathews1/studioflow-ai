@@ -732,3 +732,35 @@ templates, URLs or script schemes. Objects are closed, so no field can carry cod
 
 **Catalog status.** The catalog reports `primitives_implemented` but
 `generic_rendering: not_implemented`, which keeps the gap to a generic renderer explicit.
+
+## ADR-056 — Generic renderer: thin adapters over existing primitives, validate-or-throw, beat-fraction execution
+
+**Status:** Implemented in Phase 5.2.
+
+**Adapters.** Each component type has one adapter that only translates: unit space to
+pixels, and operation progress to primitive props. Drawing stays in `src/graphics`, so the
+generic renderer and the pilot share one look and one implementation. The adapter table
+is typed over `ComponentType`, so a new type cannot type-check without an adapter.
+
+**Validate or throw.** A composition renders only after the full validator passes
+against its storyboard outline. Failures throw `CompositionRenderError`, which aborts
+Studio and CLI renders, instead of drawing a placeholder that could pass for finished
+artwork.
+
+**Timing.** The outline is the only timing source. Cumulative beat durations give the
+frame windows, and steps are fractions of those windows.
+
+**Execution semantics:**
+- Several steps of one operation are averaged, so motion continues across beats without
+  resetting.
+- Highlights hand over multiplicatively, so there are no jumps.
+- An element is visible from its first step until its exit ends.
+
+These rules are written into the generated catalog for the future agent.
+
+**Layer order.** Each element is a full-frame SVG canvas plus HTML overlay, painted in
+layer order. This keeps the order correct across mixed SVG and HTML primitives, at the
+cost of one SVG per element, which is acceptable at 12 elements or fewer.
+
+**Primitive change.** One primitive gained an opt-in prop (`LayerStack.activeAmount`) for
+continuous highlights. Pilot stills were verified byte-identical before and after.

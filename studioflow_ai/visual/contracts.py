@@ -44,6 +44,7 @@ def _text(max_length: int) -> type[str]:
 
 HeadlineText = _text(42)
 LabelText = _text(32)
+AxisText = _text(12)
 StageLabel = _text(24)
 TitleText = _text(120)
 NoticeText = _text(400)
@@ -120,8 +121,10 @@ class GridPoint(VisualModel):
 
 
 class AxisLabels(VisualModel):
-    x: LabelText
-    y: LabelText
+    """Short axis names drawn just outside the grid's bottom-right and top-left corners."""
+
+    x: AxisText
+    y: AxisText
 
 
 class CoordinateGridProps(VisualModel):

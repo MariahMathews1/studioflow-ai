@@ -1158,6 +1158,81 @@
       "expect": [
         "animation_too_short"
       ]
+    },
+    {
+      "name": "axis label below content area",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "y"
+          ],
+          440
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "outside_content_safe_area"
+      ]
+    },
+    {
+      "name": "axis label over 12 characters",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "axes",
+            "x"
+          ],
+          "Horizontal Xs"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "layer stack too short for its layers",
+      "example": "layers-and-code",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "layer_count"
+          ],
+          24
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "gap_px"
+          ],
+          40
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "box_too_small"
+      ]
     }
   ]
 }

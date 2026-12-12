@@ -211,8 +211,11 @@ role. Operational failures stop execution and preserve the successful prefix.
   animations are beat-relative with no frame numbers, and a versioned catalog of what
   the primitives can draw is included. A deterministic validator checks them against
   the storyboard. The JSON Schema, catalog and renderer Zod schema are generated from
-  the Pydantic models, and renderer/src/composition repeats the same rules. No agent
-  or generic renderer exists yet. See [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
+  the Pydantic models, and renderer/src/composition repeats the same rules. Since Phase
+  5.2, renderer/src/composition also renders validated compositions generically. Adapters
+  map each component type onto the existing primitives, and timing comes only from the
+  storyboard outline. Invalid input fails the render. No agent exists yet. See
+  [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
 - **FFmpeg / FFprobe:** media inspection and output validation. Their installed
   versions are checked. FFprobe measures narration audio (Phase 3.1). Since Phase 4.4,
   studioflow_ai/render/master.py masters the rendered MP4: two-pass `loudnorm`, video

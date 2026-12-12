@@ -64,7 +64,7 @@ describe("Python and TypeScript schemas agree", () => {
 
   it("advertises only primitives the renderer exports", () => {
     for (const entry of Object.values(CATALOG.components)) {
-      expect(entry.generic_rendering).toBe("not_implemented");
+      expect(entry.generic_rendering).toBe("implemented");
       for (const primitive of entry.renderer_primitives) expect(graphics).toHaveProperty(primitive);
       for (const op of entry.entrance_operations) expect(entry.operations).toHaveProperty(op);
       for (const op of Object.keys(entry.operations)) expect(CATALOG.operations).toHaveProperty(op);
@@ -102,8 +102,8 @@ function patch(doc: Json, sets: [Json[], Json][] = [], deletes: Json[][] = []): 
 }
 
 describe("example compositions", () => {
-  it("includes the six demonstrations, all marked synthetic", () => {
-    expect(EXAMPLES).toEqual(["animated-text", "flow-diagram", "lidar-synthetic", "speed-graph", "square-path",
+  it("includes the seven demonstrations, all marked synthetic", () => {
+    expect(EXAMPLES).toEqual(["animated-text", "flow-diagram", "layers-and-code", "lidar-synthetic", "speed-graph", "square-path",
       "technical-illustration"]);
   });
 

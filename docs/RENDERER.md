@@ -78,6 +78,7 @@ unchanged.
 | `npm run still:scene01` | Frame 60 still to `../data/renderer/out/pilot-scene-01-frame-060.png` |
 | `npm run render:scenes01-03` | Scenes 01–03 preview, frames 0–739 inclusive, to `../data/renderer/out/pilot-scenes-01-03-preview.mp4` |
 | `npm run render:pilot-preview` | Complete 2194-frame pilot (all six scenes) to `../data/renderer/out/pilot-full-preview.mp4` |
+| `npm run render:demo-lidar` | Synthetic LiDAR demo (generic renderer, 360 frames) to `../data/renderer/out/demos/demo-lidar-synthetic.mp4` |
 
 Any single frame can be rendered as a still, for example
 `npx remotion still src/index.ts Pilot ../data/renderer/out/stills/f600.png --frame=600`.
@@ -278,13 +279,21 @@ The layers are kept separate on purpose:
 - Transitions follow the storyboard: a cut into Scene 04, Scene 04 sliding up into
   Scene 05, and a crossfade into Scene 06.
 
-### Composition contracts (Phase 5.1)
+### Composition contracts and generic renderer (Phases 5.1–5.2)
 
-`src/composition/` contains the generated Zod schema for visual compositions
-(`schema.generated.ts`; do not edit), a typed view of the generated component catalog,
-and `validate.ts`, which applies the same rules and codes as the Python validator. No
-scene renders from a composition yet; the pilot still uses its bound, hand-built
-compositions. See [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
+`src/composition/` contains:
+- the generated Zod schema for visual compositions (`schema.generated.ts`; do not edit);
+- a typed view of the generated component catalog;
+- `validate.ts`, which applies the same rules and codes as the Python validator.
+
+Since Phase 5.2 it also holds the generic renderer, independent of the pilot scenes:
+- `VisualCompositionView`;
+- the timeline and layout helpers;
+- one adapter per component type, mapping onto the primitives above.
+
+The Studio folder **Synthetic-demos** previews the seven synthetic examples. The pilot
+still renders only through its bound, hand-built compositions. See
+[VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
 
 ## Licenses
 

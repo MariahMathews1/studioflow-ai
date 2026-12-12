@@ -1,0 +1,129 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-layers-and-code",
+  "title": "Layer stack and code snippet",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000007",
+    "script_id": "00000000-0000-4000-9000-000000000007",
+    "script_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "narration_fingerprint": "7777777777777777",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee7"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Slicing and instruction treatments from pilot Scenes 02-03.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "stack",
+          "layer": 2,
+          "box": {
+            "x": 240,
+            "y": 260,
+            "width": 600,
+            "height": 560
+          },
+          "component": {
+            "type": "layer_stack",
+            "profile": [
+              0.9,
+              0.85,
+              0.7,
+              0.45
+            ],
+            "layer_count": 8,
+            "gap_px": 18
+          },
+          "animations": [
+            {
+              "operation": "build",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.05,
+              "end": 0.9
+            },
+            {
+              "operation": "explode",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.45,
+              "end": 0.75,
+              "target": "3"
+            }
+          ]
+        },
+        {
+          "element_id": "code",
+          "layer": 3,
+          "box": {
+            "x": 120,
+            "y": 900,
+            "width": 840,
+            "height": 300
+          },
+          "illustrative_label": "Illustrative",
+          "component": {
+            "type": "code_snippet",
+            "caption": "ILLUSTRATIVE INSTRUCTION",
+            "lines": [
+              [
+                {
+                  "text": "G1",
+                  "tone": "keyword"
+                },
+                {
+                  "text": "[X]",
+                  "tone": "field",
+                  "key": "X"
+                },
+                {
+                  "text": "[Y]",
+                  "tone": "field",
+                  "key": "Y"
+                }
+              ],
+              [
+                {
+                  "text": "G1",
+                  "tone": "keyword"
+                },
+                {
+                  "text": "[X]",
+                  "tone": "field",
+                  "key": "X"
+                }
+              ]
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.0,
+              "end": 0.12
+            },
+            {
+              "operation": "type",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.12,
+              "end": 0.6
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.65,
+              "end": 0.9,
+              "target": "X"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

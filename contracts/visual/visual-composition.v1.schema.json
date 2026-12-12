@@ -136,16 +136,17 @@
     },
     "AxisLabels": {
       "additionalProperties": false,
+      "description": "Short axis names drawn just outside the grid's bottom-right and top-left corners.",
       "properties": {
         "x": {
-          "maxLength": 32,
+          "maxLength": 12,
           "minLength": 1,
           "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
           "title": "X",
           "type": "string"
         },
         "y": {
-          "maxLength": 32,
+          "maxLength": 12,
           "minLength": 1,
           "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
           "title": "Y",

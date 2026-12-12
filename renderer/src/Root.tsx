@@ -1,5 +1,8 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
+import { DEMOS, demoCompositionId } from "./composition/demos";
+import { prepareComposition } from "./composition/prepare";
+import { VisualCompositionView, type VisualCompositionProps } from "./composition/VisualCompositionView";
 import { loadManifest } from "./data/loadManifest";
 import { video } from "./design/tokens";
 import { fontsReady } from "./design/fonts";
@@ -8,24 +11,47 @@ import { Pilot, type PilotProps } from "./Pilot";
 void fontsReady; // Start loading vendored fonts before any frame renders.
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Pilot"
-    component={Pilot}
-    width={video.width}
-    height={video.height}
-    fps={video.fps}
-    durationInFrames={2194}
-    defaultProps={{ manifest: null, showGuides: false } satisfies PilotProps}
-    calculateMetadata={async ({ props }) => {
-      // The prepared manifest is authoritative for duration; validated at runtime.
-      const manifest = await loadManifest();
-      return {
-        durationInFrames: manifest.video.duration_in_frames,
-        fps: manifest.video.fps,
-        width: manifest.video.width,
-        height: manifest.video.height,
-        props: { ...props, manifest },
-      };
-    }}
-  />
+  <>
+    <Composition
+      id="Pilot"
+      component={Pilot}
+      width={video.width}
+      height={video.height}
+      fps={video.fps}
+      durationInFrames={2194}
+      defaultProps={{ manifest: null, showGuides: false } satisfies PilotProps}
+      calculateMetadata={async ({ props }) => {
+        // The prepared manifest is authoritative for duration; validated at runtime.
+        const manifest = await loadManifest();
+        return {
+          durationInFrames: manifest.video.duration_in_frames,
+          fps: manifest.video.fps,
+          width: manifest.video.width,
+          height: manifest.video.height,
+          props: { ...props, manifest },
+        };
+      }}
+    />
+    {/* Phase 5.2: generic renderer previews of the synthetic examples (development only). */}
+    <Folder name="Synthetic-demos">
+      {DEMOS.map((demo) => (
+        <Composition
+          key={demo.id}
+          id={demoCompositionId(demo.id)}
+          component={VisualCompositionView}
+          width={video.width}
+          height={video.height}
+          fps={video.fps}
+          durationInFrames={1}
+          defaultProps={{ composition: demo.composition, outline: demo.outline, showGuides: false,
+            showTimeline: true } satisfies VisualCompositionProps}
+          calculateMetadata={({ props }) => {
+            // Validates (throws clearly on invalid input); duration comes from the storyboard outline.
+            const { timeline } = prepareComposition(props.composition, props.outline);
+            return { durationInFrames: timeline.totalFrames };
+          }}
+        />
+      ))}
+    </Folder>
+  </>
 );

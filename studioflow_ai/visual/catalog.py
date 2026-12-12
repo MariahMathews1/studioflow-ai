@@ -2,8 +2,9 @@
 
 The catalog describes ONLY what the existing renderer primitives (renderer/src/graphics)
 can draw. "primitives_implemented" means configurable React primitives exist and every
-listed property maps onto their props; it does not mean a generic renderer exists yet.
-Phase 5.1 renders nothing from a composition: the pilot keeps its hand-built scenes.
+listed property maps onto their props. Since Phase 5.2, "generic_rendering":
+"implemented" means renderer/src/composition renders a validated composition of the
+type through an adapter. The pilot keeps its hand-built scenes.
 
 catalog_document() and composition_json_schema() are the exported, committed artifacts
 (contracts/visual/). The renderer and the future Visual Composition Agent read those.
@@ -58,6 +59,9 @@ TEXT_METRICS = {
     "code_line_height": 1.3,
     "code_caption_px": 46,
     "graph_inset_px": {"left": 70, "right": 60, "top": 80, "bottom": 90},
+    "axis_label_font_px": 40,
+    "iso_tilt": 0.4,
+    "min_layer_height_px": 4,
 }
 
 EASINGS = ("linear", "in_out_cubic", "out_cubic", "in_cubic", "out_quad", "in_out_sine", "out_back")
@@ -84,6 +88,12 @@ TIMING_RULES = (
     "until its exit (or the end of its scene).",
     "Every storyboard scene appears once, in order. Every storyboard beat has a step in an element of the "
     "beat's component type. Each step window lasts at least one frame.",
+    "Several steps of one operation split it into consecutive parts: its progress is the mean of the steps' "
+    "eased progress, so motion continues across beats without resetting.",
+    "highlight is per target: a new highlight rises while earlier targets fade by the same amount, and the "
+    "latest one holds. emphasize holds once complete, except moving_object's burst, which plays once.",
+    "Without a type step, code is shown in full; without an enter step, a moving_object appears at full size.",
+    "An illustrative_label is drawn inside the element box's top-right corner; keep that corner clear.",
 )
 SAFETY_RULES = (
     "Closed objects: unknown fields are rejected, so timing, styles or code cannot be smuggled in.",
@@ -350,7 +360,7 @@ def catalog_document() -> dict[str, Any]:
             name: {
                 "description": entry.description,
                 "renderer_status": "primitives_implemented",
-                "generic_rendering": "not_implemented",
+                "generic_rendering": "implemented",
                 "renderer_primitives": list(entry.primitives),
                 "properties": properties_table(name),
                 "operations": entry.operations,

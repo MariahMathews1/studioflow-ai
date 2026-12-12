@@ -14,7 +14,8 @@
     "render:scene01": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-scene-01-preview.mp4 --frames=0-97",
     "still:scene01": "remotion still src/index.ts Pilot ../data/renderer/out/pilot-scene-01-frame-060.png --frame=60",
     "render:scenes01-03": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-scenes-01-03-preview.mp4 --frames=0-739",
-    "render:pilot-preview": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-full-preview.mp4"
+    "render:pilot-preview": "remotion render src/index.ts Pilot ../data/renderer/out/pilot-full-preview.mp4",
+    "render:demo-lidar": "remotion render src/index.ts Demo-lidar-synthetic ../data/renderer/out/demos/demo-lidar-synthetic.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

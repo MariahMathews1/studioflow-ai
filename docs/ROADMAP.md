@@ -516,3 +516,35 @@ composition without building the agent:
   was regenerated, and no video was rendered or published.
 - **Still future work:** the Visual Composition Agent and a generic
   composition-to-primitive renderer.
+
+## Phase 5.2 completion criteria
+
+- **Generic renderer:** a Remotion composition that renders validated visual composition
+  JSON, independent of the hand-built pilot scenes. It covers loading, validation against
+  the storyboard outline, scene and beat resolution, positioning, layer order, component
+  selection and frame-based animation.
+- **Adapters:** one for each of the ten catalog component types, reusing the existing
+  primitives. Normalized geometry is converted into each element's box, and the
+  adapters respect color roles, typography, bounds and supported operations.
+- **Animation:** deterministic execution of all eleven operations, timed as fractions
+  of the authoritative storyboard beats, and continuous within and across beats.
+- **Demos:** Studio previews of the synthetic examples, each labeled a development demo
+  unsuitable for publication, with a frame-by-frame beat readout.
+- **Render verification:** representative stills covering every type and operation,
+  a synthetic LiDAR MP4 verified with FFprobe, and clear failure on invalid input.
+- **Mismatches resolved:** any contract/implementation mismatches found are fixed in
+  both validators. The pilot stays unchanged.
+
+**Phase 5.2 status: implemented.** See
+[VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md#generic-rendering-phase-52).
+- **Tests:** 428 Python tests and 143 Vitest tests pass (119 + 24), `npm run typecheck`
+  is clean, and the contract files are up to date.
+- **Demos:** seven Studio demos, including a new `layers-and-code` example so all types
+  and operations are covered.
+- **LiDAR MP4:** H.264 1080 × 1920, 30 fps, 360 frames, 12.000 s, with no frame-to-frame jumps.
+- **Stills:** 24 inspected stills with no caption-area intrusion, clipping or overflow.
+- **Pilot:** 8 pilot stills were byte-identical before and after the one primitive change
+  (an optional `LayerStack.activeAmount`).
+- **Nothing else run or changed:** no paid request was made, nothing was regenerated, no
+  production video was rendered, and nothing was published.
+- **Still future work:** the Visual Composition Agent.
