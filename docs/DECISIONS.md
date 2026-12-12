@@ -683,3 +683,19 @@ contradict each other. The Python `ComponentSpec.renderer_status` values remain
 change future storyboard requests and is a separate, deliberate decision.
 `checkBinding` takes an optional support predicate (default: the registry), so the
 not-implemented path stays tested now that every type is implemented.
+
+## ADR-054 — Two-pass loudnorm with video stream copy and a true-peak margin
+
+**Status:** Implemented in Phase 4.4.
+
+Mastering only touches audio. The video is stream-copied and checked by comparing
+bitstream MD5s, so frames, timing and captions burned into the frames cannot change.
+FFmpeg's `loudnorm` gives a standard EBU R128 two-pass measurement and correction
+without new dependencies. Targets are configurable house settings. Because AAC
+encoding can overshoot, the limiter aims 0.5 dB below the true-peak target, and the
+*encoded* file is measured and verified. When linear gain would clip, `loudnorm`
+falls back to dynamic normalization; this is accepted and recorded, not hidden. The
+review MP4 is never written. Output goes through a temporary file, and
+`--force` is required to replace an existing master. Music is out of scope.
+`SoundtrackSpec` reserves an explicit, license-carrying, opt-in shape, and is
+rejected until mixing and its review exist.

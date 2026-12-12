@@ -206,9 +206,11 @@ role. Operational failures stop execution and preserve the successful prefix.
   types were added) render only through bindings that match the script and beat
   components. Anything else renders as a labeled placeholder. See
   [RENDERER.md](RENDERER.md).
-- **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
-  Their installed versions are checked. FFprobe measures narration audio (Phase 3.1);
-  video processing is not implemented.
+- **FFmpeg / FFprobe:** media inspection and output validation. Their installed
+  versions are checked. FFprobe measures narration audio (Phase 3.1). Since Phase 4.4,
+  studioflow_ai/render/master.py masters the rendered MP4: two-pass `loudnorm`, video
+  stream copy, verification of the encoded result, and a production manifest. See
+  [MASTERING.md](MASTERING.md).
 - **FastAPI / React:** optional future local management dashboard over the same
   application operations, after the command-driven production path works.
 

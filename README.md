@@ -251,6 +251,7 @@ studioflow-ai/
 │   ├── workspace.py            Project registration, saved-run inspection, export CLI
 │   ├── run_content.py          Dry-run default; explicitly opt-in real content workflow
 │   ├── prepare_render.py       Verify production files and prepare renderer assets
+│   ├── master_video.py         Two-pass loudness mastering and verified export
 │   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
@@ -266,6 +267,7 @@ studioflow-ai/
 │   ├── test_persistence.py         Workspace, transactions, service, export, and CLI
 │   ├── test_run_content.py         Source loading, dry-run guards, fake live execution
 │   ├── test_render_prepare.py      Renderer preparation identity and read-only checks
+│   ├── test_render_master.py       Loudness parsing, settings, end-to-end mastering
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -289,6 +291,7 @@ studioflow-ai/
     ├── PERSISTENCE.md          Workspace schema, repository, spending mapping, CLI, exports
     ├── CONTENT_PRODUCTION.md   Real source format, production command, review/cost report
     ├── RENDERER.md             Remotion renderer setup, preparation, commands, licenses
+    ├── MASTERING.md            Loudness mastering, verification, production manifest
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -374,6 +377,12 @@ frames 0–739 to `data/renderer/out/pilot-scenes-01-03-preview.mp4`. Phase 4.3 
 the component library and Scenes 04–06. `npm run render:pilot-preview` renders the
 complete 2194-frame pilot to `data/renderer/out/pilot-full-preview.mp4`, a review
 preview that is not authorized for publication.
+
+For Phase 4.4, [MASTERING.md](docs/MASTERING.md) explains final mastering.
+`python -m scripts.master_video` normalizes the review audio in two passes (house
+targets: −16 LUFS, −2 dBTP, 7 LU) and copies the video unchanged. It writes
+`data/renderer/out/pilot-mastered.mp4` plus a verified production manifest. The master
+stays pending owner review and publication approval.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

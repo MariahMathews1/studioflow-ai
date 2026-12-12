@@ -455,3 +455,27 @@ matching the source. No paid request was made, and no script, narration, storybo
 or caption was regenerated. Review and approval of the video, music, audio
 mastering, publishing, the dashboard and autonomous composition remain future work.
 The preview is not authorized for publication.
+
+## Phase 4.4 completion criteria
+
+- A reusable local mastering and export operation (FFmpeg/FFprobe). It applies
+  two-pass loudness normalization to configurable channel targets (−16 LUFS, −2 dBTP,
+  7 LU), stream-copies the video, outputs AAC stereo at 48 kHz, and leaves the review
+  MP4 unchanged.
+- The encoded result's loudness and true peak are measured. Video resolution, frame
+  rate, frame count, duration, codecs and audio/video timing are verified.
+- A production manifest records hashes, identity, settings, before/after loudness,
+  verification results, AI narration disclosure and publication status.
+- Background music is disabled, with a reserved soundtrack hook. Tests, a CLI and
+  documentation are included. See [MASTERING.md](MASTERING.md).
+
+**Phase 4.4 status: implemented.** Verification: **415 Python tests pass** (408 + 7)
+with warnings treated as errors, and all six environment checks pass. All 53
+renderer tests pass. `data/renderer/out/pilot-mastered.mp4`: −16.02 LUFS (−22.36
+before), −2.46 dBTP (−2.59 before), LRA 2.7 LU, using dynamic normalization; `ebur128`
+independently measured −16.0 LUFS and −2.5 dBTP. The video bitstream is identical:
+H.264 1080 × 1920, 30 fps, 2194 frames, 73.133 s. The audio is AAC 48 kHz stereo,
+starting at 0 and lasting 73.200 s, covering the 73.125 s narration. All 15 checks
+passed, and the review MP4's hash was unchanged. No paid request was made, nothing
+was regenerated, and nothing was published. The master awaits final owner review and
+publication approval.
