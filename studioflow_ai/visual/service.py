@@ -115,13 +115,13 @@ def _write(path: Path, payload: dict) -> None:
 
 
 def start_execution(directory: Path, request: VisualCompositionRequest, *, kind: str, model: str,
-                    ledger_path: str | None) -> Path:
+                    ledger_path: str | None, max_output_tokens: int | None = MAX_OUTPUT_TOKENS) -> Path:
     execution = directory / str(request.execution_id)
     _write(execution / "request.json", request.model_dump(mode="json"))
     _write(execution / "execution.json", {
         "execution_id": str(request.execution_id), "kind": kind, "model": model,
         "started_at": datetime.now(timezone.utc).isoformat(), "automatic_retries": 0,
-        "max_output_tokens": MAX_OUTPUT_TOKENS, "spending_ledger_path": ledger_path,
+        "max_output_tokens": max_output_tokens, "spending_ledger_path": ledger_path,
         "budget_workflow_id": str(request.execution_id) if ledger_path else None,
     })
     return execution

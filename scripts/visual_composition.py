@@ -78,7 +78,11 @@ def main(argv: list[str] | None = None, *, client_factory=None) -> int:
     show = commands.add_parser("show")
     show.add_argument("--file", type=Path, required=True)
     show.add_argument("--full", action="store_true")
+    from scripts.visual_scenes import add_commands, run as run_scene_command
+    add_commands(commands)
     args = parser.parse_args(argv)
+    if args.command.startswith("scene-"):
+        return run_scene_command(args, client_factory=client_factory)
     if args.command == "plan" and bool(args.storyboard_file) == bool(args.example):
         parser.error("plan requires exactly one of --storyboard-file or --example lidar-synthetic")
     if args.command == "generate" and args.live and args.provider != "openai":

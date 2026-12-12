@@ -1,5 +1,21 @@
 # Architecture
 
+## Phase 5.4: bounded sequential visual scenes
+
+`visual/scene_agent.py` adds a one-scene provider call returning existing visual
+elements and typed recurring-object bindings. `scene_workflow.py` coordinates
+sequential generation and full deterministic assembly; `scene_store.py` saves
+exclusive attempt records and versioned exports. Shared context carries channel
+design, narrative, catalog and recurring objects; completed earlier scenes provide
+bounded continuity summaries without repeating the upstream tree in the prompt.
+
+All calls share one execution/budget UUID and the existing spending ledger. Initial
+call ceiling equals scene count, with at most one explicit extra attempt per scene;
+the $5 monthly/$0.50 operation allowances and original content-workflow three-call
+default stay unchanged. Structural failures block; heuristic continuity/creative
+warnings require human review. No scheduling, crash recovery or new renderer/schema.
+See [SCENE_COMPOSITION_WORKFLOW.md](SCENE_COMPOSITION_WORKFLOW.md).
+
 ## Phase 5.3: storyboard to generic visuals
 
 `studioflow_ai/visual/agent.py` adds VisualCompositionAgent using the existing

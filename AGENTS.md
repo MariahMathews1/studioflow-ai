@@ -7,7 +7,16 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.3, VisualCompositionAgent; read
+- The current scope is Phase 5.4, bounded sequential scene composition; read
+  docs/SCENE_COMPOSITION_WORKFLOW.md. Preserve existing visual contracts and renderer.
+  Initial scene calls share one execution/budget ID with a ceiling equal to the
+  validated scene count; explicit regeneration grants at most one extra attempt per
+  scene under the same $0.50 total operation and $5 monthly allowances. No automatic
+  retries or global three-call-default changes. Save each success and stop on failure;
+  never silently regenerate other scenes or fall back after a failed replacement.
+  Version assemblies, flag stale continuity, keep human review pending, and make no
+  paid calls during development. Preserve production media and stop after Phase 5.4.
+  It builds on Phase 5.3, VisualCompositionAgent; read
   docs/VISUAL_COMPOSITION_AGENT.md. Preserve authoritative storyboard timing,
   approved script/narration identity and simulation provenance. Generate only
   creative title/scenes through the existing provider; validate with the full
@@ -42,7 +51,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–5.2 and stop after Phase 5.3 unless explicitly authorized. The
+  Preserve Phases 1–5.3 and stop after Phase 5.4 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

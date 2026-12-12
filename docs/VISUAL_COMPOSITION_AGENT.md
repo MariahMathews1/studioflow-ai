@@ -1,5 +1,11 @@
 # Visual Composition Agent — Phase 5.3
 
+Phase 5.4 implements the recommended [scene-based alternative](SCENE_COMPOSITION_WORKFLOW.md)
+while preserving all Phase 5.3 commands and contracts. Its initial call allowance
+matches the storyboard scene count; explicit finite replacements share the original
+budget and costs. The one-request capacity limitation below still applies to the
+original `generate` path. Scene generation uses a configurable 4,096-token default.
+
 VisualCompositionAgent is LogicFrame's fifth specialized AI worker, following the
 research, scriptwriting, fact-checking and storyboard workers. It translates a
 saved storyboard into the existing `studioflow.visual-composition.v1` contract.

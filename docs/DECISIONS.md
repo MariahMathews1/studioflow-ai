@@ -803,3 +803,29 @@ copies, not a new renderer or database. Safe failures retain observed response u
 when available. Storage failure never reruns generation. No transactions across files,
 checkpoint resume, quality agent or repair loops are implied. Production pilot media
 and all earlier contracts remain unchanged.
+
+## ADR-059 — Scene-local generation, shared operation budget and explicit finite replacement
+
+**Status:** Implemented in Phase 5.4.
+
+Generate one storyboard scene per provider call using existing VisualElement types.
+The model returns only elements and optional declared recurring-object bindings;
+software supplies scene identity, exact timing outline and canonical globally unique
+element IDs. Compact shared narrative/catalog/tokens plus bounded earlier-scene
+summaries provide continuity without copying the upstream tree into each prompt.
+Full scene and assembled composition validation remain authoritative in both languages.
+
+Use one shared execution/budget UUID for all scene calls. Initial attempted calls
+are bounded by validated scene count. Permit one explicit regeneration grant per
+scene, increasing that operation's ceiling by one, never beyond 2N. Keep the same
+$0.50 total allowance and all previous reservations/costs; monthly allowance stays
+$5 and the original content workflow keeps its three-call default. No automatic
+retry, repair loop, new budget ID per replacement or global spending increase.
+
+Save exclusive started/success/failure attempts before proceeding. Version assemblies
+and retain the exact selected attempt IDs. A failed replacement cannot silently
+fall back in a new assembly. Replacing an earlier scene does not regenerate later
+ones, but stale recorded continuity dependencies warn. Structural errors block;
+palette/component continuity and other quality heuristics remain advisory, never
+fact checking or human approval. File locks serialize writers; multi-file crash
+recovery and scheduling remain future work. No renderer or dependency changes.

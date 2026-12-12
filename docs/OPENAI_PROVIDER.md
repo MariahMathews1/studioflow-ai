@@ -1,5 +1,13 @@
 # OpenAI provider — Phase 2.7
 
+Phase 5.4 scene orchestration uses this adapter and ledger unchanged. Each scene is
+a bounded zero-retry call under one shared visual-operation budget UUID. Initial
+maximum calls equal storyboard scene count; at most one explicitly requested extra
+attempt per scene can be granted without resetting costs. The $5 monthly/$0.50
+operation allowances and original three-worker three-call default remain unchanged.
+See [SCENE_COMPOSITION_WORKFLOW.md](SCENE_COMPOSITION_WORKFLOW.md) for dry-run cost
+estimates, provenance, persistence and live opt-in. No paid call was made in 5.4.
+
 The optional `OpenAIProvider` implements the existing synchronous `AIProvider`
 protocol using the official Python SDK and Responses API. Mock demonstrations
 remain the default. No paid requests or real credential inspection were performed

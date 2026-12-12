@@ -92,8 +92,8 @@ class CompositionDraft(VisualModel):
     scenes: Annotated[tuple[SceneComposition, ...], Field(min_length=1, max_length=12)]
 
 
-def output_schema() -> dict:
-    schema = CompositionDraft.model_json_schema()
+def output_schema(model=CompositionDraft) -> dict:
+    schema = model.model_json_schema()
     component = schema["$defs"]["VisualElement"]["properties"]["component"]
     # The tags are distinct literal component types, so these branches are disjoint.
     # anyOf is equivalent to oneOf here; discriminator is only routing metadata.

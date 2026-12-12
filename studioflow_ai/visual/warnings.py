@@ -10,7 +10,8 @@ from studioflow_ai.storyboard.timing import words
 
 
 WarningCode = Literal["crowded_layout", "possible_text_collision", "excessive_elements", "sparse_beat",
-                      "repetitive_layout", "unsupported_visual_requirement", "new_factual_claim_review"]
+                      "repetitive_layout", "unsupported_visual_requirement", "new_factual_claim_review",
+                      "visual_continuity_inconsistency", "stale_continuity_context"]
 
 
 class CreativeWarning(VisualModel):

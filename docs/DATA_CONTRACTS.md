@@ -1,5 +1,13 @@
 # Agent data contracts — Phase 2.1
 
+Phase 5.4 composes `SceneOperation`, `SceneRequest`, `SceneResult`, `SceneAttempt`
+and `SceneFailure` around existing storyboard/script/narration identities.
+`SceneContent` reuses VisualElement and adds typed recurring-object bindings only;
+software supplies scene ID and canonical element IDs. Complete assembly returns the
+existing VisualCompositionResult and renderer props. Actual usage stays per attempt,
+including post-response validation failures; no mixed usage total is fabricated.
+See [SCENE_COMPOSITION_WORKFLOW.md](SCENE_COMPOSITION_WORKFLOW.md).
+
 Phase 5.3 adds composed `VisualCompositionRequest`/`VisualCompositionResult` and a
 creative-only `CompositionDraft` in `visual/agent.py`. They reuse StoryboardResult,
 StoryboardRequest, ApprovalRecord, SceneComposition, VisualComposition and

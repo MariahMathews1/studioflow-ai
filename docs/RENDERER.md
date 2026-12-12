@@ -1,5 +1,11 @@
 # Remotion renderer (Phases 4.1–4.3)
 
+Phase 5.4 [scene orchestration](SCENE_COMPOSITION_WORKFLOW.md) assembles independently
+generated scenes into the same validated `renderer-input.json` format. Use the
+existing `Visual-composition` entry with the printed props path. Renderer code and
+pilot primitives are unchanged; TypeScript tests validate exact Python scene-workflow
+exports, including the repaired synthetic middle-scene failure case.
+
 Phase 5.3 adds the `Visual-composition` Remotion entry for saved agent-generated
 `renderer-input.json` props. It uses the existing generic view and adapters, deriving
 duration from the validated outline; no pilot drawing or media changes. See

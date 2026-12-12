@@ -1,4 +1,10 @@
-# Visual composition contracts and generic rendering (Phases 5.1–5.3)
+# Visual composition contracts and generic rendering (Phases 5.1–5.4)
+
+Phase 5.4 adds [bounded scene orchestration](SCENE_COMPOSITION_WORKFLOW.md). It reuses
+these contracts and all Python/TypeScript rules, generates each scene separately,
+preserves partial results and versions complete generic-renderer exports. No visual
+schema/catalog change is needed. Full-video generation is still subject to human
+creative and factual review, never automatic approval.
 
 Phase 5.3 adds [VisualCompositionAgent](VISUAL_COMPOSITION_AGENT.md): the fifth
 worker generates creative title/scenes using these existing contracts. Software

@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.3 VisualCompositionAgent.
+implementation. The current assignment stops after Phase 5.4 scene composition workflow.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -574,3 +574,31 @@ pass with the documented Node 22 PATH. Exact saved one/six-scene agent outputs p
 both validators. A new synthetic preview was rendered: H.264 1080 × 1920, 30 FPS,
 360 frames, 12.000 seconds; four representative frames were inspected. No paid
 request was executed, no production media was replaced, and nothing was published.
+
+## Phase 5.4 completion criteria
+
+- Typed scene request/result and creative-only output using existing visual elements;
+  deterministic scene identity, storyboard timing and global element namespacing.
+- Sequential generation with shared compact creative context, bounded continuity
+  summaries, per-scene full validation and immediate preservation of successes.
+- Initial calls bounded by validated scene count; one explicit replacement attempt
+  per scene maximum, shared original execution/budget UUID and unchanged $5/$0.50
+  allowances. Existing content workflow keeps its three-call default. Zero retries.
+- Inspectable failed/interrupted attempts, immutable scene versions and assemblies,
+  failed-replacement blocking and stale-continuity warnings.
+- Offline planning, complete/failing-and-replaced synthetic demos, CLI single-scene
+  and complete generation, inspection, deterministic assembly and generic renderer
+  compatibility. No real LiDAR generation or production pilot changes.
+
+See [SCENE_COMPOSITION_WORKFLOW.md](SCENE_COMPOSITION_WORKFLOW.md). Full crash
+recovery, background/parallel execution, live quality evaluation and actual LiDAR
+production remain future work.
+
+**Phase 5.4 status: implemented.** All **498 Python tests** (462 + 36) pass with
+warnings treated as errors. All **152 renderer tests** (148 + 4) pass; TypeScript
+typecheck is clean and generated contracts remain current. All six environment
+checks pass with the documented Node 22 PATH. Complete and failed/replaced mock
+sequences export configurations accepted by both validators. The repaired synthetic
+sequence rendered as H.264 1080 × 1920, 30 FPS, 2,160 frames, 72.000 seconds, silent;
+six representative frames were inspected. No paid requests, production renderer/media
+changes, dependency changes, or publishing occurred.

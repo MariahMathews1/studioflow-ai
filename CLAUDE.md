@@ -9,7 +9,8 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 5.3, [VisualCompositionAgent](docs/VISUAL_COMPOSITION_AGENT.md),
+The current scope is Phase 5.4, [scene composition workflow](docs/SCENE_COMPOSITION_WORKFLOW.md),
+building on Phase 5.3 [VisualCompositionAgent](docs/VISUAL_COMPOSITION_AGENT.md),
 building on Phase 5.2 generic visual composition rendering and Phase
 5.1 structured visual composition contracts; read
 [VISUAL_COMPOSITION.md](docs/VISUAL_COMPOSITION.md). Phase 5.1 follows Phase 4.4 final

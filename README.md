@@ -6,7 +6,14 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.3 implemented.** The fifth worker, VisualCompositionAgent,
+**Current status: Phase 5.4 implemented.** Sequential scene generation, saved partial
+results, deliberate scene replacement and versioned assembly connect the fifth worker
+to the generic renderer. See [SCENE_COMPOSITION_WORKFLOW.md](docs/SCENE_COMPOSITION_WORKFLOW.md).
+The six-scene synthetic plan fits with a 4,096-token bound per scene; all calls share
+one $0.50 operation allowance and the unchanged $5 monthly ledger limit. Live
+generation remains explicitly opt-in; no real LiDAR video has been generated.
+
+Phase 5.3 introduced the fifth worker, VisualCompositionAgent, which
 connects saved storyboards to the existing generic renderer through validated JSON.
 See [VISUAL_COMPOSITION_AGENT.md](docs/VISUAL_COMPOSITION_AGENT.md) for offline
 plan/demo/show commands, one-attempt live safeguards and the six-scene capacity
@@ -423,6 +430,21 @@ Demo prints its saved result and `renderer-input.json` paths. Use `show --file
 `--props=<renderer-input.json>` to render it. All mock previews remain synthetic.
 See [VISUAL_COMPOSITION_AGENT.md](docs/VISUAL_COMPOSITION_AGENT.md) for exact commands,
 safe live opt-in and the blocked six-scene capacity probe. No live call is needed.
+
+Phase 5.4 supports the bounded scene-based alternative:
+
+```sh
+.venv/bin/python -m scripts.visual_composition scene-plan --example lidar-synthetic
+.venv/bin/python -m scripts.visual_composition scene-demo
+.venv/bin/python -m scripts.visual_composition scene-demo --failure-middle
+```
+
+Demo prints its execution directory and renderer props path. Use `scene-show`,
+`scene-generate --scene-id ... --regenerate`, and `scene-assemble` with
+`--execution-dir` to inspect, deliberately replace and version completed scenes.
+Generation without `--live` or the explicit synthetic `--mock` flag is dry-run.
+See [SCENE_COMPOSITION_WORKFLOW.md](docs/SCENE_COMPOSITION_WORKFLOW.md) for exact
+commands, shared budgets and limitations. Existing Phase 5.3 commands are preserved.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;
