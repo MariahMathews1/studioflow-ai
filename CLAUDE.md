@@ -9,8 +9,9 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 2.3 offline supplied-evidence research, documented in
-[RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md). Preserve Phases 1, 2.1, and 2.2;
-see [DATA_CONTRACTS.md](docs/DATA_CONTRACTS.md) and
+The current scope is Phase 2.4 offline scriptwriting and research handoffs, described
+in [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md). Preserve Phases 1–2.3;
+see [RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) for the upstream worker and
+[DATA_CONTRACTS.md](docs/DATA_CONTRACTS.md) and
 [AI_PROVIDERS.md](docs/AI_PROVIDERS.md) for reused interfaces.
 Future production features remain plans until implemented and verified.

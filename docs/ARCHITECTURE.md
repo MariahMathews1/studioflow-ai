@@ -18,8 +18,11 @@ Phase 2.3 adds the first specialized worker in `studioflow_ai/agents/`:
 ResearchAgent receives an AIProvider and extracts a ResearchBrief from supplied
 source excerpts. It checks returned sources against authoritative input records
 and preserves simulation/not-fact-checked labels. See
-[RESEARCH_AGENT.md](RESEARCH_AGENT.md). There is no workflow engine, persistent
-database, live AI client, scriptwriting/fact-checking agent, renderer, dashboard,
+[RESEARCH_AGENT.md](RESEARCH_AGENT.md). Phase 2.4 adds ScriptwritingAgent, consuming
+the full ResearchResult and returning VideoScript plus provenance, review status,
+and narration timing. A direct sequential demo connects both workers; see
+[SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md). There is no general workflow
+engine, persistent database, live AI client, factual checker, renderer, dashboard,
 or approval workflow yet.
 The remaining production flow and components describe future work unless marked
 as implemented.
@@ -82,8 +85,9 @@ bypass validation, budget checks, or human approval.
 The implemented ResearchAgent covers extraction from supplied excerpts only;
 source discovery/retrieval remains future work. It makes one provider call and
 reuses structured parsing. No generic agent base class or registry is introduced.
-A future scriptwriter will consume its brief and reference claim IDs, carrying
-simulation and review metadata alongside the artifact.
+The implemented scriptwriter consumes its full ResearchResult, references claim
+IDs, and carries upstream simulation and review metadata alongside the script.
+Direct function calls demonstrate communication without an orchestration framework.
 
 ## Components and boundaries
 
@@ -114,6 +118,13 @@ simulation and review metadata alongside the artifact.
   contains the brief and selected usage/simulation metadata, without raw generation
   envelopes. Grounding rejects unknown sources, altered records, project drift,
   and citations lacking excerpts. This does not establish factual verification.
+- **Scriptwriting worker (implemented in Phase 2.4):** one injected provider call
+  returns VideoScript JSON. Existing aggregate validation checks the authoritative
+  research relationship and claim IDs; exact requested script ID, revision, and
+  duration target are enforced. The original ResearchResult is retained. A word
+  count/pacing estimate complements the unchanged provider segment estimates;
+  discrepancies flag a draft without truncation. Upstream simulation cannot be
+  erased by a downstream provider's response flag. All scripts remain unreviewed.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

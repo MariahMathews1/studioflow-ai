@@ -2,12 +2,13 @@
 
 from pathlib import Path
 
-from studioflow_ai.agents import ResearchAgent, ResearchRequest
+from studioflow_ai.agents import ResearchAgent, ResearchRequest, ResearchResult
 from studioflow_ai.models import ResearchBrief, VideoProject
 from studioflow_ai.providers import MockAIProvider
 
 
-def main() -> None:
+def generate_demo_research() -> tuple[VideoProject, ResearchResult]:
+    """Run the real research worker with a canned response for other demos too."""
     fixture_path = (
         Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "synthetic_pilot.json"
     )
@@ -32,6 +33,11 @@ def main() -> None:
     )
     provider = MockAIProvider([canned_brief.model_dump_json()])
     result = ResearchAgent(provider).run(request)
+    return project, result
+
+
+def main() -> None:
+    _project, result = generate_demo_research()
     print(result.model_dump_json(indent=2))
 
 

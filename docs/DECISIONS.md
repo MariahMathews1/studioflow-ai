@@ -263,3 +263,43 @@ with an unverified/simulation warning so bare exports retain visible context.
 No source/claim text is rewritten. Input failures use fixed ResearchInputError;
 output failures reuse InvalidResponseError with safe issue codes. Mock history
 remains in memory and is not logged.
+
+## ADR-023 — Scriptwriting consumes the complete research result
+
+**Status:** Implemented in Phase 2.4.
+
+ScriptwritingRequest requires ResearchResult rather than a bare brief so simulation,
+synthetic-input, review, and upstream provider/usage metadata survive handoffs.
+Return it unchanged in ScriptwritingResult. The script worker injects AIProvider,
+calls once, and reuses VideoScript schema/parsing and VideoProject relationship
+checks. Exact requested script ID, revision, and target duration are also enforced.
+No shared agent framework or new dependency is justified.
+
+## ADR-024 — Traceability and storytelling are separate responsibilities
+
+**Status:** Implemented in Phase 2.4.
+
+Extend the existing Python prompt module with storytelling instructions: an
+accurate early hook, approachable explanation, coherent takeaway, and flexible
+structure. Keep task/research input separate as untrusted JSON. Cite supplied
+claim IDs in factual segments and allow non-factual transitions without citations;
+at least one citation is required overall. Authoritative research cannot be replaced
+through VideoScript output. Structural checks cannot assess claim fidelity,
+originality, or uncited assertions. Scripts remain unreviewed/not fact-checked.
+
+## ADR-025 — Preserve provenance and report independent timing estimates
+
+**Status:** Implemented in Phase 2.4.
+
+Distinguish provider_is_simulated (current response) from is_simulated (current
+response OR upstream research). Synthetic-input status is inherited. Current
+usage retains the current provider's simulation status; research usage remains
+upstream. Prefix script title metadata with draft/simulation/synthetic and review
+labels so bare exports retain context without changing spoken narration.
+
+Retain provider segment estimates and separately report word count × 60 / WPM,
+with a configurable initial default of 150 WPM. Warn outside 65–90 seconds or
+when the text estimate differs from the target/segment total by more than ten
+seconds. Do not truncate a draft to pass timing. Real audio timing is deferred.
+Safe input errors contain no validation chains or serializer-warning payloads;
+output failures reuse existing provider errors. No retries or fallbacks are added.

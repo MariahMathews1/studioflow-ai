@@ -16,6 +16,12 @@ criteria; it does not create scripts, assets, narration, or video.
 - Initial topics are technology, science, robotics, computing, and engineering.
   The first future pilot is “How does a 3D printer know where to move?”
 
+The Phase 2.4 scriptwriting prompt encourages an accurate hook near the first
+three seconds, approachable explanations, and a clear takeaway while allowing
+different narrative structures. Prompt instructions cannot certify originality
+or quality. Factual segments should cite supplied research claim IDs; creative
+transitions can omit references. Human review must check semantic fidelity.
+
 ## Factual accuracy and sources
 
 - Keep a claim-evidence record linking substantive factual statements to sources.
@@ -60,6 +66,10 @@ criteria; it does not create scripts, assets, narration, or video.
   reviewed for technical pronunciation. Do not imply a real person spoke it.
 - Draft for approximately 65–90 seconds, then measure the actual narration. Word
   count is only an estimate; do not speed speech to the point of poor comprehension.
+- Scriptwriting reports a separate word-count estimate at configurable pacing
+  (initial default 150 WPM). Large discrepancies flag an unfinished draft; no text
+  is silently truncated. Provider segment estimates and future measured audio
+  duration remain distinct. Retain upstream synthetic/simulation labels.
 - Review numbers, units, acronyms, pauses, and emphasis against the approved script.
 - Align captions to the final audio. Correct transcription errors and preserve
   technical meaning when splitting phrases. Regenerate timing after audio edits.

@@ -4,8 +4,10 @@ Phase 2.2 implements an offline language-model interface, deterministic mock,
 generation envelopes, safe provider exceptions, and structured response parsing
 in `studioflow_ai/providers/`. Phase 2.3 uses these interfaces in an offline
 [ResearchAgent](RESEARCH_AGENT.md) without changing the provider layer.
+Phase 2.4 also injects the same interface into
+[ScriptwritingAgent](SCRIPTWRITING_AGENT.md), including an offline sequential demo.
 No live client, credentials, paid calls, web research, retries, cost ledger, or
-multi-agent workflow execution is implemented.
+general-purpose orchestration is implemented.
 
 ## Interface and dependency injection
 
@@ -144,6 +146,12 @@ Usage may be wholly unavailable (`usage=None`), or one component may be unknown.
 never converted to zero. Zero is a valid reported count. The total is a Python
 property, excluded from serialized JSON to avoid inconsistent stored totals.
 Response and usage simulation labels must agree.
+
+ScriptwritingResult distinguishes the current response's provider_is_simulated
+from its combined is_simulated artifact label. The latter also includes upstream
+research simulation. Current TokenUsage describes the current provider response;
+it must not be relabeled merely because upstream research was mocked. Upstream
+usage/provenance remain in the retained ResearchResult.
 
 Future accounting can combine actual input/output counts with verified rates for
 the provider and model, which may price input and output differently. Simulated

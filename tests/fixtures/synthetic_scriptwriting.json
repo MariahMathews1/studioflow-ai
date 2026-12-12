@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "50000000-0000-4000-8000-000000000001",
+  "project_id": "10000000-0000-4000-8000-000000000001",
+  "revision": 1,
+  "research_brief_id": "20000000-0000-4000-8000-000000000001",
+  "title": "SYNTHETIC printer script fixture, unsuitable for publication",
+  "target_duration_seconds": 75,
+  "segments": [
+    {
+      "id": "60000000-0000-4000-8000-000000000001",
+      "sequence_order": 1,
+      "narration_text": "Who guides our imaginary printer?",
+      "estimated_duration_seconds": 2,
+      "claim_ids": []
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000002",
+      "sequence_order": 2,
+      "narration_text": "SYNTHETIC example: picture a pretend slicer preparing movement instructions. Think of those instructions as a route on a blank map. The route is an analogy, not a demonstration of a real printer. We are using invented research to test how a script can keep an explanation connected to its source. No technical claim here has been verified.",
+      "estimated_duration_seconds": 35,
+      "claim_ids": ["40000000-0000-4000-8000-000000000001"]
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000003",
+      "sequence_order": 3,
+      "narration_text": "The takeaway for this fictional story is simple: our imaginary slicer prepares the movement instructions. The claim identifier attached to this segment points back to that exact statement in the supplied research brief. Before this could become a real educational video, we would need genuine evidence, a reviewed explanation, and measured narration. This draft is synthetic test material and must not be published.",
+      "estimated_duration_seconds": 38,
+      "claim_ids": ["40000000-0000-4000-8000-000000000001"]
+    }
+  ]
+}

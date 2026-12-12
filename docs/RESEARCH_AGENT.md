@@ -168,10 +168,13 @@ the existing synthetic source UUID. No real research or factual checking occurre
 
 ## Future integration and known limitations
 
-A future scriptwriter will consume the ResearchBrief and reference its claim IDs
-through existing ScriptSegment/VideoScript contracts. Carry execution and review
-labels alongside it. No scriptwriting agent or handoff orchestration exists yet.
-A fact-checker must later inspect actual evidence and resolve uncertainties.
+Phase 2.4's ScriptwritingAgent consumes the full ResearchResult, references its
+claim IDs through unchanged ScriptSegment/VideoScript contracts, and preserves
+execution, simulation, synthetic, and review labels. The research demo exposes
+generate_demo_research() for the direct sequential demonstration. Run
+`.venv/bin/python -m scripts.demo_scriptwriting`; see
+[SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md). There is no general orchestration
+framework. A fact-checker must later inspect evidence and resolve uncertainties.
 
 A separately authorized live adapter would implement AIProvider, report real
 usage, and translate or explicitly reject unsupported schema/settings. Source

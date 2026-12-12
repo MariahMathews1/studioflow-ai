@@ -6,8 +6,8 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1, 2.1, 2.2, and 2.3 complete.** Typed data contracts,
-offline providers, and a supplied-evidence ResearchAgent are implemented.
+**Current status: Phases 1 and 2.1–2.4 complete.** Typed contracts, offline
+providers, ResearchAgent, ScriptwritingAgent, and a sequential handoff demo exist.
 No live AI integrations, video rendering, database, dashboard, publishing, or
 spending enforcement is implemented. The first future pilot is
 **“How does a 3D printer know where to move?”**
@@ -76,6 +76,8 @@ Phase 2.2 tests cover provider envelopes, deterministic mocks, simulated usage a
 failures, structured parsing, and execution with network entry points blocked.
 Phase 2.3 adds input validation, request/prompt construction, source grounding,
 safe failures, simulation labels, contract compatibility, and offline demo tests.
+Phase 2.4 adds scriptwriting, research handoffs, claim/revision validation, narration
+estimates, and preservation of upstream provenance through downstream generation.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -86,6 +88,17 @@ Run the synthetic research demonstration without network access or credentials:
 It prints a JSON research result labeled simulated and not fact-checked. The mock
 returns canned content; it does not conduct real research. See
 [RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) for the interface and evidence rules.
+
+Run the full synthetic research-to-script handoff:
+
+```sh
+.venv/bin/python -m scripts.demo_scriptwriting
+```
+
+It passes the actual ResearchAgent result to ScriptwritingAgent and prints the
+topic, script segments, claim IDs, timing, provider metadata, provenance, and
+unreviewed status. All demonstrated content is synthetic and unsuitable for
+publication. See [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md).
 
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
@@ -120,18 +133,21 @@ studioflow-ai/
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
 │   ├── models.py               Nine typed research/script/review contracts
-│   ├── agents/                 Research worker, request/result, and system prompt
+│   ├── agents/                 Research/script workers, requests/results, prompts
 │   └── providers/              Generation contracts, protocol, mock, errors, parsing
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
+│   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
 │   ├── test_models.py          Contract validation and JSON round-trip tests
 │   ├── test_providers.py       Offline providers and structured response tests
 │   ├── test_research_agent.py  Research inputs, grounding, safety, and offline demo
+│   ├── test_scriptwriting_agent.py  Scriptwriting, handoff, timing, and provenance
 │   └── fixtures/
-│       └── synthetic_pilot.json  Fictional printer pilot data; not verified research
+│       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
+│       └── synthetic_scriptwriting.json  Fictional narration; not publishable
 ├── data/
 │   └── .gitkeep                Local working data placeholder; contents ignored
 └── docs/
@@ -142,6 +158,7 @@ studioflow-ai/
     ├── DATA_CONTRACTS.md       Model relationships, validation, and handoff examples
     ├── AI_PROVIDERS.md         Offline provider interface, mocks, and examples
     ├── RESEARCH_AGENT.md       Supplied-evidence worker and offline demonstration
+    ├── SCRIPTWRITING_AGENT.md  Scriptwriting, handoffs, and narration timing
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -166,8 +183,13 @@ response structure, not factual accuracy.
 For Phase 2.3, [RESEARCH_AGENT.md](docs/RESEARCH_AGENT.md) explains the first
 specialized worker. ResearchAgent receives an AIProvider, uses supplied excerpts,
 and rejects invented or altered source records. A valid source reference does not
-prove substantive support. Results remain explicitly not fact-checked; no
-scriptwriting/fact-checking agent, retrieval integration, or live provider exists.
+prove substantive support. Results remain explicitly not fact-checked.
+
+For Phase 2.4, [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md) explains how
+the second worker consumes the full ResearchResult, cites claims, and reports
+draft timing. Simulation/synthetic labels survive the handoff even if the script
+provider is not simulated. No factual checker, retrieval integration, live provider,
+or approval workflow exists.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.3 offline research.
+implementation. The current assignment stops after Phase 2.4 offline scriptwriting.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -22,10 +22,23 @@ paid request, specialized agent, or real pilot research was implemented in 2.2.
 sources, calls an injected provider once, parses ResearchBrief output, checks
 source grounding, and preserves simulation/not-fact-checked labels. The offline
 demo uses synthetic material only. No real research has been verified;
-scriptwriting, fact checking, and Phase 2 as a whole remain incomplete.
+scriptwriting and factual checking remained incomplete at the close of Phase 2.3.
 The complete suite passes 97 tests (69 existing plus 28 research-agent tests),
 including execution with socket/DNS entry points blocked. All six environment
 checks pass with the documented Node PATH and Python virtual environment.
+
+**Phase 2.4 status: implemented.** ScriptwritingAgent consumes a complete
+ResearchResult and produces a structurally validated, unreviewed VideoScript.
+The direct sequential demo runs both workers offline with synthetic fixtures.
+Upstream provenance, exact revision/identity, claim traceability, and separate
+duration estimates are covered by focused tests. No actual factual verification,
+approval, live provider, or media generation is implemented; Phase 2 as a whole
+remains incomplete.
+
+Phase 2.4 verification: all 132 tests pass (97 existing plus 35 scriptwriting
+tests), including offline demonstrations with socket/DNS entry points blocked.
+The suite also passes with warnings treated as errors. All six environment
+checks pass using the documented Python environment and Node PATH.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -111,10 +124,27 @@ This checklist defines the gate; it does not claim that future phases are done.
   the complete suite and environment verification. Document behavior and limits
   in [RESEARCH_AGENT.md](RESEARCH_AGENT.md).
 
+## Phase 2.4 completion criteria
+
+- Add an injected ScriptwritingAgent with typed request/result contracts.
+- Consume full ResearchResult artifacts and preserve upstream provenance.
+- Keep system storytelling instructions separate from task/research JSON.
+- Reuse VideoScript schema/parsing and aggregate relationship validation.
+- Enforce exact requested script ID/revision/target and known research claims.
+- Keep research authoritative, scripts explicitly unreviewed/not fact-checked,
+  and simulation/synthetic labels visible across provider boundaries.
+- Report narration word count and pacing estimates separately from segment
+  estimates and future audio measurements. Flag discrepancies without truncation.
+- Demonstrate ResearchAgent -> ResearchResult -> ScriptwritingAgent -> result via
+  `.venv/bin/python -m scripts.demo_scriptwriting` with no network or paid calls.
+- Preserve all 97 existing tests, add focused scriptwriting/handoff tests, and run
+  the entire suite and environment verifier. See
+  [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md).
+
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Select any future
 provider separately, retain human review, and meet cost controls before paid
-requests. No live research, other specialized agents, approval workflow, or media
-production is authorized by Phase 2.3.
+requests. No live providers/research, actual factual checking, approval workflow,
+general orchestration, or media production is authorized by Phase 2.4.

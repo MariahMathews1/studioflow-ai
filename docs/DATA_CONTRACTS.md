@@ -8,6 +8,8 @@ contracts; see [AI_PROVIDERS.md](AI_PROVIDERS.md). Parsing a provider's response
 does not replace `VideoProject` aggregate validation or factual verification.
 Phase 2.3 adds ResearchRequest/ResearchResult and a supplied-evidence worker without
 changing the nine existing models; see [RESEARCH_AGENT.md](RESEARCH_AGENT.md).
+Phase 2.4 adds ScriptwritingRequest/ScriptwritingResult around unchanged VideoScript
+and ScriptSegment contracts; see [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md).
 
 ## Why Pydantic?
 
@@ -202,3 +204,14 @@ The research worker requires explicit excerpts, not provenance notes alone, for
 every cited source. Generated records must match authoritative supplied records.
 Its ResearchResult labels simulation/synthetic inputs and always reports
 not_fact_checked; validation does not create a FactCheckReport or approval.
+
+ScriptwritingRequest requires a full ResearchResult, not an unlabeled bare brief.
+ScriptwritingResult retains that authoritative input and the script, checks the
+combined simulation/synthetic labels, and exposes script_review_status=unreviewed
+and fact_check_status=not_fact_checked. Existing VideoProject validation resolves
+script claim references against the actual supplied research. Valid references
+do not establish that the narration faithfully represents those claims.
+
+Provider segment estimates remain untouched. The worker separately reports word
+count and a configurable pacing estimate, plus discrepancy warnings. Neither
+estimate is measured audio or evidence that the draft is publication-ready.
