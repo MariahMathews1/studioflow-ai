@@ -1,0 +1,63 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+.aws/
+
+# Python environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.cache/
+
+# Future JavaScript tooling
+node_modules/
+.next/
+.remotion/
+coverage/
+
+# Local workflow state, generated artifacts, and large media
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.aiff
+*.gif
+*.zip
+*.tar
+*.gz
+logs/
+*.log
+
+# Machine-specific editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

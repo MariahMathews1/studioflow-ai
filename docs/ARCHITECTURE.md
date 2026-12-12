@@ -1,0 +1,129 @@
+# Architecture
+
+## Current implementation
+
+Phase 1 contains an application package placeholder, a read-only environment
+verification script, standard-library tests, and project documentation. There is
+no workflow engine, persistent database, AI client, renderer, or dashboard yet.
+The remaining sections describe the intended architecture, not working features.
+
+## Local-first production flow (planned)
+
+```text
+Topic brief
+    -> research with sources
+    -> draft script
+    -> fact check and revision
+    -> storyboard and media plan
+    -> narration and caption timing
+    -> animated video render
+    -> deterministic checks + editorial review
+    -> human approval of the final artifact
+    -> publishing assistance (later phase, separately authorized)
+    -> analytics and strategy feedback
+```
+
+The future pilot topic is “How does a 3D printer know where to move?” Use a simple
+sequential workflow first. A role is a responsibility and structured interface;
+it does not require a separate process, model, or paid request. Combine roles in
+one local workflow when that keeps the implementation clear and inexpensive.
+
+## Reasoning versus deterministic software
+
+| Reasoning or editorial work | Deterministic software responsibility |
+| --- | --- |
+| Propose research, explanations, and source-backed claims | Validate contracts and preserve source records |
+| Draft or critique a script | Check required fields and compute timing estimates |
+| Design a storyboard | Resolve assets and validate paths and metadata |
+| Suggest a revision or next action | Authorize and persist allowed state transitions |
+| Review clarity and visual intent | Run rendering, media probing, and file checks |
+| Suggest cost-saving approaches | Estimate, reserve, record, and enforce spending |
+
+Model output is untrusted input. It must not directly execute shell commands,
+choose arbitrary file paths, approve publication, or mutate workflow state. Keep
+provider adapters separate from workflow rules so providers can change without
+rewriting the production process.
+
+## Logical agent responsibilities
+
+| Role | Responsibility | Intended handoff |
+| --- | --- | --- |
+| Researcher | Find reliable evidence and identify uncertainty | Research notes, source URLs, and claim references |
+| Scriptwriter | Explain one mechanism clearly within the target duration | Narration script with claim references |
+| Fact checker | Assess support, scope, and simplifications; flag uncertainty | Claim review, corrections, and unresolved questions |
+| Storyboard designer | Map script beats to original explanatory animation | Scene descriptions, timing intent, and visual plan |
+| Media coordinator | Plan asset acquisition, narration, and caption inputs | Asset manifest with rights records and production inputs |
+| Quality reviewer | Assess clarity, factual integrity, accessibility, and coherence | Findings and revision recommendations |
+| Content strategist | Propose useful topics and learn from past performance | Topic briefs and prioritized experiments |
+| Analytics agent | Interpret authorized metrics and limitations | Performance summaries and hypotheses |
+| Workflow manager | Recommend next work and summarize blockers | Structured proposals consumed by deterministic orchestration |
+
+An automated fact checker is an additional review, not proof of truth. The human
+editor resolves contested claims. The workflow manager role has no authority to
+bypass validation, budget checks, or human approval.
+
+## Components and boundaries (planned)
+
+- **Python application:** orchestrates steps, configuration, validation, file
+  management, retries, and cost accounting. Start with explicit functions and
+  small modules in `studioflow_ai/`; do not create every future abstraction now.
+- **Pydantic contracts:** validate structured inputs, outputs, and handoff JSON
+  when Phase 2 defines the first real contracts. Include a schema version,
+  project/run identity, producing role, input references, and review status.
+- **SQLite:** later stores authoritative workflow state, artifact references,
+  approval records, and cost entries. It ships with Python, but no database or
+  schema is created in Phase 1. Use migrations when persistence is introduced.
+- **JSON handoffs:** readable, versioned artifacts for inspection and replay.
+  They hold intermediate content, not a competing authoritative state store.
+- **Provider adapters:** future text AI, TTS, and caption alignment interfaces.
+  Prefer local options where quality and Apple Silicon resource limits permit.
+  No provider or voice model is selected yet; evaluate licenses and actual cost.
+- **Remotion / React / TypeScript:** future deterministic scene composition and
+  animated captions. Introduce a renderer directory and JavaScript manifest in
+  the rendering phase, when contracts and real scenes exist.
+- **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
+  Their installed versions are checked now; no media processing is implemented.
+- **FastAPI / React:** optional future local management dashboard over the same
+  application operations, after the command-driven production path works.
+
+## Files and persistence (planned)
+
+Keep code and editorial standards in Git. Keep local state, handoffs, downloaded
+assets, audio, captions, renders, and logs under ignored `data/`. A future layout
+may use `data/runs/<run-id>/` and `data/studioflow.sqlite3`; those files do not exist
+yet. Large assets and generated media never belong in source control.
+
+Use stable artifact IDs, schema versions, and provenance records rather than
+depending on model prose. Write artifacts through a temporary file and atomic
+rename; commit related state changes through SQLite transactions. A filesystem
+write and database transaction are not one atomic operation, so persistence work
+must include recovery or reconciliation before treating a step as complete.
+Preserve inputs and error details so failed steps can be inspected and resumed
+without needlessly repeating paid work. Limit retries and reuse validated results.
+
+## Review and cost gates (planned)
+
+The deterministic application will permit only explicit state transitions. A
+possible lifecycle is `draft -> researched -> scripted -> fact_checked ->
+storyboarded -> media_ready -> rendered -> awaiting_review -> approved`. Rejection
+or revision returns work to the relevant step. The exact state model will be
+implemented and tested in Phase 5.
+
+Approval must identify the reviewed final artifact and its version or checksum.
+Any change to script, narration, captions, or video invalidates the old approval.
+An AI quality recommendation cannot substitute for a human approval record.
+Publishing assistance must require that record and a deliberate user action.
+
+Before any paid integration is enabled, use conventional software to estimate
+and reserve request costs against a monthly budget, then reconcile actual usage.
+Represent currency with decimal or integer minor units, not binary floating
+point. Account for service subscriptions and fees; a provider error must not
+silently erase a potentially incurred charge. Phase 1 implements none of this.
+
+## Growth constraints
+
+Start sequentially on one local machine. Add LangGraph only if branching,
+checkpointing, and recovery needs outweigh its complexity. Add PostgreSQL when
+concurrent users or deployment requirements exceed SQLite's needs. Add Docker
+when reproducible deployment justifies it, with Apple Silicon compatibility
+checked. These are future decisions, not foundation dependencies.

@@ -1,0 +1,123 @@
+# StudioFlow AI
+
+StudioFlow AI is a local-first workspace for producing original, faceless educational
+TikTok videos about technology, science, robotics, computing, and engineering.
+The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, with
+original animated explanations, AI narration, and animated captions. A human must
+review and approve each final video before publishing.
+
+**Current status: Phase 1 initialization complete.** No AI integrations, video rendering,
+database, dashboard, publishing, or spending enforcement is implemented. The first
+future pilot is **“How does a 3D printer know where to move?”**
+
+## Local setup
+
+Run these commands from the repository root. The foundation has **zero third-party
+Python dependencies**, requires no credentials, and makes no paid API calls.
+
+Prerequisites:
+
+| Tool | Requirement | Initial verified installation |
+| --- | --- | --- |
+| Python | 3.12.x | 3.12.16 |
+| Node.js | 22.x | 22.24.0 |
+| npm | 10 or newer | 10.9.9 |
+| Git | Available on PATH | 2.39.2 |
+| FFmpeg / FFprobe | Available on PATH | 9.1 / 9.1 |
+
+Python 3.12 patch releases are accepted; the project does not require exactly
+3.12.13. Node and media tools are checked now for future rendering work; the
+foundation does not install a JavaScript project. `.python-version` and `.nvmrc`
+record the intended Python minor version and Node major version.
+
+On this Apple Silicon Mac, Homebrew's Node 22 exists at
+`/opt/homebrew/opt/node@22/bin`, while an older nvm Node 16 appears first on PATH.
+Select the existing tools for this shell:
+
+```sh
+export PATH="/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:$PATH"
+python3.12 -m venv .venv
+source .venv/bin/activate
+python --version
+node --version
+npm --version
+```
+
+The PATH change affects only this shell. If you already manage Node 22 through
+nvm, `nvm use` can select an installed version matching `.nvmrc` instead. Do not
+use the nvm command unless that version is installed. No global installations or
+shell profile changes are required on this machine.
+
+For an existing checkout with `.venv` already created, just select the PATH above
+and run `source .venv/bin/activate`. Virtual environments are machine-specific;
+recreate yours after moving the project or replacing its base interpreter.
+
+Verify and run the tests:
+
+```sh
+python scripts/verify_environment.py
+python -m unittest discover -s tests -v
+```
+
+The verifier checks the running Python interpreter and resolves the other tools
+from PATH. It prints versions and executable paths, exits `0` if all six checks
+pass, and exits `1` otherwise. Version commands time out after ten seconds each.
+The smoke test runs the real verifier and imports the local application package;
+small additional tests cover missing tools, old Node versions, and timeouts.
+
+No `pip install`, `npm install`, or package build step is needed. Run commands
+from the repository root so Python can find the local application and scripts.
+`pyproject.toml` records project metadata and Python compatibility; the flat
+package layout is sufficient for this local application. Packaging can be added
+when there is a concrete distribution requirement. `uv` is optional.
+
+`.env.example` documents planned configuration only. Phase 1 does not load `.env`.
+When configuration is implemented, copy the template to `.env` and keep secrets
+out of Git. Budget settings will need real accounting and enforcement before
+paid providers can be enabled.
+
+## Repository map
+
+```text
+studioflow-ai/
+├── AGENTS.md                   Shared coding assistant instructions
+├── CLAUDE.md                   Claude Code entry point for those instructions
+├── README.md                   Setup, verification, and project orientation
+├── .env.example                Future local configuration template
+├── .gitignore                  Secrets, environments, state, and media exclusions
+├── .nvmrc                      Node major version selection
+├── .python-version             Python minor version selection
+├── pyproject.toml              Application metadata; no runtime dependencies
+├── studioflow_ai/
+│   └── __init__.py             Application package reserved for future workflows
+├── scripts/
+│   └── verify_environment.py   Read-only prerequisite checks
+├── tests/
+│   └── test_foundation.py      Smoke test and verifier failure-path checks
+├── data/
+│   └── .gitkeep                Local working data placeholder; contents ignored
+└── docs/
+    ├── PROJECT_CHARTER.md      Business goals, audience, budget, and scope
+    ├── ARCHITECTURE.md         Planned components, boundaries, and agent roles
+    ├── ROADMAP.md              Phase milestones and completion criteria
+    ├── DECISIONS.md            Architectural decisions and rationale
+    └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
+```
+
+## Development boundaries
+
+Start with [AGENTS.md](AGENTS.md), then the [project charter](docs/PROJECT_CHARTER.md)
+and [architecture](docs/ARCHITECTURE.md). Use the [roadmap](docs/ROADMAP.md) to keep
+work within the current phase. Record consequential choices in
+[DECISIONS.md](docs/DECISIONS.md), and evaluate future scripts and videos against
+[CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md).
+
+Monthly operating spend must remain **strictly below $50 USD**. Prefer local
+processing and open-source tools. Reasoning agents may propose content and plans;
+ordinary software should validate data, manage files and workflow state, render
+media, and account for costs. Human approval is required before publication.
+
+Keep local databases, handoff JSON, downloaded assets, and all generated outputs
+under `data/`. Store small, deliberately reviewed test fixtures alongside tests
+when needed in a later phase. Git ignore rules reduce accidental commits but are
+not a security boundary: review staged changes before committing.

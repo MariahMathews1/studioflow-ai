@@ -1,0 +1,12 @@
+[project]
+name = "studioflow-ai"
+version = "0.1.0"
+description = "Local-first workspace for educational video production."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+# This is an application workspace, not a distributable library yet.
+# uv is optional; setup and tests also work with Python's standard library.
+[tool.uv]
+package = false
