@@ -6,8 +6,8 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.4 complete.** Typed contracts, offline
-providers, ResearchAgent, ScriptwritingAgent, and a sequential handoff demo exist.
+**Current status: Phases 1 and 2.1–2.5 complete.** Typed contracts, offline
+providers, research/scriptwriting/fact-checking workers, and handoff demos exist.
 No live AI integrations, video rendering, database, dashboard, publishing, or
 spending enforcement is implemented. The first future pilot is
 **“How does a 3D printer know where to move?”**
@@ -78,6 +78,8 @@ Phase 2.3 adds input validation, request/prompt construction, source grounding,
 safe failures, simulation labels, contract compatibility, and offline demo tests.
 Phase 2.4 adds scriptwriting, research handoffs, claim/revision validation, narration
 estimates, and preservation of upstream provenance through downstream generation.
+Phase 2.5 adds evidence-limited factual review, narration findings for uncited
+assertions, explicit coverage, deterministic outcomes, and a three-worker demo.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -99,6 +101,18 @@ It passes the actual ResearchAgent result to ScriptwritingAgent and prints the
 topic, script segments, claim IDs, timing, provider metadata, provenance, and
 unreviewed status. All demonstrated content is synthetic and unsuitable for
 publication. See [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md).
+
+Run the complete three-worker handoff with positive and revision-required cases:
+
+```sh
+.venv/bin/python -m scripts.demo_factchecking
+```
+
+It consumes actual upstream worker outputs and returns a research/narration report,
+coverage, and editorial outcome. All content and review verdicts are synthetic.
+Even a complete review with no blockers is unsuitable for real publication; it is
+not independent verification or human approval. See
+[FACT_CHECKING_AGENT.md](docs/FACT_CHECKING_AGENT.md).
 
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
@@ -132,12 +146,13 @@ studioflow-ai/
 ├── uv.lock                     Exact dependency versions and artifact hashes
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
-│   ├── models.py               Nine typed research/script/review contracts
-│   ├── agents/                 Research/script workers, requests/results, prompts
+│   ├── models.py               Editorial contracts, including narration review
+│   ├── agents/                 Three workers, requests/results, and prompts
 │   └── providers/              Generation contracts, protocol, mock, errors, parsing
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
 │   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
+│   ├── demo_factchecking.py    Complete and revision-required three-worker demos
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
@@ -145,9 +160,11 @@ studioflow-ai/
 │   ├── test_providers.py       Offline providers and structured response tests
 │   ├── test_research_agent.py  Research inputs, grounding, safety, and offline demo
 │   ├── test_scriptwriting_agent.py  Scriptwriting, handoff, timing, and provenance
+│   ├── test_factchecking_agent.py   Evidence review, coverage, policy, and offline demo
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
-│       └── synthetic_scriptwriting.json  Fictional narration; not publishable
+│       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
+│       └── synthetic_factchecking.json   Canned fictional review verdicts
 ├── data/
 │   └── .gitkeep                Local working data placeholder; contents ignored
 └── docs/
@@ -159,6 +176,7 @@ studioflow-ai/
     ├── AI_PROVIDERS.md         Offline provider interface, mocks, and examples
     ├── RESEARCH_AGENT.md       Supplied-evidence worker and offline demonstration
     ├── SCRIPTWRITING_AGENT.md  Scriptwriting, handoffs, and narration timing
+    ├── FACT_CHECKING_AGENT.md  Claim/narration review, coverage, and outcomes
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -188,8 +206,13 @@ prove substantive support. Results remain explicitly not fact-checked.
 For Phase 2.4, [SCRIPTWRITING_AGENT.md](docs/SCRIPTWRITING_AGENT.md) explains how
 the second worker consumes the full ResearchResult, cites claims, and reports
 draft timing. Simulation/synthetic labels survive the handoff even if the script
-provider is not simulated. No factual checker, retrieval integration, live provider,
-or approval workflow exists.
+provider is not simulated.
+
+For Phase 2.5, [FACT_CHECKING_AGENT.md](docs/FACT_CHECKING_AGENT.md) explains
+the third worker. It separates research support from narration fidelity and checks
+declared coverage against the exact script revision. The combined result, not the
+inner research report status alone, determines whether revision or more review
+is needed. No retrieval integration, live provider, or approval workflow exists.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

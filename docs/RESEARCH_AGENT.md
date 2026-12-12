@@ -174,7 +174,9 @@ execution, simulation, synthetic, and review labels. The research demo exposes
 generate_demo_research() for the direct sequential demonstration. Run
 `.venv/bin/python -m scripts.demo_scriptwriting`; see
 [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md). There is no general orchestration
-framework. A fact-checker must later inspect evidence and resolve uncertainties.
+framework. Phase 2.5 adds evidence-limited FactCheckingAgent, reviewing both the
+research and resulting narration; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
+It cannot supply independent verification or replace human editorial review.
 
 A separately authorized live adapter would implement AIProvider, report real
 usage, and translate or explicitly reject unsupported schema/settings. Source

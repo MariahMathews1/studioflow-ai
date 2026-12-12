@@ -1,0 +1,53 @@
+{
+  "fixture_notice": "SYNTHETIC TEST DATA ONLY. All verdicts are canned, not factual verification. Unsuitable for publication.",
+  "complete_review": {
+    "review_notice": "SYNTHETIC canned review, no independent verification.",
+    "research_report": {
+      "id": "70000000-0000-4000-8000-000000000010",
+      "project_id": "10000000-0000-4000-8000-000000000001",
+      "script_id": "50000000-0000-4000-8000-000000000001",
+      "script_revision": 1,
+      "status": "supported",
+      "findings": [{
+        "id": "80000000-0000-4000-8000-000000000010",
+        "claim_id": "40000000-0000-4000-8000-000000000001",
+        "status": "supported",
+        "rationale": "SYNTHETIC research verdict to exercise the complete-review path; not real verification.",
+        "source_ids": ["30000000-0000-4000-8000-000000000001"]
+      }]
+    },
+    "segment_reviews": [
+      {
+        "segment_id": "60000000-0000-4000-8000-000000000001",
+        "status": "no_factual_assertions",
+        "rationale": "SYNTHETIC review: rhetorical question only, not a substantive assertion."
+      },
+      {
+        "segment_id": "60000000-0000-4000-8000-000000000002",
+        "status": "reviewed",
+        "rationale": "SYNTHETIC narration review, including the labeled analogy and qualifications.",
+        "findings": [{
+          "id": "81000000-0000-4000-8000-000000000010",
+          "assertion": "SYNTHETIC example: picture a pretend slicer preparing movement instructions.",
+          "status": "supported",
+          "rationale": "SYNTHETIC verdict only; represents the same fictional research claim.",
+          "claim_ids": ["40000000-0000-4000-8000-000000000001"],
+          "source_ids": ["30000000-0000-4000-8000-000000000001"]
+        }]
+      },
+      {
+        "segment_id": "60000000-0000-4000-8000-000000000003",
+        "status": "reviewed",
+        "rationale": "SYNTHETIC narration review covering the takeaway and test-data disclosure.",
+        "findings": [{
+          "id": "82000000-0000-4000-8000-000000000010",
+          "assertion": "our imaginary slicer prepares the movement instructions.",
+          "status": "supported",
+          "rationale": "SYNTHETIC verdict only; no real claim has been verified.",
+          "claim_ids": ["40000000-0000-4000-8000-000000000001"],
+          "source_ids": ["30000000-0000-4000-8000-000000000001"]
+        }]
+      }
+    ]
+  }
+}

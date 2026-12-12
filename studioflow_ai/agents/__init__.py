@@ -7,9 +7,16 @@ from .scriptwriting import (
     ScriptwritingRequest,
     ScriptwritingResult,
 )
+from .factchecking import (
+    FactCheckingAgent,
+    FactCheckingInputError,
+    FactCheckingRequest,
+    FactCheckingResult,
+)
 
 __all__ = [
     "ResearchAgent", "ResearchInputError", "ResearchRequest", "ResearchResult",
     "ScriptwritingAgent", "ScriptwritingInputError",
     "ScriptwritingRequest", "ScriptwritingResult",
+    "FactCheckingAgent", "FactCheckingInputError", "FactCheckingRequest", "FactCheckingResult",
 ]

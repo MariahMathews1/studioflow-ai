@@ -90,9 +90,11 @@ virtual environment, prerequisite verification, and smoke tests. Development is
 on an Apple Silicon MacBook Air M2; avoid assuming a CUDA GPU or always-on server.
 Prefer serial local work and measure resource usage before adding concurrency.
 
-Phases 2.1–2.4 implement Pydantic contracts, JSON validation, offline providers,
-research/scriptwriting workers, and a sequential synthetic demonstration. No real
-pilot research or script has been verified or approved. Future phases may add SQLite
+Phases 2.1–2.5 implement Pydantic contracts, offline providers, three specialized
+workers, and sequential synthetic demonstrations with coverage/outcome checks.
+Factual review is limited to supplied evidence and demonstrated with canned
+verdicts. No real pilot content has been independently verified or approved.
+Future phases may add SQLite
 persistence, live providers, narration, caption alignment, Remotion, and FFmpeg
 production workflows. FastAPI and React are dashboard candidates. LangGraph,
 PostgreSQL, and Docker require a

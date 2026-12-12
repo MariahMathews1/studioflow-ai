@@ -6,6 +6,8 @@ in `studioflow_ai/providers/`. Phase 2.3 uses these interfaces in an offline
 [ResearchAgent](RESEARCH_AGENT.md) without changing the provider layer.
 Phase 2.4 also injects the same interface into
 [ScriptwritingAgent](SCRIPTWRITING_AGENT.md), including an offline sequential demo.
+Phase 2.5's [FactCheckingAgent](FACT_CHECKING_AGENT.md) uses the same one-call
+interface and parser with ScriptFactCheckReport schema information.
 No live client, credentials, paid calls, web research, retries, cost ledger, or
 general-purpose orchestration is implemented.
 
@@ -152,6 +154,9 @@ from its combined is_simulated artifact label. The latter also includes upstream
 research simulation. Current TokenUsage describes the current provider response;
 it must not be relabeled merely because upstream research was mocked. Upstream
 usage/provenance remain in the retained ResearchResult.
+FactCheckingResult follows the same distinction and includes all upstream
+simulation in its combined artifact flag. A non-simulated reviewer cannot erase
+synthetic/mock origins, and supported verdicts do not authorize publication.
 
 Future accounting can combine actual input/output counts with verified rates for
 the provider and model, which may price input and output differently. Simulated

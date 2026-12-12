@@ -154,6 +154,7 @@ class FactCheckFinding(ContractModel):
     status: FactCheckStatus
     rationale: NonEmptyText
     source_ids: tuple[UUID, ...] = ()
+    recommended_correction: NonEmptyText | None = None
 
     @model_validator(mode="after")
     def validate_evidence(self) -> Self:
@@ -189,6 +190,60 @@ class FactCheckReport(ContractModel):
             raise ValueError("supported reports require every finding to be supported")
         if self.status == FactCheckReportStatus.NEEDS_REVISION and not has_blockers:
             raise ValueError("needs_revision reports require an unresolved finding")
+        return self
+
+
+class NarrationFinding(ContractModel):
+    """An assertion in narration, including an assertion with no research citation."""
+
+    id: UUID = Field(default_factory=uuid4)
+    assertion: NonEmptyText
+    status: FactCheckStatus
+    rationale: NonEmptyText
+    claim_ids: tuple[UUID, ...] = ()
+    source_ids: tuple[UUID, ...] = ()
+    recommended_correction: NonEmptyText | None = None
+
+    @model_validator(mode="after")
+    def validate_evidence(self) -> Self:
+        _require_unique(self.claim_ids, "narration claim IDs")
+        _require_unique(self.source_ids, "narration source IDs")
+        if self.status in {FactCheckStatus.SUPPORTED, FactCheckStatus.CONTRADICTED}:
+            if not self.source_ids:
+                raise ValueError("supported or contradicted findings require source IDs")
+        return self
+
+
+class NarrationSegmentReview(ContractModel):
+    segment_id: UUID
+    status: Literal["reviewed", "no_factual_assertions", "not_reviewed"]
+    rationale: NonEmptyText
+    findings: tuple[NarrationFinding, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_review(self) -> Self:
+        if self.status == "reviewed" and not self.findings:
+            raise ValueError("reviewed factual segments require findings")
+        if self.status == "no_factual_assertions" and self.findings:
+            raise ValueError("nonfactual segments cannot contain factual findings")
+        # An unfinished segment can retain findings already discovered.
+        return self
+
+
+class ScriptFactCheckReport(ContractModel):
+    """Compose the legacy research-claim report with a narration review layer."""
+
+    research_report: FactCheckReport
+    segment_reviews: tuple[NarrationSegmentReview, ...] = ()
+    scope: Literal["supplied_evidence_only"] = "supplied_evidence_only"
+    review_notice: NonEmptyText | None = None
+
+    @model_validator(mode="after")
+    def validate_uniqueness(self) -> Self:
+        _require_unique((review.segment_id for review in self.segment_reviews), "reviewed segments")
+        ids = [finding.id for finding in self.research_report.findings]
+        ids.extend(finding.id for review in self.segment_reviews for finding in review.findings)
+        _require_unique(ids, "review finding IDs")
         return self
 
 

@@ -10,6 +10,8 @@ Phase 2.3 adds ResearchRequest/ResearchResult and a supplied-evidence worker wit
 changing the nine existing models; see [RESEARCH_AGENT.md](RESEARCH_AGENT.md).
 Phase 2.4 adds ScriptwritingRequest/ScriptwritingResult around unchanged VideoScript
 and ScriptSegment contracts; see [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md).
+Phase 2.5 adds a composed ScriptFactCheckReport and narration review models, plus
+FactCheckingRequest/Result; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
 
 ## Why Pydantic?
 
@@ -55,9 +57,12 @@ blank. Unknown schema versions are rejected; migrations are not implemented.
 | ResearchBrief | Project ID, summary, at least one source and claim. Source/claim IDs must be unique within the brief; each claim source ID must resolve there. |
 | ScriptSegment | ID, positive integer sequence order, nonblank narration, positive finite estimated duration, and distinct claim IDs. Non-factual hooks may have no claim references. |
 | VideoScript | Project ID, stable script ID, explicit positive integer revision, selected research brief ID, title, target duration, and nonempty segments. Segments must be ordered consecutively from 1 and have unique IDs. |
-| FactCheckFinding | Claim ID, supported/unsupported/uncertain/contradicted status, rationale, and distinct evidence source IDs. Supported and contradicted findings require evidence IDs. |
+| FactCheckFinding | Claim ID, supported/unsupported/uncertain/contradicted status, rationale, distinct evidence source IDs, and optional recommended correction. Supported and contradicted findings require evidence IDs. |
 | FactCheckReport | Project ID, exact script ID/revision, explicit review outcome, and findings. Each claim can have only one finding per report. Defaults to not_reviewed with no findings. |
 | ScriptApproval | Project ID, exact script ID/revision, reviewer, timezone-aware approval timestamp, and optional notes. A record of an assertion only. |
+| NarrationFinding | Exact assertion excerpt, classification, rationale, optional claim/source references, and correction. Uncited unsupported assertions need no invented claim ID. |
+| NarrationSegmentReview | Segment ID, explicit reviewed/no_factual_assertions/not_reviewed status, rationale, and findings. |
+| ScriptFactCheckReport | Existing research claim report plus narration segment reviews, supplied-evidence-only scope, and review notice. |
 
 ## How sources, claims, and script references connect
 
@@ -215,3 +220,14 @@ do not establish that the narration faithfully represents those claims.
 Provider segment estimates remain untouched. The worker separately reports word
 count and a configurable pacing estimate, plus discrepancy warnings. Neither
 estimate is measured audio or evidence that the draft is publication-ready.
+
+Phase 2.5 preserves the legacy FactCheckReport's claim-only status rules. The
+new wrapper's research_report can be supported while narration needs revision
+or remains unreviewed. Use FactCheckingResult.review_complete and outcome for
+combined review. Missing claim/segment coverage is explicit, and known blocking
+findings are retained even when review is incomplete. Report identity applies
+to an exact script revision; the full result preserves both upstream artifacts.
+
+All legacy JSON inputs still validate. FactCheckFinding's new correction is
+optional. New wrapper fields require updated readers; this does not imply older
+strict schemas can read newly extended records unchanged.

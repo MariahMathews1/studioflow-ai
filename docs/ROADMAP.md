@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.4 offline scriptwriting.
+implementation. The current assignment stops after Phase 2.5 offline fact checking.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -39,6 +39,17 @@ Phase 2.4 verification: all 132 tests pass (97 existing plus 35 scriptwriting
 tests), including offline demonstrations with socket/DNS entry points blocked.
 The suite also passes with warnings treated as errors. All six environment
 checks pass using the documented Python environment and Node PATH.
+
+**Phase 2.5 status: implemented.** FactCheckingAgent consumes matching complete
+research/scriptwriting artifacts and produces separate research/narration reviews.
+Reference validation, explicit coverage, revision identity, provenance, and outcome
+derivation are deterministic. The three-worker offline demo shows complete
+nonblocking review and an unsupported uncited assertion requiring revision.
+Verdicts are synthetic; no real pilot verification or human approval is complete.
+
+Phase 2.5 verification: all 171 tests pass (132 earlier tests plus 39 new tests),
+including offline socket/DNS blocking and warnings-as-errors checks. All six
+environment checks pass, and all three demonstration commands return valid JSON.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -141,10 +152,25 @@ This checklist defines the gate; it does not claim that future phases are done.
   the entire suite and environment verifier. See
   [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md).
 
+## Phase 2.5 completion criteria
+
+- Add an injected FactCheckingAgent with typed request/result contracts.
+- Preserve complete upstream artifacts and reject mismatched project/research/
+  script/revision identities or insufficient evidence.
+- Evaluate claim support and narration fidelity, including uncited segments.
+- Extend shared contracts additively for narration assertions and review coverage.
+- Reuse structured parsing; reject invented references or assertion excerpts.
+- Derive ready_for_human_review, revision_required, or incomplete_review without
+  dropping findings. Never equate completion or support with human approval.
+- Preserve current usage provenance and all upstream simulation/synthetic labels.
+- Demonstrate actual three-worker handoffs with no network, paid calls, or rewrite.
+- Keep all 132 earlier tests passing; run new tests and environment checks. See
+  [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
+
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Select any future
 provider separately, retain human review, and meet cost controls before paid
-requests. No live providers/research, actual factual checking, approval workflow,
-general orchestration, or media production is authorized by Phase 2.4.
+requests. No live providers/research, independent verification, automatic revision,
+approval workflow, general orchestration, or media production is authorized by Phase 2.5.

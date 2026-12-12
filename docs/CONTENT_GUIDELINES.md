@@ -40,6 +40,11 @@ transitions can omit references. Human review must check semantic fidelity.
   limits would mislead. Avoid presenting one implementation as universal.
 - A fact-checking agent can miss errors. Human review must resolve unsupported
   claims before narration or publication; unresolved claims block release.
+- The Phase 2.5 worker reviews source support and actual narration separately,
+  including uncited segments. Explicit coverage and a supported claim-report status
+  do not prove that every assertion was found or correctly evaluated. Consult the
+  combined result and keep human approval separate. Known uncertainty, unsupported
+  assertions, or contradictions require revision even in a partial review.
 - For the future printer pilot, distinguish the model, slicer, motion
   instructions, firmware, and physical movement during research. Verify how
   homing, positioning, calibration, and feedback differ across printer designs.

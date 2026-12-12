@@ -21,9 +21,12 @@ and preserves simulation/not-fact-checked labels. See
 [RESEARCH_AGENT.md](RESEARCH_AGENT.md). Phase 2.4 adds ScriptwritingAgent, consuming
 the full ResearchResult and returning VideoScript plus provenance, review status,
 and narration timing. A direct sequential demo connects both workers; see
-[SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md). There is no general workflow
-engine, persistent database, live AI client, factual checker, renderer, dashboard,
-or approval workflow yet.
+[SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md). Phase 2.5 adds FactCheckingAgent,
+with distinct source-support and narration review, explicit coverage, and a
+deterministic editorial outcome. It consumes both actual upstream artifacts in
+the three-worker demo; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
+There is no general workflow engine, persistent database, live AI client, renderer,
+dashboard, independent verification, or approval workflow yet.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -88,6 +91,10 @@ reuses structured parsing. No generic agent base class or registry is introduced
 The implemented scriptwriter consumes its full ResearchResult, references claim
 IDs, and carries upstream simulation and review metadata alongside the script.
 Direct function calls demonstrate communication without an orchestration framework.
+The fact checker consumes both complete upstream envelopes, rejects research
+snapshot drift, and reviews every segment, including uncited narration. The new
+report wrapper composes the unchanged claim-report semantics with narration reviews.
+Software checks IDs/coverage and derives outcomes; AI supplies evidence judgments.
 
 ## Components and boundaries
 
@@ -125,6 +132,12 @@ Direct function calls demonstrate communication without an orchestration framewo
   count/pacing estimate complements the unchanged provider segment estimates;
   discrepancies flag a draft without truncation. Upstream simulation cannot be
   erased by a downstream provider's response flag. All scripts remain unreviewed.
+- **Fact-checking worker (implemented in Phase 2.5):** one injected call returns
+  ScriptFactCheckReport. Its research_report reuses FactCheckReport; narration
+  findings are anchored to actual segment excerpts, with optional research links.
+  Missing coverage is explicit; all known blockers require revision. Complete
+  nonblocking review means ready for human review, never approval or certainty.
+  Inputs are unchanged and simulation/synthetic provenance survives the full chain.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

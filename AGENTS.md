@@ -7,10 +7,11 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 2.4 offline scriptwriting and a research-to-script
-  handoff. Preserve Phases 1–2.3 and stop after Phase 2.4
+- The current scope is Phase 2.5 offline factual review and the three-worker
+  handoff. Preserve Phases 1–2.4 and stop after Phase 2.5
   unless explicitly authorized. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,
-  docs/RESEARCH_AGENT.md, and docs/SCRIPTWRITING_AGENT.md for implemented boundaries.
+  docs/RESEARCH_AGENT.md, docs/SCRIPTWRITING_AGENT.md, and docs/FACT_CHECKING_AGENT.md
+  for implemented boundaries.
 - First future pilot: “How does a 3D printer know where to move?”
 - Initial output is TikTok only: original faceless educational animation,
   AI narration, animated captions, 9:16, 1080 × 1920, 30 FPS, about 65–90 seconds.
@@ -44,9 +45,9 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 - Keep total monthly operating spend strictly below $50 USD. Favor local work,
   open-source tools, caching, and fewer paid requests. Do not enable paid services
   without explicit authorization and implemented cost controls.
-- No live AI providers, web search, API integrations, factual checking, approval
+- No live AI providers, web search, API integrations, independent verification, approval
   workflows, databases, general orchestration, media generation, publishing, or
-  dashboard in Phase 2.4. No retries, provider fallbacks, or paid generation.
+  dashboard in Phase 2.5. No retries, provider fallbacks, or paid generation.
 - Never commit credentials, API keys, `.env`, virtual environments, local
   databases, generated video, downloaded media, or large assets. Do not print
   secrets in logs. Keep local workflow outputs under ignored `data/`.
@@ -60,6 +61,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   unreviewed/not_fact_checked labels. Keep provider usage provenance separate from
   the combined artifact simulation label. Duration estimates are not measured audio;
   report discrepancies without silently truncating narration.
+- FactCheckingAgent consumes matching complete upstream artifacts. Preserve both
+  research support findings and narration findings, including uncited assertions.
+  Require explicit claim/segment coverage before a positive combined outcome.
+  Blocking findings require revision even during unfinished review. Ready for
+  human review is not approval, certainty, or permission to publish. Keep revision
+  identity, evidence-only scope, and upstream simulation/synthetic labels intact.
 - Keep system instructions separate from task/source JSON. Do not log raw prompts,
   responses, source content, or Pydantic error input/context records.
 - Follow editorial standards for original explanations, factual support, asset

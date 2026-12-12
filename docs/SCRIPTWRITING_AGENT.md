@@ -208,6 +208,10 @@ are excluded. Existing provider failures propagate unchanged with no retry,
 fallback, repair, or partial-success artifact. No prompts or raw responses are logged.
 
 There is no persistent revision history: matching a requested revision cannot
-prove it is newer or that an ID was never reused. There is no factual checker,
-approval policy, live provider, general orchestration, database, TTS, rendering,
-dashboard, publishing, or paid generation. Future work requires separate scope.
+prove it is newer or that an ID was never reused. Phase 2.5 adds evidence-limited
+[FactCheckingAgent](FACT_CHECKING_AGENT.md) as a separate worker consuming this
+complete result and its exact research snapshot. It does not rewrite scripts,
+approve publication, or mutate the original unreviewed labels. Run
+`.venv/bin/python -m scripts.demo_factchecking` for the three-worker handoff.
+No live provider, approval policy, general orchestration, database, TTS, rendering,
+dashboard, publishing, or paid generation is implemented.

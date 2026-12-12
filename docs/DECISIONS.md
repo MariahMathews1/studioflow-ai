@@ -303,3 +303,43 @@ when the text estimate differs from the target/segment total by more than ten
 seconds. Do not truncate a draft to pass timing. Real audio timing is deferred.
 Safe input errors contain no validation chains or serializer-warning payloads;
 output failures reuse existing provider errors. No retries or fallbacks are added.
+
+## ADR-026 — Compose research support and narration review
+
+**Status:** Implemented in Phase 2.5.
+
+Preserve existing FactCheckReport claim semantics and add ScriptFactCheckReport
+with research_report and segment_reviews. NarrationFinding anchors an assertion
+to its parent segment, with optional claim links so uncited assertions need no
+fabricated research claim. NarrationSegmentReview distinguishes reviewed,
+no_factual_assertions, and not_reviewed. FactCheckFinding gains only optional
+recommended_correction. Legacy input payloads remain valid; new fields/wrappers
+need updated readers. This avoids weakening required legacy claim IDs or mixing
+research support with narration fidelity in a single verdict.
+
+## ADR-027 — Coverage and editorial outcome are deterministic
+
+**Status:** Implemented in Phase 2.5.
+
+Validate known project/script/revision/claim/source/segment references, exact
+narration excerpts, unique review IDs, and cited-claim coverage within reviewed
+segments. Missing required claims/segments remain explicit. A supported inner
+research report alone cannot pass the combined review. Any unsupported, uncertain,
+or contradicted finding requires revision, including findings retained in an
+unfinished segment. Otherwise incomplete coverage yields incomplete_review;
+complete nonblocking review yields ready_for_human_review. Human approval and
+publication authorization stay separate fixed negative statuses. AI still judges
+support, detects assertions, and decides whether a segment is nonfactual.
+
+## ADR-028 — Review applies to exact unchanged upstream artifacts
+
+**Status:** Implemented in Phase 2.5.
+
+FactCheckingRequest requires both complete upstream envelopes; independently
+supplied research must equal the scriptwriting research snapshot, not just its
+IDs. Revalidate input and preserve it unchanged. The reviewer makes one injected
+provider call using the existing parser and safe errors, with no rewrite/retry.
+Keep current usage provenance distinct from combined simulation, label synthetic
+or simulated review unsuitable for publication, and state supplied-evidence-only
+scope. Script revision changes require a new review; detecting dishonest reuse of
+an unchanged ID/revision needs later persistence/content-identity controls.
