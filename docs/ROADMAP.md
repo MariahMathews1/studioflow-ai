@@ -1,8 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.9 production-command
-preparation. Phases 3.1 (local narration), 3.2 (StoryboardAgent) and 3.3 (captions) are authorized and implemented; see below.
+implementation. The current assignment stops after Phase 5.3 VisualCompositionAgent.
+Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
@@ -548,3 +548,29 @@ composition without building the agent:
 - **Nothing else run or changed:** no paid request was made, nothing was regenerated, no
   production video was rendered, and nothing was published.
 - **Still future work:** the Visual Composition Agent.
+
+## Phase 5.3 completion criteria
+
+- Fifth specialized worker: injected AIProvider, typed request/result, exact saved
+  storyboard/script revision/narration/approval identity and provenance checks.
+- Compact task data, authoritative catalog/tokens, relevant validated examples and
+  strict creative-only structured output; authoritative identity/timing assembled
+  deterministically, existing full Python and TypeScript validation retained.
+- Seven advisory creative warning types, fixed safe validation failure codes,
+  append-only execution/result artifacts, plan/demo/generate/show CLI.
+- One bounded live attempt, zero retries, existing ledger and $5/$0.50 allowances;
+  conservative six-scene capacity check rejects oversized live configurations.
+- Actual synthetic storyboard-agent-to-composition-agent-to-renderer handoff;
+  original pilot and production media unchanged. No paid generation authorized.
+
+See [VISUAL_COMPOSITION_AGENT.md](VISUAL_COMPOSITION_AGENT.md) for implementation,
+capacity estimates, commands and limitations. Scene-by-scene generation, automatic
+repair, a visual quality agent and genuine LiDAR production remain future work.
+
+**Phase 5.3 status: implemented.** All **462 Python tests** (428 + 34) pass with
+warnings treated as errors; **148 renderer tests** (143 + 5) pass. TypeScript
+typecheck is clean, generated contracts are current, and all six environment checks
+pass with the documented Node 22 PATH. Exact saved one/six-scene agent outputs pass
+both validators. A new synthetic preview was rendered: H.264 1080 × 1920, 30 FPS,
+360 frames, 12.000 seconds; four representative frames were inspected. No paid
+request was executed, no production media was replaced, and nothing was published.

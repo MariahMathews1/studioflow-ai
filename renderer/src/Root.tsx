@@ -32,6 +32,21 @@ export const RemotionRoot: React.FC = () => (
         };
       }}
     />
+    {/* Phase 5.3: saved agent output via --props=<renderer-input.json>. */}
+    <Composition
+      id="Visual-composition"
+      component={VisualCompositionView}
+      width={video.width}
+      height={video.height}
+      fps={video.fps}
+      durationInFrames={1}
+      defaultProps={{ composition: DEMOS[6]!.composition, outline: DEMOS[6]!.outline,
+        showGuides: false, showTimeline: true } satisfies VisualCompositionProps}
+      calculateMetadata={({ props }) => {
+        const { timeline } = prepareComposition(props.composition, props.outline);
+        return { durationInFrames: timeline.totalFrames };
+      }}
+    />
     {/* Phase 5.2: generic renderer previews of the synthetic examples (development only). */}
     <Folder name="Synthetic-demos">
       {DEMOS.map((demo) => (

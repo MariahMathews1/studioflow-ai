@@ -1,5 +1,12 @@
 # Remotion renderer (Phases 4.1–4.3)
 
+Phase 5.3 adds the `Visual-composition` Remotion entry for saved agent-generated
+`renderer-input.json` props. It uses the existing generic view and adapters, deriving
+duration from the validated outline; no pilot drawing or media changes. See
+[VISUAL_COMPOSITION_AGENT.md](VISUAL_COMPOSITION_AGENT.md#commands-and-renderer-preview)
+for the synthetic handoff, CLI render command and capacity limitations. The saved
+demo preview is silent, explicitly synthetic and unsuitable for publication.
+
 Phase 4.1 added an independent Remotion project in `renderer/` that previews the
 pilot timeline in Remotion Studio. Phase 4.2 added a reusable graphics library, a
 storyboard component registry and animated Scenes 02–03. Phase 4.3 implements the

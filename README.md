@@ -6,14 +6,21 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.9 complete.** Typed contracts, mock providers,
+**Current status: Phase 5.3 implemented.** The fifth worker, VisualCompositionAgent,
+connects saved storyboards to the existing generic renderer through validated JSON.
+See [VISUAL_COMPOSITION_AGENT.md](docs/VISUAL_COMPOSITION_AGENT.md) for offline
+plan/demo/show commands, one-attempt live safeguards and the six-scene capacity
+limitation. The published pilot is unchanged; new previews remain synthetic.
+
+Earlier foundation: Phases 1 and 2.1–2.9 introduced typed contracts, mock providers,
 three specialized workers, ContentWorkflow, an opt-in OpenAI Responses adapter,
 spending safeguards, and a persistent SQLite project workspace exist. The owner
 successfully verified the live connection after Phase 2.7. Phase 2.9 adds manually
 verified real source input and a reusable dry-run-by-default production command.
 Development/testing make no billable requests; the first genuine production script
-is generated separately by the owner. Checkpoint recovery, video rendering,
-dashboard, and publishing remain future work. The first future pilot is
+was generated separately by the owner. Local narration, storyboards, captions,
+pilot rendering/mastering and generic visual rendering followed in Phases 3–5.2.
+Checkpoint recovery, dashboard, and publishing automation remain future work. The first pilot is
 **“How does a 3D printer know where to move?”**
 
 ## Local setup
@@ -392,8 +399,8 @@ targets: −16 LUFS, −2 dBTP, 7 LU) and copies the video unchanged. It writes
 stays pending owner review and publication approval.
 
 For Phase 5.1, [VISUAL_COMPOSITION.md](docs/VISUAL_COMPOSITION.md) explains the visual
-composition contracts. These are the typed, validated configuration a future Visual
-Composition Agent will produce from the ten component types, with no topic-specific
+composition contracts. These are the typed, validated configuration the Phase 5.3
+VisualCompositionAgent produces from the ten component types, with no topic-specific
 React code. `python -m scripts.export_visual_contracts` regenerates the committed
 catalog, the JSON Schema and the renderer's Zod schema from the Pydantic models;
 `--check` verifies that they are current. Phase 5.2 adds the generic renderer, which
@@ -402,6 +409,20 @@ graphics primitives. In Studio (`npm run studio`), the **Synthetic-demos** folde
 the seven synthetic examples, each labeled unsuitable for publication.
 `npm run render:demo-lidar` renders the synthetic LiDAR demo. The pilot keeps its
 hand-built scenes.
+
+Phase 5.3 connects saved storyboards to that renderer. Start offline:
+
+```sh
+.venv/bin/python -m scripts.visual_composition plan --example lidar-synthetic
+.venv/bin/python -m scripts.visual_composition plan --example lidar-synthetic --scenes 6
+.venv/bin/python -m scripts.visual_composition demo
+```
+
+Demo prints its saved result and `renderer-input.json` paths. Use `show --file
+<result.json>` to inspect it, and the `Visual-composition` Remotion entry with
+`--props=<renderer-input.json>` to render it. All mock previews remain synthetic.
+See [VISUAL_COMPOSITION_AGENT.md](docs/VISUAL_COMPOSITION_AGENT.md) for exact commands,
+safe live opt-in and the blocked six-scene capacity probe. No live call is needed.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

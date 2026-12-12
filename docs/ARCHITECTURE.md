@@ -1,5 +1,23 @@
 # Architecture
 
+## Phase 5.3: storyboard to generic visuals
+
+`studioflow_ai/visual/agent.py` adds VisualCompositionAgent using the existing
+synchronous AIProvider and structured parser. Its typed request composes saved
+StoryboardResult, reused StoryboardRequest context and exact narration-development
+ApprovalRecord. The model chooses only title/scenes in existing visual contracts;
+software supplies identity, timing outline, provenance and review status. Both the
+full composition validator and generic renderer remain authoritative.
+
+`visual/warnings.py` provides advisory heuristics; `visual/service.py` saves private
+append-only execution artifacts beneath ignored data/, observes failures safely,
+and checks one-request capacity. `scripts.visual_composition` exposes offline
+plan/demo/show and explicitly live, single-call generation with the existing ledger.
+The `Visual-composition` Remotion entry consumes exported props using existing
+adapters. No competing renderer, workspace schema or orchestrator is introduced.
+See [VISUAL_COMPOSITION_AGENT.md](VISUAL_COMPOSITION_AGENT.md). Earlier architecture
+sections describe the foundations and milestones that this extension preserves.
+
 ## Current implementation
 
 Phase 1 provides environment verification, standard-library tests, and project

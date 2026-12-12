@@ -239,4 +239,8 @@ This example is not model output. A hand-written scene-03 draft was run through
   unsupported claim. Human visual review remains required.
 - A single invalid model response fails the whole request (no repair, no retry).
   The failure and its spending stay traceable.
-- Storyboards are not reviewed or approved. Captions (Phase 3.3) and a renderer preview (Phase 4.1, [RENDERER.md](RENDERER.md)) exist, but the planned components are mostly not implemented.
+- Storyboards are not reviewed or approved. All ten generic components now render
+  through the Phase 5.2 adapters. Phase 5.3 adds
+  [VisualCompositionAgent](VISUAL_COMPOSITION_AGENT.md), which consumes saved
+  storyboard/context snapshots and preserves narration timing and identity. A
+  renderable composition remains subject to human visual and factual review.

@@ -1,6 +1,14 @@
-# Visual composition contracts and generic rendering (Phases 5.1–5.2)
+# Visual composition contracts and generic rendering (Phases 5.1–5.3)
 
-Phase 5.1 defines the data a future Visual Composition Agent will produce: typed,
+Phase 5.3 adds [VisualCompositionAgent](VISUAL_COMPOSITION_AGENT.md): the fifth
+worker generates creative title/scenes using these existing contracts. Software
+preserves identity/timing and validates the full result. Offline plan/demo/show,
+append-only saved renderer inputs and a guarded single live attempt are available.
+The six-scene capacity probe blocks oversized live requests; scene-by-scene work
+remains future scope. No generated contract, catalog capability or renderer rule
+was weakened for model output.
+
+Phase 5.1 defined the data the Visual Composition Agent now produces: typed,
 validated **visual compositions** built from the ten existing storyboard component
 types, with no topic-specific React code. It adds contracts, a component catalog, a
 deterministic validator and examples.
@@ -22,7 +30,7 @@ primitives (see [Generic rendering](#generic-rendering-phase-52)).
 | `studioflow_ai/visual/validation.py` | Deterministic rules with fixed codes. |
 | `studioflow_ai/visual/tsgen.py` | Generates the renderer's Zod schema from the JSON Schema. |
 | `scripts/export_visual_contracts.py` | Writes every generated file; `--check` fails when one is stale. |
-| `contracts/visual/component-catalog.v1.json` | Generated catalog, for the renderer and the future agent prompt. |
+| `contracts/visual/component-catalog.v1.json` | Generated catalog, for the renderer and composition agent prompt. |
 | `contracts/visual/visual-composition.v1.schema.json` | Generated JSON Schema of a composition. |
 | `contracts/visual/storyboard-outline.v1.schema.json` | Generated JSON Schema of the validation outline. |
 | `renderer/src/composition/schema.generated.ts` | Generated Zod schema (do not edit). |

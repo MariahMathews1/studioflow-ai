@@ -7,7 +7,16 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.2, generic visual composition rendering
+- The current scope is Phase 5.3, VisualCompositionAgent; read
+  docs/VISUAL_COMPOSITION_AGENT.md. Preserve authoritative storyboard timing,
+  approved script/narration identity and simulation provenance. Generate only
+  creative title/scenes through the existing provider; validate with the full
+  composition rules. Warnings are not approval. Live attempts are opt-in, bounded,
+  one call with zero retries under the existing $5 monthly / $0.50 operation limits.
+  Do not make paid requests during development. Six-scene capacity failures must
+  block live attempts, never loosen budgets or add repair loops. Save new artifacts
+  beneath ignored data/visual-compositions; do not replace production media.
+  It builds on Phase 5.2, generic visual composition rendering
   (docs/VISUAL_COMPOSITION.md): renderer/src/composition renders validated compositions
   through one adapter per component type, reusing src/graphics primitives. Invalid input
   must throw, never render a placeholder as artwork. Timing comes only from the
@@ -18,8 +27,8 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   `python -m scripts.export_visual_contracts` and never edit generated files.
   Compositions hold no frames or seconds (only beat fractions) and no code, CSS, URLs
   or assets. Keep the Python and TypeScript rule codes identical. The catalog must not
-  advertise what the primitives cannot draw. Do not build the Visual Composition
-  Agent or replace the pilot compositions without authorization. Phase 5.1 follows
+  advertise what the primitives cannot draw. Do not replace the pilot compositions.
+  Phase 5.1 follows
   Phase 4.4, final audio mastering and export
   (docs/MASTERING.md): two-pass loudness normalization, video stream copy, a verified
   pilot-mastered.mp4 and a production manifest. The master stays pending owner review
@@ -33,7 +42,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–5.1 and stop after Phase 5.2 unless explicitly authorized. The
+  Preserve Phases 1–5.2 and stop after Phase 5.3 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

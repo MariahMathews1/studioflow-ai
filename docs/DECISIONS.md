@@ -764,3 +764,42 @@ cost of one SVG per element, which is acceptable at 12 elements or fewer.
 
 **Primitive change.** One primitive gained an opt-in prop (`LayerStack.activeAmount`) for
 continuous highlights. Pilot stills were verified byte-identical before and after.
+
+## ADR-057 — Creative-only composition generation; authoritative assembly and unchanged validators
+
+**Status:** Implemented in Phase 5.3.
+
+VisualCompositionAgent consumes existing saved storyboard/context/approval contracts
+through dependency injection. Rebuilding storyboard timing verifies exact script,
+revision and narration identity. The model returns only title and existing typed
+scenes; software assembles identity, timing outline, IDs, provenance and review status.
+This avoids a competing schema and prevents model control of approved content.
+
+Only the component union's disjoint literal-tagged `oneOf` becomes `anyOf` in the
+API schema; the discriminator annotation is removed. Tags are checked against the
+catalog. The existing strict provider projection handles required/default fields;
+local discriminated parsing and full Python/TypeScript rules are unchanged.
+Compact task JSON avoids repeating upstream artifacts and catalog property tables.
+Instructions remain in the existing prompts module, with untrusted task data separate.
+
+## ADR-058 — Bounded composition attempt, advisory warnings and append-only artifacts
+
+**Status:** Implemented in Phase 5.3.
+
+One attempt uses the existing ledger, a new execution/budget UUID, 8,192 output
+tokens and zero retries, preserving $5 monthly/$0.50 operation allowances. A
+conservative six-scene probe needs 14,688 output tokens including supporting elements,
+exceeding the current bound. Block oversized live attempts; recommend a future
+separately bounded scene-by-scene design rather than silently increasing limits.
+No live call or new dependency is needed for this milestone.
+
+Seven cheap creative warning types are advisory and separate from objective rule
+failures. Validity does not establish visual quality, factual accuracy or approval.
+Results remain pending human review, not fact-checked and not publication-authorized.
+
+Save exclusive files under ignored data/visual-compositions with request/execution
+records before generation and result.json last. Store renderer props as inspectable
+copies, not a new renderer or database. Safe failures retain observed response usage
+when available. Storage failure never reruns generation. No transactions across files,
+checkpoint resume, quality agent or repair loops are implied. Production pilot media
+and all earlier contracts remain unchanged.

@@ -1,5 +1,13 @@
 # AI providers — Phases 2.2 and 2.7
 
+Phase 5.3 reuses this provider interface for VisualCompositionAgent. Its narrow
+creative-only schema maps a disjoint tagged union from `oneOf` to supported `anyOf`
+before the existing strict schema projection. Local Pydantic and full composition
+validation remain authoritative. The CLI uses a single attempted call per new
+execution UUID, zero retries, 8,192 output tokens and the existing $5/$0.50 ledger
+limits. Plan/demo/show require no key or network. See
+[VISUAL_COMPOSITION_AGENT.md](VISUAL_COMPOSITION_AGENT.md).
+
 Phase 2.2 implements an offline language-model interface, deterministic mock,
 generation envelopes, safe provider exceptions, and structured response parsing
 in `studioflow_ai/providers/`. Phase 2.3 uses these interfaces in an offline

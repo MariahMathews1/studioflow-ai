@@ -1,5 +1,13 @@
 # Agent data contracts — Phase 2.1
 
+Phase 5.3 adds composed `VisualCompositionRequest`/`VisualCompositionResult` and a
+creative-only `CompositionDraft` in `visual/agent.py`. They reuse StoryboardResult,
+StoryboardRequest, ApprovalRecord, SceneComposition, VisualComposition and
+StoryboardOutline. No existing cross-language contract changes. AI output cannot
+set identity, timing or review status. Result snapshots include usage, spending
+association, seven typed advisory warning codes, explicit pending human review and
+not-authorized publication. See [VISUAL_COMPOSITION_AGENT.md](VISUAL_COMPOSITION_AGENT.md).
+
 Phase 2.1 implements data shapes and validation in `studioflow_ai/models.py`.
 These editorial models perform no network/database operations or approval workflow.
 All examples in `tests/fixtures/synthetic_pilot.json` are fictional.
