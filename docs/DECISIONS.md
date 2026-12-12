@@ -665,3 +665,21 @@ Continuity between scenes comes from shared geometry rather than a transition
 framework: Scene 02's final instruction-mark positions are exported and are where
 Scene 03's marks begin, and one model profile drives the wireframe, the slice
 contours and every layer.
+
+## ADR-053 — Full component coverage without automatic composition
+
+**Status:** Implemented in Phase 4.3.
+
+All ten storyboard component types now have reusable primitives: `CodeSnippet`,
+`MotionGraph` and `MechanicalIllustration` complete the set, supported by `Motor`
+and `TimingTicks`. Rendering still requires a bound composition per scene. A
+storyboard names *what* to show, not the coordinates, curves or worked examples, so
+those stay explicit in pilot configs. The placeholder remains the visible fallback
+for anything unbound or incompatible. Graph overlays read from a single profile
+function: slope is its exact derivative and the coordinated move uses its exact
+integral. The graph, the slope highlight and the animated move therefore cannot
+contradict each other. The Python `ComponentSpec.renderer_status` values remain
+`planned`, so the storyboard prompt and its spec are unchanged. Flipping them would
+change future storyboard requests and is a separate, deliberate decision.
+`checkBinding` takes an optional support predicate (default: the registry), so the
+not-implemented path stays tested now that every type is implemented.

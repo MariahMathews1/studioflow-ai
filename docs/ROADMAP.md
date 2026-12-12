@@ -421,3 +421,37 @@ frames 5, 20, 60 and 90 are byte-identical to the Phase 4.1 renders. The
 narration. No paid request was made, and no production artifact was regenerated or
 modified. Scenes 04–06, the three planned components, transitions, music, publishing
 and the dashboard remain future work.
+
+## Phase 4.3 completion criteria
+
+- Implement the remaining component types, `code_snippet`, `motion_graph` and
+  `labeled_mechanical_illustration`, as configurable, reusable primitives, and
+  update the typed registry (all ten types now have primitives). Pilot geometry and
+  scientific examples stay in scene configs.
+- Animated Scene 04 (symbolic G1 template; X/Y/Z with matching axes; E and F;
+  matching absolute and relative reference diagrams whose arrows are measurements,
+  not travel), Scene 05 (firmware, move queue, coordinated move with both axes
+  arriving together, illustrative speed-time graph showing speed as height and
+  acceleration as slope, with the Marlin attribution) and Scene 06 (Klipper
+  calculation, stepper positions and step timing with a generic motor, two generic
+  machines, the Model → Layers → Commands → Motor motion chain). Every beat
+  boundary is verified against the prepared manifest.
+- No placeholders remain in the pilot. Incompatible configurations still fall back
+  to the labeled placeholder with a reason.
+- Tests for the new components, scene matching, beat boundaries and the key
+  movement and graph properties. Stills of every new beat. A complete 2194-frame
+  review MP4 rendered with `npm run render:pilot-preview` and verified with
+  FFprobe. See [RENDERER.md](RENDERER.md).
+
+**Phase 4.3 status: implemented.** Verification: **408 Python tests pass** with
+warnings treated as errors, and all six environment checks pass. `npm run typecheck`
+is clean and **53 Vitest tests pass** (39 existing, updated where earlier tests
+assumed planned components or placeholders, + 14 new). Stills of Scenes 01–03 are
+byte-identical to their Phase 4.2 renders.
+`data/renderer/out/pilot-full-preview.mp4` was checked with FFprobe: H.264 (High)
+1080 × 1920, 30/1 fps, 2194 frames (decoded count confirmed), 73.133 s video; AAC
+48 kHz stereo audio of 73.152 s, covering the full 73.125 s narration, with levels
+matching the source. No paid request was made, and no script, narration, storyboard
+or caption was regenerated. Review and approval of the video, music, audio
+mastering, publishing, the dashboard and autonomous composition remain future work.
+The preview is not authorized for publication.

@@ -30,7 +30,8 @@ describe("component registry", () => {
       }
     }
     expect(isImplemented("path_tracing")).toBe(true);
-    expect(isImplemented("motion_graph")).toBe(false);
+    expect(isImplemented("motion_graph")).toBe(true);
+    expect(COMPONENT_TYPES.every((type) => isImplemented(type))).toBe(true);
     expect(isImplemented("not_a_component")).toBe(false);
   });
 });
@@ -78,11 +79,15 @@ describe("composition bindings", () => {
     }
   });
 
-  it("refuses components that are only planned, even if the sequence matches", () => {
+  it("refuses components that are not supported, even if the sequence matches", () => {
     const planned = structuredClone(scene);
     planned.beats[0]!.component = "motion_graph";
-    const result = checkBinding({ ...binding, components: ["motion_graph", "flow_diagram"] }, planned, script);
+    const result = checkBinding({ ...binding, components: ["motion_graph", "flow_diagram"] }, planned, script,
+      (component) => component !== "motion_graph");
     expect(result).toEqual({ ok: false, reason: "components not implemented: motion_graph" });
+    const unknown = structuredClone(scene);
+    unknown.beats[0]!.component = "hologram";
+    expect(checkBinding(binding, unknown, script).ok).toBe(false);
   });
 
   it("resolves to a placeholder with reasons when nothing matches", () => {

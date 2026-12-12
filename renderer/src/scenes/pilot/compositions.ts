@@ -10,6 +10,9 @@ import type { SceneBinding } from "../../storyboard/resolve";
 import { Scene01Opening } from "./Scene01Opening";
 import { Scene02Slicing } from "./Scene02Slicing";
 import { Scene03Toolpath } from "./Scene03Toolpath";
+import { Scene04Coordinates } from "./Scene04Coordinates";
+import { Scene05Firmware } from "./Scene05Firmware";
+import { Scene06Motion } from "./Scene06Motion";
 
 export const PILOT_SCRIPT_ID = "004ab1a8-1c9e-46ab-8d46-cc160d9e4d85";
 
@@ -36,5 +39,29 @@ export const PILOT_COMPOSITIONS: readonly SceneComposition[] = [
       components: ["animated_text", "coordinate_grid", "path_tracing", "path_tracing"], minBeatFrames: [80, 92, 60, 54],
     },
     Component: Scene03Toolpath,
+  },
+  {
+    binding: {
+      scriptId: PILOT_SCRIPT_ID, sceneId: "scene-04",
+      components: ["code_snippet", "coordinate_grid", "code_snippet", "coordinate_grid", "coordinate_grid", "coordinate_grid"],
+      minBeatFrames: [72, 64, 62, 76, 44, 50],
+    },
+    Component: Scene04Coordinates,
+  },
+  {
+    binding: {
+      scriptId: PILOT_SCRIPT_ID, sceneId: "scene-05",
+      components: ["flow_diagram", "flow_diagram", "moving_object", "motion_graph", "motion_graph", "motion_graph"],
+      minBeatFrames: [80, 72, 78, 52, 68, 64],
+    },
+    Component: Scene05Firmware,
+  },
+  {
+    binding: {
+      scriptId: PILOT_SCRIPT_ID, sceneId: "scene-06",
+      components: ["flow_diagram", "technical_diagram", "labeled_mechanical_illustration", "flow_diagram", "flow_diagram"],
+      minBeatFrames: [110, 88, 62, 96, 38],
+    },
+    Component: Scene06Motion,
   },
 ];

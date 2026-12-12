@@ -7,8 +7,9 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 4.2, the reusable graphics library, the component
-  registry and animated Scenes 02–03 (docs/RENDERER.md). This builds on the Phase 4.1
+- The current scope is Phase 4.3: the complete component library and animated
+  Scenes 04–06, making the full pilot a review preview (docs/RENDERER.md). It builds
+  on Phase 4.2's reusable graphics library, component registry and Scenes 02–03. This builds on the Phase 4.1
   renderer foundation: verified asset preparation, a validated manifest, an animated
   Scene 01, word-timed captions, and labeled placeholders for the other scenes. Keep
   primitives generic and pilot geometry in scenes/pilot/. A composition renders only
@@ -16,7 +17,8 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–4.1 and stop after Phase 4.2 unless explicitly authorized. The
+  Preserve Phases 1–4.2 and stop after Phase 4.3 unless explicitly authorized. The
+  full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local
   Whisper supplies timing only, offline after the separate download, and estimated

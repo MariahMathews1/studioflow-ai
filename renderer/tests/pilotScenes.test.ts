@@ -99,12 +99,16 @@ describe.skipIf(!existsSync(prepared))("prepared pilot manifest: scenes 02–03"
     };
     expect(frames("scene-02")).toEqual([98, 249, 337, 419]);
     expect(frames("scene-03")).toEqual([419, 510, 611, 682, 740]);
+    expect(frames("scene-04")).toEqual([740, 843, 912, 980, 1106, 1175, 1251]);
+    expect(frames("scene-05")).toEqual([1251, 1332, 1441, 1522, 1576, 1671, 1746]);
+    expect(frames("scene-06")).toEqual([1746, 1878, 1970, 2036, 2154, 2194]);
+    expect(manifest.scenes.at(-1)!.end_frame).toBe(manifest.video.duration_in_frames);
     expect(manifest.identity.script_id).toBe(PILOT_SCRIPT_ID);
   });
 
-  it("composes scenes 01–03 and leaves 04–06 as labeled placeholders", () => {
+  it("composes every pilot scene (no placeholders remain)", () => {
     const resolved = manifest.scenes.map((scene) =>
       resolveComposition(PILOT_COMPOSITIONS, scene, manifest.identity.script_id).composition !== null);
-    expect(resolved).toEqual([true, true, true, false, false, false]);
+    expect(resolved).toEqual([true, true, true, true, true, true]);
   });
 });

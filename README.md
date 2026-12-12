@@ -370,8 +370,10 @@ into ignored `renderer/public/prepared/current/`. Then, in `renderer/` with Node
 run `npm ci`, `npm run studio`, `npm run typecheck`, `npm test` and
 `npm run render:scene01`. Phase 4.2 adds a reusable graphics library, a storyboard
 component registry and animated Scenes 02–03. `npm run render:scenes01-03` renders
-frames 0–739 to `data/renderer/out/pilot-scenes-01-03-preview.mp4`. Scenes 04–06
-remain labeled preview placeholders.
+frames 0–739 to `data/renderer/out/pilot-scenes-01-03-preview.mp4`. Phase 4.3 completes
+the component library and Scenes 04–06. `npm run render:pilot-preview` renders the
+complete 2194-frame pilot to `data/renderer/out/pilot-full-preview.mp4`, a review
+preview that is not authorized for publication.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

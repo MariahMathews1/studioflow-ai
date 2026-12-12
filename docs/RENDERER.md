@@ -1,11 +1,11 @@
-# Remotion renderer (Phases 4.1–4.2)
+# Remotion renderer (Phases 4.1–4.3)
 
 Phase 4.1 added an independent Remotion project in `renderer/` that previews the
-pilot timeline in Remotion Studio. Phase 4.2 adds a reusable graphics library and a
-storyboard component registry, and replaces the Scene 02 and Scene 03 placeholders
-with animated scenes. Scenes 01–03 are now animated, scenes 04–06 remain labeled
-placeholders, and narration audio and synchronized captions run throughout. This is
-a development preview. Nothing here is reviewed, approved or authorized for
+pilot timeline in Remotion Studio. Phase 4.2 added a reusable graphics library, a
+storyboard component registry and animated Scenes 02–03. Phase 4.3 implements the
+last three component types and Scenes 04–06. The complete 73-second pilot is now
+animated, with no placeholders, and narration audio and synchronized captions run
+throughout. This is a review preview. Nothing here is reviewed, approved or authorized for
 publication.
 
 ## Installation
@@ -77,7 +77,7 @@ unchanged.
 | `npm run render:scene01` | Scene 01 preview, frames 0–97 inclusive, to `../data/renderer/out/pilot-scene-01-preview.mp4` |
 | `npm run still:scene01` | Frame 60 still to `../data/renderer/out/pilot-scene-01-frame-060.png` |
 | `npm run render:scenes01-03` | Scenes 01–03 preview, frames 0–739 inclusive, to `../data/renderer/out/pilot-scenes-01-03-preview.mp4` |
-| `npm run render:pilot-preview` | Full preview (mostly placeholders) to `../data/renderer/out/pilot-full-preview.mp4` |
+| `npm run render:pilot-preview` | Complete 2194-frame pilot (all six scenes) to `../data/renderer/out/pilot-full-preview.mp4` |
 
 Any single frame can be rendered as a still, for example
 `npx remotion still src/index.ts Pilot ../data/renderer/out/stills/f600.png --frame=600`.
@@ -102,12 +102,14 @@ renderer/src/Root.tsx ── calculateMetadata: fetch + zod validate ◄──�
         └── Pilot.tsx: <Audio>, global <Backdrop>, one <Sequence> per storyboard scene,
             │            <Captions>, guides
             ├── storyboard/resolve.ts: bound composition, or placeholder with reasons
-            ├── scenes/pilot/  Scene01Opening, Scene02Slicing, Scene03Toolpath
+            ├── scenes/pilot/  Scene01Opening, Scene02Slicing, Scene03Toolpath,
+            │                  Scene04Coordinates, Scene05Firmware, Scene06Motion
             │                  + scene0NConfig.ts geometry + compositions.ts bindings
-            ├── scenes/PlaceholderScene.tsx (labeled preview for scenes 04–06)
+            ├── scenes/PlaceholderScene.tsx (fallback for any unbound/incompatible scene)
             └── components/Captions.tsx, SafeAreaGuides.tsx
 
-src/motion/      pure frame-based easing, progress, stagger, path and isometric geometry
+src/motion/      pure frame-based easing, progress, stagger, path/isometric geometry,
+                 illustrative motion profiles (curves.ts)
 src/graphics/    reusable SVG/HTML primitives (no pilot content)
 src/storyboard/  component vocabulary + support status, registry, beat timing, bindings
 ```
@@ -120,7 +122,9 @@ The layers are kept separate on purpose:
    `envelope`, `wave` and easings; polyline length, walking and partial tracing,
    per-side route positions, isometric ellipse and slab paths, and a seeded
    pseudo-random generator. Every value is a function of the frame. There is no
-   `Math.random` and no time-based state.
+   `Math.random` and no time-based state. `curves.ts` (Phase 4.3) provides a
+   trapezoidal speed profile whose `slope` is the exact derivative of `speed` and
+   whose `position` is its exact normalized integral.
 2. **Reusable primitives** (`src/graphics/`), configured entirely by props (geometry,
    labels, colours, progress values):
 
@@ -139,19 +143,28 @@ The layers are kept separate on purpose:
    | `TechLabel` | Callout pill (neutral, cyan, amber, dashed "illustrative") |
    | `FilamentPrinter` | Generic simplified filament printer line art |
    | `GlowFilters`, `Canvas` | Namespaced glow filters; the 1080 × 1920 SVG layer |
+   | `CodeSnippet` (4.3) | Code-like token lines: typewriter reveal, caret, keyed highlight chips, dimming focus; symbolic only |
+   | `MotionGraph` (4.3) | Word-labelled axes, a curve drawn by time, and overlays read from the same curve: value as height, rise/run slope triangles, a tracing point |
+   | `MechanicalIllustration` (4.3) | Generic outline (unit-space polylines) drawn on, with a moving part tracing a path and optional leader labels |
+   | `Motor` (4.3) | Generic original motor icon with a stepping, rotating shaft and a lit face tick |
+   | `TimingTicks` (4.3) | Row of abstract, evenly spaced ticks that light in order (no numeric meaning) |
+
+   `TechLabel` also gained a purple `source` tone for attributions such as
+   "Klipper example" and "Marlin example".
 
 3. **Component registry** (`src/storyboard/components.ts`, `registry.ts`). This
    mirrors the storyboard's ten `ComponentType` values; a test checks the list
-   against `contracts.py`. Seven types are `implemented`, meaning reusable primitives
-   exist: `animated_text`, `coordinate_grid`, `moving_object`, `path_tracing`,
-   `layer_stack`, `technical_diagram` and `flow_diagram`. `code_snippet`,
-   `motion_graph` and `labeled_mechanical_illustration` stay `planned`. The registry
-   maps each implemented type to its React primitives and is type-checked against
-   those statuses. "Implemented" does not mean any storyboard renders automatically.
-   The storyboard carries no geometry, so each scene still needs a composition.
+   against `contracts.py`. Since Phase 4.3 all ten types are `implemented`, meaning
+   reusable primitives exist for each. The registry maps each type to its React
+   primitives and is type-checked against those statuses. "Implemented" does not
+   mean any storyboard renders automatically. The storyboard carries no geometry,
+   coordinates, curves or scientific examples, so every scene still needs a
+   composition, and a scene without a matching one renders as the labeled
+   placeholder.
 4. **Pilot compositions** (`src/scenes/pilot/`) contain all pilot-specific content:
    the model profile, poses, grid and corners live in `scene02Config.ts` and
-   `scene03Config.ts`. Each composition reads beat windows from the manifest
+   `scene03Config.ts`. The axes, reference points, move, speed profile, machine
+   outlines and chain layout live in `scene04Config.ts`–`scene06Config.ts`. Each composition reads beat windows from the manifest
    (`storyboard/beats.ts`) instead of hardcoding frames. Each is bound in
    `compositions.ts` to the pilot script ID, its scene ID, the exact beat component
    sequence and minimum beat lengths. `resolve.ts` renders a composition only when
@@ -209,6 +222,62 @@ The layers are kept separate on purpose:
   Off-white Inter 700, cyan active word, at most two lines, in the caption area
   x=72 y=1320 w=936 h=260.
 
+### Scenes 04–06 (Phase 4.3)
+
+- **Scene 04, frames 740–1250 (beats 740–842, 843–911, 912–979, 980–1105, 1106–1174, 1175–1250):**
+  - Beat 1: under a purple "Klipper example" tag, the symbolic template
+    `G1 [X] [Y] [Z] [E] [F]` is typed into a code panel (taken verbatim from the
+    storyboard; no values).
+  - Beat 2: the panel moves up. X, Y and Z light in the template in turn
+    (cyan/purple/amber, matching the axis gizmo used since Scene 02). Each lights
+    its axis in a compact three-axis diagram, where an illustrative point shows its
+    component along that axis.
+  - Beat 3: the axes give way to two mapping cards: "E → extrusion position", with a
+    bead extruding from a small nozzle, and "F → speed", with a gauge needle sweeping.
+  - Beat 4: "Coordinate mode". Two matching one-dimensional diagrams draw on, each
+    with the same fixed origin (purple diamond), current position (amber nozzle)
+    and target (cyan crosshair). No numbers are shown.
+  - Beat 5: "Absolute · Origin → target". A dimension-style reference arrow, with a
+    start bar and drop lines, spans origin to target while the origin pulses.
+  - Beat 6: "Relative · Current → target", the same arrow treatment from the current
+    position. The current marker never moves in either diagram, so the arrows read as
+    reference measurements rather than travel paths.
+- **Scene 05, frames 1251–1745 (beats 1251–1331, 1332–1440, 1441–1521, 1522–1575, 1576–1670, 1671–1745):**
+  - Beat 1: the scene slides up. An abstract instruction card slides into a
+    chip-like "Firmware" block, which lights, and its outgoing arrow carries a pulse.
+  - Beat 2: a "Marlin example" tag stays visible from here to the end of the scene.
+    A move queue builds, a new card drops in from the firmware, and the front move
+    is highlighted amber for execution.
+  - Beat 3: on an illustrative X-Y grid, the marker moves in a straight line to a
+    target that differs in X and Y distance. X (cyan) and Y (purple) projection
+    bars advance by the same fraction every frame and reach their target ticks
+    together ("Axes arrive together"). Distance follows the same speed profile
+    graphed next.
+  - Beat 4: a speed-vs-time graph, labelled "Illustrative curve" with word-only axes
+    ("Speed", "Time"), draws the trapezoid profile.
+  - Beat 5: speed is shown as height (a cyan bar on the constant-speed section);
+    then acceleration as slope (an amber rise/run triangle on the rising section).
+    The legend alternates emphasis.
+  - Beat 6: "Acceleration · Change in speed". A point climbs the rising section while
+    three equal time steps show three equal rises in speed.
+- **Scene 06, frames 1746–2193 (beats 1746–1877, 1878–1969, 1970–2035, 2036–2153, 2154–2193):**
+  - Beat 1: under a "Klipper example" tag, "Coordinates" (mini X/Y/Z axes) and
+    "Hardware details" (the Scene 02 printer, small) feed a "Klipper" calculation
+    block with a turning gear.
+  - Beat 2: two outputs appear. "Stepper positions" is a marker advancing in
+    discrete steps along a ticked track. "Step timing" is a row of abstract ticks
+    lighting in order; a generic motor turns one step per tick.
+  - Beat 3: "Different machines". Two deliberately generic outlines (a box frame and
+    a tapered tower) trace a raster and a spiral respectively.
+  - Beat 4: a vertical chain builds with reused artwork. "Model" (the spinning vase
+    wireframe), "Layers" (the layer stack) and "Commands" (instruction marks) appear
+    in turn, with a dashed slot reserved for the last stage.
+  - Beat 5: "Motor motion" (the motor) completes the chain. A single pulse travels
+    Model → Layers → Commands → Motor motion, the motor spins up, and the whole
+    chain stays lit on the final frame.
+- Transitions follow the storyboard: a cut into Scene 04, Scene 04 sliding up into
+  Scene 05, and a crossfade into Scene 06.
+
 ## Licenses
 
 - **Remotion** is source-available under the Remotion License, not OSI open source.
@@ -219,9 +288,10 @@ The layers are kept separate on purpose:
 - **Inter** (`@fontsource/inter` 5.3.1, Latin subset, weights 400/600/700) is under
   the SIL Open Font License 1.1. The license text and provenance are vendored in
   `renderer/public/fonts/`.
-- All scene graphics (Scenes 01–03 and every primitive) are original, code-generated
-  SVG. No third-party media, icons or stock images are used, and no new dependencies
-  were added in Phase 4.2.
+- All scene graphics (Scenes 01–06 and every primitive) are original, code-generated
+  SVG and HTML. No third-party media, icons or stock images are used, and no new
+  dependencies were added in Phases 4.2–4.3. "Klipper" and "Marlin" appear only as
+  the storyboard's textual attributions; no logos or project artwork are used.
 
 ## Git exclusions
 
@@ -232,11 +302,9 @@ small vendored font files are committed.
 
 ## Current limitations
 
-- Scenes 01–03 are animated. Scenes 04–06 are clearly labeled placeholders
-  ("PREVIEW PLACEHOLDER · NOT FINAL ARTWORK") built from storyboard metadata. They
-  report whether primitives exist and why no composition applies.
-  `code_snippet`, `motion_graph` and `labeled_mechanical_illustration` are not
-  implemented yet.
+- All six pilot scenes are animated. The placeholder remains the fallback for any
+  scene whose composition does not match (different script, reordered or retimed
+  beats, unknown components); it states the reason.
 - Compositions are hand-built for the pilot script. A new storyboard needs its own
   composition and geometry; only the primitives and the binding mechanism are
   generic. The Python `ComponentSpec.renderer_status` values stay `planned`, so the
@@ -248,9 +316,13 @@ small vendored font files are committed.
 - Captions and storyboard are `unreviewed`. Narration is synthetic AI audio that
   needs disclosure review. Nothing is authorized for publication, and no publishing
   path exists.
-- Scene changes are short fades through the shared backdrop, with continuity
-  carried by matching positions (Scene 02's marks continue into Scene 03). There is
-  no true crossfade or morph transition, sound design or background music.
+- Transitions are simple: fades, Scene 04's slide-up handoff and a crossfade
+  through the shared backdrop, with continuity carried by matching positions and
+  reused artwork. There is no true morph transition, sound design, background music
+  or final audio mastering.
+- Graph curves, the coordinated move, machine paths, step and tick counts are
+  illustrative. They carry no units or values and are not measured printer
+  behaviour.
 - One prepared production at a time (`prepared/current`). Re-run preparation to switch
   productions.
 - Rendering requires the one-time Chrome Headless Shell download.

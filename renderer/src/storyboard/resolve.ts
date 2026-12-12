@@ -18,7 +18,9 @@ export type SceneBinding = {
 
 export type BindingCheck = { readonly ok: true } | { readonly ok: false; readonly reason: string };
 
-export function checkBinding(binding: SceneBinding, scene: Scene, scriptId: string): BindingCheck {
+export function checkBinding(
+  binding: SceneBinding, scene: Scene, scriptId: string, supported: (component: string) => boolean = isImplemented,
+): BindingCheck {
   if (binding.scriptId !== scriptId) return { ok: false, reason: "composition belongs to a different script" };
   if (binding.sceneId !== scene.scene_id) return { ok: false, reason: "composition belongs to a different scene" };
   if (binding.components.length !== binding.minBeatFrames.length) {
@@ -28,7 +30,7 @@ export function checkBinding(binding: SceneBinding, scene: Scene, scriptId: stri
   if (actual.length !== binding.components.length || actual.some((c, i) => c !== binding.components[i])) {
     return { ok: false, reason: `beat components [${actual.join(", ")}] differ from the composition` };
   }
-  const missing = binding.components.filter((c) => !isImplemented(c));
+  const missing = binding.components.filter((c) => !supported(c));
   if (missing.length) return { ok: false, reason: `components not implemented: ${missing.join(", ")}` };
   const short = scene.beats.findIndex((beat, i) => beat.end_frame - beat.start_frame < binding.minBeatFrames[i]!);
   if (short >= 0) return { ok: false, reason: `${scene.beats[short]!.beat_id} is too short for the composition` };

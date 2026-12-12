@@ -33,13 +33,19 @@ export const COMPONENT_SUPPORT = {
   path_tracing: { status: "implemented", primitives: ["TracedPath", "MovingMarker"], requiredConfig: ["points", "timing"] },
   layer_stack: { status: "implemented", primitives: ["LayerStack", "InstructionMarks"], requiredConfig: ["profile", "layer count"] },
   technical_diagram: {
-    status: "implemented", primitives: ["IllustrationPanel", "TechLabel", "FilamentPrinter", "IsoSlab"],
+    status: "implemented",
+    primitives: ["IllustrationPanel", "TechLabel", "FilamentPrinter", "IsoSlab", "Motor", "TimingTicks"],
     requiredConfig: ["parts geometry", "labels"],
   },
   flow_diagram: { status: "implemented", primitives: ["DiagramNode", "Arrow"], requiredConfig: ["stage positions", "connections"] },
-  code_snippet: { status: "planned", primitives: [], requiredConfig: [] },
-  motion_graph: { status: "planned", primitives: [], requiredConfig: [] },
-  labeled_mechanical_illustration: { status: "planned", primitives: [], requiredConfig: [] },
+  code_snippet: { status: "implemented", primitives: ["CodeSnippet"], requiredConfig: ["tokens", "highlight mapping"] },
+  motion_graph: {
+    status: "implemented", primitives: ["MotionGraph"], requiredConfig: ["plot box", "curve function", "overlay timing"],
+  },
+  labeled_mechanical_illustration: {
+    status: "implemented", primitives: ["MechanicalIllustration", "Motor"],
+    requiredConfig: ["outline geometry", "movement path", "labels"],
+  },
 } as const satisfies Record<ComponentType, ComponentSupport>;
 
 export type ImplementedComponentType = {

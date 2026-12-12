@@ -9,8 +9,8 @@ read [PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md),
 Consult [DECISIONS.md](docs/DECISIONS.md) for architectural rationale and
 [CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md) for editorial work.
 
-The current scope is Phase 4.2, the graphics library and animated Scenes 02–03, on
-top of the Phase 4.1 Remotion renderer foundation; read [RENDERER.md](docs/RENDERER.md), Phase 3.3 [CAPTIONS.md](docs/CAPTIONS.md), the
+The current scope is Phase 4.3, the complete component library and the fully animated
+pilot preview, on top of Phases 4.1–4.2 (renderer foundation, graphics library); read [RENDERER.md](docs/RENDERER.md), Phase 3.3 [CAPTIONS.md](docs/CAPTIONS.md), the
 Phase 3.2 [STORYBOARD_AGENT.md](docs/STORYBOARD_AGENT.md), and Phase 3.1 local
 narration in [NARRATION.md](docs/NARRATION.md).
 Phase 2.9 real source preparation and production command remain in force;

@@ -8,7 +8,7 @@ export type TechLabelProps = {
   anchor?: "center" | "left" | "right";
   /** 0..1 entrance (fade + rise). */
   appear: number;
-  tone?: "neutral" | "cyan" | "amber" | "illustrative";
+  tone?: "neutral" | "cyan" | "amber" | "illustrative" | "source";
   size?: number;
   maxWidth?: number;
 };
@@ -18,6 +18,8 @@ const TONES = {
   cyan: { border: colors.cyan, text: colors.text, style: "solid" },
   amber: { border: colors.amber, text: colors.text, style: "solid" },
   illustrative: { border: colors.amber, text: colors.amber, style: "dashed" },
+  /** Attribution of an example to a named project (e.g. "Klipper example"). */
+  source: { border: colors.purple, text: colors.purple, style: "solid" },
 } as const;
 
 /** Technical callout pill (HTML, positioned in composition pixels). */

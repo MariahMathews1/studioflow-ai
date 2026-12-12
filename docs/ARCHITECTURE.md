@@ -202,8 +202,9 @@ role. Operational failures stop execution and preserve the successful prefix.
   at runtime. It composes the 1080 × 1920, 30 FPS pilot with word-timed captions.
   Phase 4.2 adds frame-based motion utilities, reusable graphics primitives and a
   typed registry from storyboard component types to those primitives. Hand-built
-  pilot compositions (Scenes 01–03) render only through bindings that match the
-  script and beat components; other scenes stay labeled placeholders. See
+  pilot compositions (all six scenes since Phase 4.3, when the last three component
+  types were added) render only through bindings that match the script and beat
+  components. Anything else renders as a labeled placeholder. See
   [RENDERER.md](RENDERER.md).
 - **FFmpeg / FFprobe:** future media conversion, inspection, and output validation.
   Their installed versions are checked. FFprobe measures narration audio (Phase 3.1);
