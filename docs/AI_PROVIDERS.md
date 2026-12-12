@@ -8,6 +8,8 @@ Phase 2.4 also injects the same interface into
 [ScriptwritingAgent](SCRIPTWRITING_AGENT.md), including an offline sequential demo.
 Phase 2.5's [FactCheckingAgent](FACT_CHECKING_AGENT.md) uses the same one-call
 interface and parser with ScriptFactCheckReport schema information.
+Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) accepts a provider per
+worker, allowing independent choices while retaining the same interfaces.
 No live client, credentials, paid calls, web research, retries, cost ledger, or
 general-purpose orchestration is implemented.
 
@@ -157,6 +159,13 @@ usage/provenance remain in the retained ResearchResult.
 FactCheckingResult follows the same distinction and includes all upstream
 simulation in its combined artifact flag. A non-simulated reviewer cannot erase
 synthetic/mock origins, and supported verdicts do not authorize publication.
+
+ContentWorkflow observes only validated response metadata before agent parsing.
+This preserves usage from a response even if its JSON/grounding later fails.
+Failures before a valid response expose no provider/model/counts through the
+interface, so those remain unknown. Workflow summaries aggregate each executed
+stage once, keep known actual/simulated counts separate, and exclude skipped work.
+Observers do not retain raw prompts or response content or change provider behavior.
 
 Future accounting can combine actual input/output counts with verified rates for
 the provider and model, which may price input and output differently. Simulated

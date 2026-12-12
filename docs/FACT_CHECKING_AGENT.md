@@ -211,3 +211,9 @@ coverage, outcomes, and provenance. All content and verdicts are explicitly
 fictional and unsuitable for publication. No network, credentials, paid calls,
 database, media work, approval workflow, or general orchestration is involved.
 The earlier demo commands continue to work unchanged.
+
+Phase 2.6 adds [ContentWorkflow](WORKFLOW_ORCHESTRATION.md), mapping this worker's
+outcomes into awaiting_human_review, revision_required, or review_incomplete.
+Provider/input failures instead end the workflow as failed with prior artifacts
+preserved. Every finding/correction remains in the original result. Completion
+does not clear duration warnings or grant human approval/publication authorization.

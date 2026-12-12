@@ -177,6 +177,8 @@ generate_demo_research() for the direct sequential demonstration. Run
 framework. Phase 2.5 adds evidence-limited FactCheckingAgent, reviewing both the
 research and resulting narration; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
 It cannot supply independent verification or replace human editorial review.
+Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) now coordinates the workers
+through one entry point and preserves research even if a later stage fails.
 
 A separately authorized live adapter would implement AIProvider, report real
 usage, and translate or explicitly reject unsupported schema/settings. Source

@@ -6,8 +6,8 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.5 complete.** Typed contracts, offline
-providers, research/scriptwriting/fact-checking workers, and handoff demos exist.
+**Current status: Phases 1 and 2.1–2.6 complete.** Typed contracts, offline
+providers, three specialized workers, and an in-memory ContentWorkflow exist.
 No live AI integrations, video rendering, database, dashboard, publishing, or
 spending enforcement is implemented. The first future pilot is
 **“How does a 3D printer know where to move?”**
@@ -80,6 +80,8 @@ Phase 2.4 adds scriptwriting, research handoffs, claim/revision validation, narr
 estimates, and preservation of upstream provenance through downstream generation.
 Phase 2.5 adds evidence-limited factual review, narration findings for uncited
 assertions, explicit coverage, deterministic outcomes, and a three-worker demo.
+Phase 2.6 adds deterministic orchestration, safe partial failures, stage/events,
+monotonic timing, and separate actual/simulated/unknown usage aggregation.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -113,6 +115,19 @@ coverage, and editorial outcome. All content and review verdicts are synthetic.
 Even a complete review with no blockers is unsuitable for real publication; it is
 not independent verification or human approval. See
 [FACT_CHECKING_AGENT.md](docs/FACT_CHECKING_AGENT.md).
+
+Run the orchestrated workflow demonstration:
+
+```sh
+.venv/bin/python -m scripts.demo_workflow
+.venv/bin/python -m scripts.demo_workflow --json
+```
+
+It uses ContentWorkflow with separate mock providers and shows awaiting human
+review, revision required, incomplete review, and scriptwriting failure preserving
+research. --json includes complete artifacts, execution records, events, usage,
+and provenance. All examples are synthetic and unpublishable. See
+[WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md).
 
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
@@ -148,11 +163,13 @@ studioflow-ai/
 │   ├── __init__.py             Application package
 │   ├── models.py               Editorial contracts, including narration review
 │   ├── agents/                 Three workers, requests/results, and prompts
+│   ├── workflows/              In-memory orchestration, states, events, usage
 │   └── providers/              Generation contracts, protocol, mock, errors, parsing
 ├── scripts/
 │   ├── demo_research.py        Offline synthetic research demonstration
 │   ├── demo_scriptwriting.py   Sequential research-to-script demonstration
 │   ├── demo_factchecking.py    Complete and revision-required three-worker demos
+│   ├── demo_workflow.py        Four orchestrated scenarios; summaries or JSON
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
 │   ├── test_foundation.py      Phase 1 smoke and verifier tests
@@ -161,6 +178,7 @@ studioflow-ai/
 │   ├── test_research_agent.py  Research inputs, grounding, safety, and offline demo
 │   ├── test_scriptwriting_agent.py  Scriptwriting, handoff, timing, and provenance
 │   ├── test_factchecking_agent.py   Evidence review, coverage, policy, and offline demo
+│   ├── test_workflow.py            Orchestration, partial failures, events, and usage
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -177,6 +195,7 @@ studioflow-ai/
     ├── RESEARCH_AGENT.md       Supplied-evidence worker and offline demonstration
     ├── SCRIPTWRITING_AGENT.md  Scriptwriting, handoffs, and narration timing
     ├── FACT_CHECKING_AGENT.md  Claim/narration review, coverage, and outcomes
+    ├── WORKFLOW_ORCHESTRATION.md  Workflow state, failure handling, events, and usage
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -213,6 +232,11 @@ the third worker. It separates research support from narration fidelity and chec
 declared coverage against the exact script revision. The combined result, not the
 inner research report status alone, determines whether revision or more review
 is needed. No retrieval integration, live provider, or approval workflow exists.
+
+For Phase 2.6, [WORKFLOW_ORCHESTRATION.md](docs/WORKFLOW_ORCHESTRATION.md) explains
+the single pipeline entry point. Results retain completed work after a failure
+and expose the next action. A complete nonblocking review ends at awaiting human
+review; duration warnings and publication authorization remain separate concerns.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

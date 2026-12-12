@@ -90,8 +90,9 @@ virtual environment, prerequisite verification, and smoke tests. Development is
 on an Apple Silicon MacBook Air M2; avoid assuming a CUDA GPU or always-on server.
 Prefer serial local work and measure resource usage before adding concurrency.
 
-Phases 2.1–2.5 implement Pydantic contracts, offline providers, three specialized
-workers, and sequential synthetic demonstrations with coverage/outcome checks.
+Phases 2.1–2.6 implement typed contracts, offline providers, three specialized
+workers, and deterministic in-memory orchestration with partial results, events,
+usage provenance, and synthetic demonstrations.
 Factual review is limited to supplied evidence and demonstrated with canned
 verdicts. No real pilot content has been independently verified or approved.
 Future phases may add SQLite

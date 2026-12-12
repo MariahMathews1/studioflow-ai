@@ -25,8 +25,12 @@ and narration timing. A direct sequential demo connects both workers; see
 with distinct source-support and narration review, explicit coverage, and a
 deterministic editorial outcome. It consumes both actual upstream artifacts in
 the three-worker demo; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
-There is no general workflow engine, persistent database, live AI client, renderer,
-dashboard, independent verification, or approval workflow yet.
+Phase 2.6 adds ContentWorkflow in `studioflow_ai/workflows/`, using conventional
+Python to coordinate the three workers with injected providers. It returns typed
+state/stage/event records, safe partial failures, timing, and usage provenance;
+see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md). There is no external
+workflow framework, persistent database, live AI client, renderer, dashboard,
+independent verification, or approval execution yet.
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -95,6 +99,9 @@ The fact checker consumes both complete upstream envelopes, rejects research
 snapshot drift, and reviews every segment, including uncited narration. The new
 report wrapper composes the unchanged claim-report semantics with narration reviews.
 Software checks IDs/coverage and derives outcomes; AI supplies evidence judgments.
+ContentWorkflow now controls the fixed research -> scriptwriting -> fact-checking
+sequence. It is deterministic application code, not the planned AI workflow-manager
+role. Operational failures stop execution and preserve the successful prefix.
 
 ## Components and boundaries
 
@@ -138,6 +145,14 @@ Software checks IDs/coverage and derives outcomes; AI supplies evidence judgment
   Missing coverage is explicit; all known blockers require revision. Complete
   nonblocking review means ready for human review, never approval or certainty.
   Inputs are unchanged and simulation/synthetic provenance survives the full chain.
+- **In-memory workflow (implemented in Phase 2.6):** ContentWorkflow constructs
+  existing typed requests, passes actual worker outputs forward, and checks explicit
+  state transitions. It retains one latest composed artifact tree and references
+  available upstream results without extra top-level copies. Stage records/events
+  can later support persistence and a dashboard; no resume or storage exists yet.
+  Provider observers preserve response metadata/usage before later content checks
+  can fail, without retaining raw responses or prompts. Known actual/simulated
+  token subtotals remain separate and unknown usage stays explicit.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.
@@ -167,7 +182,10 @@ The deterministic application will permit only explicit state transitions. A
 possible lifecycle is `draft -> researched -> scripted -> fact_checked ->
 storyboarded -> media_ready -> rendered -> awaiting_review -> approved`. Rejection
 or revision returns work to the relevant step. The exact state model will be
-implemented and tested in Phase 5.
+implemented and tested in Phase 5 for persistent production work. Phase 2.6 already
+implements the smaller in-memory research/script/review lifecycle with failed,
+revision_required, review_incomplete, and awaiting_human_review terminal states.
+These states grant no approval or permission to publish.
 
 Approval must identify the reviewed final artifact and its version or checksum.
 Any change to script, narration, captions, or video invalidates the old approval.

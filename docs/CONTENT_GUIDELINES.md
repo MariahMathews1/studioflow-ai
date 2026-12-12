@@ -117,3 +117,8 @@ transitions can omit references. Human review must check semantic fidelity.
 
 The future release checklist is complete only when every applicable item is
 reviewed, remaining uncertainty is resolved, and the human approves publication.
+
+Phase 2.6 workflow terminal statuses are execution/editorial signals only.
+awaiting_human_review does not clear duration discrepancies, rights, visual/audio
+quality, disclosures, or final-video review. Workflow completion never marks
+human approval or publishing authorization; preserve all synthetic/simulation labels.

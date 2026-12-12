@@ -215,3 +215,8 @@ approve publication, or mutate the original unreviewed labels. Run
 `.venv/bin/python -m scripts.demo_factchecking` for the three-worker handoff.
 No live provider, approval policy, general orchestration, database, TTS, rendering,
 dashboard, publishing, or paid generation is implemented.
+
+Phase 2.6's [ContentWorkflow](WORKFLOW_ORCHESTRATION.md) provides fixed in-memory
+coordination and retains this result on downstream failures. Existing duration
+warnings remain separate from factual outcomes and approval. No automatic rewrite
+or revision loop is added.

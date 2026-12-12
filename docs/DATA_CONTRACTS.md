@@ -12,6 +12,8 @@ Phase 2.4 adds ScriptwritingRequest/ScriptwritingResult around unchanged VideoSc
 and ScriptSegment contracts; see [SCRIPTWRITING_AGENT.md](SCRIPTWRITING_AGENT.md).
 Phase 2.5 adds a composed ScriptFactCheckReport and narration review models, plus
 FactCheckingRequest/Result; see [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
+Phase 2.6 adds separate workflow contracts in workflows/contracts.py without
+changing the editorial models; see [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md).
 
 ## Why Pydantic?
 
@@ -231,3 +233,20 @@ to an exact script revision; the full result preserves both upstream artifacts.
 All legacy JSON inputs still validate. FactCheckFinding's new correction is
 optional. New wrapper fields require updated readers; this does not imply older
 strict schemas can read newly extended records unchanged.
+
+## In-memory workflow contracts
+
+WorkflowRequest extends ResearchRequest with script identity/revision and editorial
+settings. WorkflowStatus represents pending/active stages and terminal editorial
+or failed outcomes. StageExecution records succeeded, failed, or skipped work;
+WorkflowEvent records ordered safe activity messages and timestamps.
+WorkflowUsageSummary keeps actual/simulated known counts separate and identifies
+unknown input/output/origin stages. No dollars are computed.
+
+WorkflowResult stores one latest_artifact using existing composed worker results.
+Its research/scriptwriting/factchecking properties expose available upstream work;
+they are not duplicated in serialized JSON. It also validates stage completion,
+artifact IDs/metadata, event ordering, terminal outcomes, usage, and provenance.
+Successful pipeline execution is separate from human approval/publication, which
+remain explicitly not_approved/not_authorized. Partial results survive failures;
+unknown usage does not become zero, and skipped stages report no execution.

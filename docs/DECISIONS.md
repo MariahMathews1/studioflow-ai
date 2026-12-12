@@ -343,3 +343,40 @@ Keep current usage provenance distinct from combined simulation, label synthetic
 or simulated review unsuitable for publication, and state supplied-evidence-only
 scope. Script revision changes require a new review; detecting dishonest reuse of
 an unchanged ID/revision needs later persistence/content-identity controls.
+
+## ADR-029 — Conventional Python coordinates one fixed workflow
+
+**Status:** Implemented in Phase 2.6.
+
+ContentWorkflow accepts one AIProvider per worker, constructs the existing agents,
+and runs research -> scriptwriting -> fact checking once. Explicit states and typed
+records make order/failures testable. No LLM manager or external framework is needed.
+Terminal results preserve one latest composed artifact and expose earlier results
+through properties, avoiding extra top-level copies. Repeated run() calls start
+new runs, not checkpoint resumes. No editorial/worker contracts are changed.
+
+## ADR-030 — Failures preserve partial work and remain distinct from findings
+
+**Status:** Implemented in Phase 2.6.
+
+Provider/agent input errors produce failed workflows, safe codes, and skipped
+downstream stages. Completed upstream artifacts and stage records survive.
+Factual outcomes map separately to awaiting_human_review, revision_required, or
+review_incomplete, with no rewrites or loops. Unexpected bugs raise a safe
+WorkflowExecutionError carrying a failed partial result; original exceptions are
+available only for deliberate local debugging and never serialized/logged.
+Fixed event messages and typed states support later monitoring without exposing
+private exception content. Human approval/publication authorization stay negative.
+
+## ADR-031 — Observe response metadata and measure elapsed time monotonically
+
+**Status:** Implemented in Phase 2.6.
+
+Wrap providers with a small metadata observer, retaining usage before agent content
+validation can fail. No raw response/prompt is stored. Pre-response failures have
+unknown usage/origin; skipped stages contribute nothing. Sum known actual and
+simulated input/output counts separately, with explicit missing components and no
+combined misleading total or dollar calculation. UTC wall time labels events;
+monotonic time measures elapsed durations. A small clock protocol enables tests.
+Persistent history, event streaming, scheduling, retries, and budget enforcement
+remain future work.

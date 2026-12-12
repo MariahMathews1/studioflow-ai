@@ -1,7 +1,7 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.5 offline fact checking.
+implementation. The current assignment stops after Phase 2.6 in-memory orchestration.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -50,6 +50,18 @@ Verdicts are synthetic; no real pilot verification or human approval is complete
 Phase 2.5 verification: all 171 tests pass (132 earlier tests plus 39 new tests),
 including offline socket/DNS blocking and warnings-as-errors checks. All six
 environment checks pass, and all three demonstration commands return valid JSON.
+
+**Phase 2.6 status: implemented.** ContentWorkflow coordinates the existing workers
+with separate injected providers and typed state, stage, event, and usage records.
+It preserves completed artifacts on failure and maps review outcomes to explicit
+next actions. The offline demonstration includes positive review, required revision,
+incomplete coverage, and a scriptwriting provider failure. Persistence, resume,
+scheduling, retries, paid calls, and human approval execution remain absent.
+
+Phase 2.6 verification: all 206 tests pass (171 earlier plus 35 workflow tests),
+including warnings-as-errors and socket/DNS blocking. All six environment checks
+pass. The three earlier demonstrations and the workflow demo return valid JSON;
+the workflow additionally provides readable summaries for all four outcomes.
 
 | Phase | Milestone | Completion criteria |
 | --- | --- | --- |
@@ -167,10 +179,25 @@ This checklist defines the gate; it does not claim that future phases are done.
 - Keep all 132 earlier tests passing; run new tests and environment checks. See
   [FACT_CHECKING_AGENT.md](FACT_CHECKING_AGENT.md).
 
+## Phase 2.6 completion criteria
+
+- Add ContentWorkflow using ordinary Python and independent provider injection.
+- Validate workflow input and pass actual typed artifacts through all three workers.
+- Enforce explicit states and record successful/failed/skipped stages plus safe events.
+- Preserve completed artifacts and distinguish operational failures from findings.
+- Record UTC timestamps/monotonic elapsed durations with a controllable test clock.
+- Preserve usage from observed responses, including validation failures; separate
+  known actual/simulated counts and make unknown usage explicit.
+- Keep provenance, duration warnings, and negative approval/authorization statuses.
+- Demonstrate all four terminal paths via `.venv/bin/python -m scripts.demo_workflow`.
+- Preserve all 171 existing tests and run the complete suite, verifier, and earlier demos.
+  See [WORKFLOW_ORCHESTRATION.md](WORKFLOW_ORCHESTRATION.md).
+
 ## Remaining Phase 2 work after separate authorization
 
 Use the contracts to develop a real source-backed research brief, script, and
 claim review for **“How does a 3D printer know where to move?”** Select any future
 provider separately, retain human review, and meet cost controls before paid
 requests. No live providers/research, independent verification, automatic revision,
-approval workflow, general orchestration, or media production is authorized by Phase 2.5.
+approval execution, external orchestration frameworks, persistence, scheduling,
+or media production is authorized by Phase 2.6.
