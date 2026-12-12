@@ -7,13 +7,14 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 2.8 persistent project workspace.
-  Preserve Phases 1–2.7 and stop after Phase 2.8
+- The current scope is Phase 2.9 real source preparation and production command.
+  Preserve Phases 1–2.8 and stop after Phase 2.9
   unless explicitly authorized. Read docs/DATA_CONTRACTS.md, docs/AI_PROVIDERS.md,
   docs/RESEARCH_AGENT.md, docs/SCRIPTWRITING_AGENT.md, and docs/FACT_CHECKING_AGENT.md
   for worker boundaries, docs/WORKFLOW_ORCHESTRATION.md for workflow rules, and
   docs/OPENAI_PROVIDER.md before changing the live adapter or spending ledger.
   Read docs/PERSISTENCE.md before changing storage, persistent execution, or exports.
+  Read docs/CONTENT_PRODUCTION.md for source-bundle provenance and production CLI rules.
 - First future pilot: “How does a 3D printer know where to move?”
 - Initial output is TikTok only: original faceless educational animation,
   AI narration, animated captions, 9:16, 1080 × 1920, 30 FPS, about 65–90 seconds.
@@ -53,8 +54,10 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Mock demos/tests remain offline. Real execution requires
   separate owner authorization, explicit live selection, known pricing, bounded
   output, and a persistent shared budget scope. Never bypass a reservation or
-  reset uncertain spending or touch existing live spending history. No web retrieval,
-  independent verification, approval execution, external orchestration frameworks, media,
+  reset uncertain spending or alter existing live spending history during development.
+  Manual verification of supplied primary documentation is authorized in Phase 2.9;
+  keep quotations separate from paraphrased notes. No automatic web research,
+  independent factual verification, approval execution, external orchestration frameworks, media,
   publishing, dashboard, retries, resume, scheduling, fallbacks, or auto-rewrites.
 - Never commit credentials, API keys, `.env`, virtual environments, local
   databases, generated video, downloaded media, or large assets. Do not print
@@ -86,7 +89,12 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Conflicting run IDs must never overwrite history. Save partial terminal results;
   storage failures must retain recoverable results and never rerun AI automatically.
   Exports are private copies under ignored data/, not an alternative authority.
-  No interrupted-process checkpoints or automatic resume in Phase 2.8.
+  No interrupted-process checkpoints or automatic resume in Phase 2.9.
+- Production commands default to dry-run, without SDK clients, key reads, database
+  writes, or reservations. Billable execution requires --provider openai --live.
+  Reject known synthetic source bundles in live production. Preserve the existing
+  $5 monthly / $0.50 workflow / three-call limits and zero retries. Pass editorial
+  preferences through existing task fields; never substitute a canned production script.
 - Keep system instructions separate from task/source JSON. Do not log raw prompts,
   responses, source content, or Pydantic error input/context records.
 - Follow editorial standards for original explanations, factual support, asset

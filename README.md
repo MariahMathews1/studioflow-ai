@@ -6,11 +6,13 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phases 1 and 2.1–2.8 complete.** Typed contracts, mock providers,
+**Current status: Phases 1 and 2.1–2.9 complete.** Typed contracts, mock providers,
 three specialized workers, ContentWorkflow, an opt-in OpenAI Responses adapter,
 spending safeguards, and a persistent SQLite project workspace exist. The owner
-successfully verified the live connection after Phase 2.7; Phase 2.8 implementation
-and verification are entirely offline. Checkpoint recovery, video rendering,
+successfully verified the live connection after Phase 2.7. Phase 2.9 adds manually
+verified real source input and a reusable dry-run-by-default production command.
+Development/testing make no billable requests; the first genuine production script
+is generated separately by the owner. Checkpoint recovery, video rendering,
 dashboard, and publishing remain future work. The first future pilot is
 **“How does a 3D printer know where to move?”**
 
@@ -88,6 +90,8 @@ Phase 2.7 adds fake-client/HTTP-transport SDK tests, request mapping, strict sch
 projection, safe SDK errors, persistent Decimal budgets, and smoke-test opt-in.
 Phase 2.8 adds project/run persistence, validated reconstruction, transactional
 failure tests, explicit spending associations, exports, and offline workspace CLI.
+Phase 2.9 adds real-source bundle validation, production command safeguards, and
+fake-client tests for the complete persistent handoff and review/cost reporting.
 
 Run the synthetic research demonstration without network access or credentials:
 
@@ -161,6 +165,31 @@ The CLI also supports latest, run [--full], and export using saved UUIDs. See
 [PERSISTENCE.md](docs/PERSISTENCE.md) for exact interfaces, spending mapping,
 duplicate rules, and recovery from storage errors without rerunning agents.
 
+Prepare the first real script workflow without calling the API or writing storage:
+
+```sh
+.venv/bin/python -m scripts.run_content --sources inputs/sources/printer_fdm_fff.json --project-id a1000000-0000-4000-8000-000000000001 --dry-run
+```
+
+The real input contains brief quotations checked against Prusa, Marlin, and Klipper
+documentation on 2026-12-12, with paraphrased notes labeled separately. The plan
+targets the engineering printer pilot at 75 seconds and 150 WPM, with 170–185 words
+as editorial guidance. It does not generate predetermined narration.
+
+Only after reviewing the plan, configuring credentials securely, and approving
+the possible expense, the owner can execute:
+
+```sh
+.venv/bin/python -m scripts.run_content --sources inputs/sources/printer_fdm_fff.json --project-id a1000000-0000-4000-8000-000000000001 --provider openai --model gpt-6.1-terra --live --export
+```
+
+This uses the existing persistent service and shared spending ledger ($5/month,
+$0.50/workflow, three calls, zero retries). It saves partial failures and exports
+only completed artifacts under data/exports. The report includes stages, narration
+inspection paths, findings, duration warnings, token usage, and local ledger amounts.
+No live production command was run during development. See
+[CONTENT_PRODUCTION.md](docs/CONTENT_PRODUCTION.md) for options and limitations.
+
 `uv sync --locked` installs the locked dependencies into `.venv`; the first sync
 needs access to PyPI unless those packages are cached. To keep uv's cache inside
 the repository in a restricted environment, use
@@ -200,6 +229,7 @@ studioflow-ai/
 ├── studioflow_ai/
 │   ├── __init__.py             Application package
 │   ├── models.py               Editorial contracts, including narration review
+│   ├── production.py           SourceInput loading, editorial preparation, reporting
 │   ├── agents/                 Three workers, requests/results, and prompts
 │   ├── workflows/              In-memory orchestration, states, events, usage
 │   ├── storage/                SQLite projects/runs, persistence service, and export
@@ -211,6 +241,7 @@ studioflow-ai/
 │   ├── demo_workflow.py        Four orchestrated scenarios; summaries or JSON
 │   ├── demo_persistence.py     Isolated save/reopen/export success and partial failure
 │   ├── workspace.py            Project registration, saved-run inspection, export CLI
+│   ├── run_content.py          Dry-run default; explicitly opt-in real content workflow
 │   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
@@ -224,12 +255,15 @@ studioflow-ai/
 │   ├── test_openai_provider.py     Fake API/SDK mapping, safety, smoke, workflow tests
 │   ├── test_spending.py            Decimal accounting, limits, and restart persistence
 │   ├── test_persistence.py         Workspace, transactions, service, export, and CLI
+│   ├── test_run_content.py         Source loading, dry-run guards, fake live execution
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
 │       └── synthetic_factchecking.json   Canned fictional review verdicts
 ├── data/
 │   └── .gitkeep                Local working data placeholder; contents ignored
+├── inputs/sources/
+│   └── printer_fdm_fff.json    Real manually verified primary-source input (not a fixture)
 └── docs/
     ├── PROJECT_CHARTER.md      Business goals, audience, budget, and scope
     ├── ARCHITECTURE.md         Planned components, boundaries, and agent roles
@@ -243,6 +277,7 @@ studioflow-ai/
     ├── WORKFLOW_ORCHESTRATION.md  Workflow state, failure handling, events, and usage
     ├── OPENAI_PROVIDER.md      SDK adapter, secure setup, pricing, budgets, smoke command
     ├── PERSISTENCE.md          Workspace schema, repository, spending mapping, CLI, exports
+    ├── CONTENT_PRODUCTION.md   Real source format, production command, review/cost report
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -294,6 +329,10 @@ For Phase 2.8, [PERSISTENCE.md](docs/PERSISTENCE.md) explains terminal workflow
 snapshots, safe partial-result storage, and explicit budget associations. Saved
 snapshots preserve existing artifact IDs, revisions, provenance, and unapproved
 status. Persistence and export do not establish factual accuracy or release readiness.
+
+For Phase 2.9, [CONTENT_PRODUCTION.md](docs/CONTENT_PRODUCTION.md) explains the first
+real supplied-evidence command. Dry-run does not generate content. Explicit live
+selection is a spending decision, not human approval of the resulting script.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

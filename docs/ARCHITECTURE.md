@@ -36,6 +36,11 @@ CLI inspection, and artifact export; see [PERSISTENCE.md](PERSISTENCE.md). There
 no external workflow framework, checkpoint recovery, renderer, dashboard, independent
 verification, or approval execution. No paid request was made during implementation;
 the owner separately verified the Phase 2.7 live smoke connection.
+Phase 2.9 adds production.py's SourceInput/preparation/reporting and the run_content
+CLI, reusing these existing layers. Manually verified source input is versioned
+under inputs/sources, distinct from synthetic fixtures. The command defaults to
+dry-run; no live production execution occurred during implementation. See
+[CONTENT_PRODUCTION.md](CONTENT_PRODUCTION.md).
 The remaining production flow and components describe future work unless marked
 as implemented.
 
@@ -167,6 +172,12 @@ role. Operational failures stop execution and preserve the successful prefix.
   returned result or a safe unexpected-error partial result. Expected failures keep
   upstream work; storage failures retain an unsaved result without regenerating.
   CLI registration/inspection and UUID-based JSON export use the same repository.
+- **Production command (implemented in Phase 2.9):** load typed supplied-source
+  bundles, construct WorkflowRequest with editorial preferences, and validate model
+  configuration without side effects in dry-run. Explicit live execution assigns
+  providers through the existing persistent service's shared budget factory. The
+  command reports existing artifacts and ledger amounts, not new orchestration or
+  cost formulas. Synthetic input is blocked from this production path.
 - **Remotion / React / TypeScript:** future deterministic scene composition and
   animated captions. Introduce a renderer directory and JavaScript manifest in
   the rendering phase, when contracts and real scenes exist.

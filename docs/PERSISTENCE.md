@@ -200,9 +200,12 @@ For a saved workflow, substitute its UUID:
 Use **--database PATH** before the subcommand to inspect a demo or other workspace.
 The demo prints its database path and exact saved workflow IDs. Missing databases
 fail with a safe error instead of creating empty workspaces during inspection.
-create-project is the command that permits initialization. Output is formatted
+create-project is the workspace command that permits initialization. Output is formatted
 JSON with exit 0 on success, 1 on storage errors, or argparse's usage exit for
-invalid command syntax. There is no CLI command for live generation.
+invalid command syntax. scripts.workspace has no generation command. Phase 2.9's
+separate [run_content](CONTENT_PRODUCTION.md) command optionally executes through
+the same PersistentWorkflowService, then uses these existing inspection/export
+operations. It defaults to dry-run and makes no storage writes in that mode.
 
 ## Export copies
 

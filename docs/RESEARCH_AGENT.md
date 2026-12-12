@@ -1,8 +1,9 @@
 # Research agent — Phase 2.3
 
 The first specialized worker extracts a `ResearchBrief` from a topic and supplied
-evidence through the existing `AIProvider` interface. Only offline execution is
-implemented and demonstrated. It does not fetch URLs, verify facts, write scripts,
+evidence through the existing `AIProvider` interface. Demonstrations remain offline;
+Phase 2.9's [production command](CONTENT_PRODUCTION.md) prepares optional owner-run
+OpenAI execution from manually verified real source bundles. It does not fetch URLs, verify facts, write scripts,
 persist state, or approve publication.
 
 ## Architecture and dependencies
@@ -25,8 +26,8 @@ ResearchRequest (topic + authoritative Source records + excerpts)
 
 Dependency injection means the caller supplies the object implementing `generate`.
 The agent does not construct a vendor client or depend on MockAIProvider internals.
-Tests inject queued mock responses and errors. A future authorized adapter can
-implement the same protocol without changing the worker's research logic.
+Tests inject queued mock responses/errors or fake API clients. The existing
+OpenAI adapter implements the same protocol without changing the research logic.
 
 ## Input contract
 

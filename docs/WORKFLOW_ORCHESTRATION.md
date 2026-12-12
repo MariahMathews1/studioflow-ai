@@ -9,6 +9,10 @@ OpenAI adapter with spending safeguards; all demonstrations remain offline and n
 paid workflow was executed. See [OPENAI_PROVIDER.md](OPENAI_PROVIDER.md).
 Phase 2.8 wraps this unchanged interface with PersistentWorkflowService and saves
 terminal snapshots in a separate SQLite workspace; see [PERSISTENCE.md](PERSISTENCE.md).
+Phase 2.9's [production command](CONTENT_PRODUCTION.md) constructs WorkflowRequest
+from manually supplied real sources and editorial preferences, then calls that
+same service. No workflow transitions or worker interfaces change. Explicit live
+selection belongs to the command boundary; default execution is a no-write dry-run.
 
 ## Interface and responsibilities
 

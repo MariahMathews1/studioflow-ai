@@ -9,6 +9,10 @@ structured validation successful, reservation settled. Estimated USD was 0.00241
 locally accounted USD was 0.000156. This owner-reported result verifies that bounded
 connection test, not a full content workflow or generation quality. Phase 2.8 makes
 no live requests and does not inspect or alter that spending history.
+Phase 2.9 adds the owner-run [content production command](CONTENT_PRODUCTION.md),
+also developed/tested without live requests. It injects this adapter unchanged,
+with 8,192 maximum output tokens per worker, shared ledger/budget binding, and
+fixed $5/$0.50/three-attempt defaults. Existing smoke behavior remains unchanged.
 
 ## Installation and secure configuration
 

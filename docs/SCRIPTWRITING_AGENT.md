@@ -2,8 +2,16 @@
 
 ScriptwritingAgent turns a validated ResearchResult into a structured educational
 TikTok narration draft. It uses one injected AIProvider call, the existing
-VideoScript contract, and deterministic relationship checks. Only offline mock
-execution is implemented. Nothing is fact-checked, approved, voiced, or published.
+VideoScript contract, and deterministic relationship checks. Demonstrations remain
+offline; Phase 2.9's [production command](CONTENT_PRODUCTION.md) prepares optional
+owner-run live execution. No genuine production script was generated during that
+implementation. The worker does not fact-check, approve, voice, or publish a script.
+
+Pilot editorial preferences are passed through existing task fields: a compelling
+question, a square/route analogy, natural technical vocabulary, qualified FDM/FFF
+scope, approximately 170–185 words at 150 WPM for a 75-second target, and an
+educational takeaway. These influence generation; they are not predetermined
+narration or a guarantee of accuracy, originality, or timing.
 
 ## Architecture and contracts
 

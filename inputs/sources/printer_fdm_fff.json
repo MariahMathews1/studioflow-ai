@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "input_is_synthetic": false,
+  "excerpt_kind": "verbatim_quotations",
+  "sources": [
+    {
+      "id": "a3ed0fca-8399-4747-94cb-fdf154533de9",
+      "title": "PrusaSlicer General info",
+      "url": "https://help.prusa3d.com/article/prusaslicer-general-info_1910",
+      "publisher": "Prusa Research",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "To start printing, you need to convert your model to layer-by-layer instructions for the printer with a slicer."
+      ],
+      "notes": "VERIFICATION: original Prusa Knowledge Base article accessed on 2026-12-12. LOCATION: opening paragraph below the language links. Excerpts are brief verbatim quotations; no publication date was established. PARAPHRASED NOTES (not quotations or additional evidence): a slicer prepares a model as instructions organized by print layers. This source does not establish a universal firmware implementation."
+    },
+    {
+      "id": "a7394292-c850-4f52-acfd-a2d85c1075ca",
+      "title": "G0-G1 - Linear Move",
+      "url": "https://marlinfw.org/docs/gcode/G000-G001",
+      "publisher": "Marlin Firmware project",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "add a linear move to the queue",
+        "specified axes will arrive simultaneously at the given coordinates",
+        "following an acceleration curve",
+        "sets the feedrate"
+      ],
+      "notes": "VERIFICATION: original Marlin documentation accessed on 2026-12-12. LOCATION: Description, first three paragraphs. These are separate verbatim fragments, not a continuous quotation. PARAPHRASED NOTES (not quotations or additional evidence): the Description discusses G0/G1 queued linear movement, coordinated axis arrival, acceleration behavior, and a G1 F command setting feed rate for later moves. QUALIFICATION: the following Description paragraph distinguishes Cartesian/Delta and SCARA behavior; do not generalize every G0 move or every printer. No publication date was established."
+    },
+    {
+      "id": "b4cfc459-e219-4c33-8411-6a270b79ad67",
+      "title": "G-Codes",
+      "url": "https://www.klipper3d.org/G-Codes.html",
+      "publisher": "Klipper project",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "G1 [X<pos>] [Y<pos>] [Z<pos>] [E<pos>] [F<speed>]",
+        "Move to origin: G28 [X] [Y] [Z]",
+        "Use absolute/relative coordinates: G90, G91",
+        "Force relative distances for extrusion: M83, M82"
+      ],
+      "notes": "VERIFICATION: original Klipper documentation accessed on 2026-12-12. LOCATION: G-Code commands, standard command list. Excerpts quote rendered text/code; Markdown code formatting is omitted. PARAPHRASED NOTES (not quotations or additional evidence): the list includes movement with position/extrusion/speed parameters, moving to origin, coordinate modes, and extrusion mode commands. QUALIFICATION: M83 forces relative extrusion, while M82 disables that force rather than independently forcing absolute extrusion. The page explicitly limits command compatibility; do not imply every printer or firmware supports identical commands. No publication date was established."
+    },
+    {
+      "id": "3bc25d00-e834-4a2d-8a0b-20bccc43a33f",
+      "title": "Kinematics",
+      "url": "https://www.klipper3d.org/Kinematics.html",
+      "publisher": "Klipper project",
+      "publication_date": null,
+      "retrieval_date": "2026-12-12",
+      "excerpts": [
+        "kinematic formulas to calculate the ideal stepper positions based on those cartesian coordinates.",
+        "step times for each stepper.",
+        "hardware specifics of the particular printer."
+      ],
+      "notes": "VERIFICATION: original Klipper documentation accessed on 2026-12-12. LOCATION: Generating steps, paragraphs describing kinematic classes and the iterative solver. These are separate verbatim fragments, not a continuous quotation. PARAPHRASED NOTES (not quotations or additional evidence): Klipper converts generic motion coordinates into printer-specific stepper positions and step timing. Its following Cartesian, CoreXY, and Delta sections illustrate different kinematic relationships. Treat this as a Klipper implementation example, not proof every firmware has the same architecture. No publication date was established."
+    }
+  ]
+}

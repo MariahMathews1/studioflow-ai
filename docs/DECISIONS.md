@@ -478,3 +478,43 @@ directory before rename; accept identical repeat exports and reject edited or
 symlink-redirected copies. SQLite stays authoritative. Preserve synthetic/simulation,
 review, and negative approval/authorization labels; export is not publication.
 Demonstrations always use fresh isolated databases beneath ignored data/demos.
+
+## ADR-039 — Version real supplied evidence separately from synthetic fixtures
+
+**Status:** Implemented in Phase 2.9.
+
+SourceInput composes unchanged Source records with explicit strict synthetic
+provenance and a verbatim-quotation excerpt declaration. Require unique source
+IDs and excerpts for every input record; provenance notes alone are insufficient.
+Real inputs under inputs/sources are distinct from synthetic VideoProject fixtures.
+Record manual access date/location, brief actual quotations, and separately labeled
+paraphrases without invented publication dates or retrieval claims. Runtime loading
+performs no HTTP retrieval. A valid declaration does not authenticate evidence;
+human source review and supplied-evidence factual review remain necessary.
+
+## ADR-040 — A dry-run-first production command reuses the existing pipeline
+
+**Status:** Implemented in Phase 2.9.
+
+scripts.run_content validates inputs/model settings and reports a plan without
+key reads, SDK clients, storage writes, or reservations. Generation requires both
+--provider openai and --live; known synthetic bundles are rejected. Editorial
+preferences and pilot scope use existing WorkflowRequest fields, not a replacement
+script or new prompt framework. The persistent service constructs the actual
+three-worker sequence with one ledger/budget UUID. Give each worker an 8,192-token
+output bound for structured artifacts; retain the existing $5/$0.50/three-attempt
+limits, no retries, and no separately billed features. Downstream prompt estimates
+remain per-request because upstream outputs do not exist before execution.
+
+## ADR-041 — Report actual artifacts and ledger exposure without conflating approval
+
+**Status:** Implemented in Phase 2.9.
+
+Use existing export/repository functions and read existing ledger amounts for the
+current budget scope. Show known usage cost separately from accounted exposure
+and unknown reservations; never recalculate billing or include earlier smoke costs
+in this run's total. Preserve all findings, explicit review completeness, duration
+warnings, and negative approval/publication statuses. Revision/incomplete review
+are normal editorial outcomes, while operational errors exit unsuccessfully.
+Save partial results before safe reporting. If storage itself fails, emit the full
+validated unsaved run for private manual recovery rather than repeating generation.

@@ -25,6 +25,12 @@ an optional SpendingAssociation, in storage/contracts.py. The existing WorkflowR
 JSON and VideoProject aggregate validation reconstruct saved artifacts without
 new artifact definitions. SQLite user_version tracks layout separately from JSON
 schema_version. See [PERSISTENCE.md](PERSISTENCE.md).
+Phase 2.9 adds SourceInput in production.py: required synthetic provenance,
+verbatim-quotation excerpt kind, and a nonempty collection of unchanged Source
+records. Each record needs excerpts and source IDs must be unique. Paraphrases
+remain explicitly labeled notes, not quoted evidence. No existing agent, artifact,
+provider, workflow, or storage contract changes. See
+[CONTENT_PRODUCTION.md](CONTENT_PRODUCTION.md).
 
 ## Why Pydantic?
 

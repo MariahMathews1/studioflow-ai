@@ -226,3 +226,9 @@ not expand this worker's evidence-only scope or grant approval.
 Phase 2.8's [persistent workspace](PERSISTENCE.md) stores this full review and exact
 upstream script revision as part of the terminal workflow snapshot. Reopening or
 exporting a review does not change its scope, resolve findings, or grant approval.
+
+Phase 2.9's [production command](CONTENT_PRODUCTION.md) consumes manually supplied
+real sources through the same workers. Its terminal report preserves review
+completeness and all blockers alongside separate duration warnings. No live factual
+review was executed during implementation; positive automated review still requires
+human editorial assessment and does not authorize publication.

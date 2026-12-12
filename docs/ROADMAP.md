@@ -1,8 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 2.8 persistent project
-workspace. No live API execution is authorized during this milestone.
+implementation. The current assignment stops after Phase 2.9 production-command
+preparation. No billable API execution is authorized during implementation.
 
 **Phase 1 status: complete (2026-12-11).** The local environment verifier passed
 all six checks, and all four automated tests passed using `.venv` and the
@@ -202,7 +202,9 @@ and manually supplied real evidence require separate owner action. Phase 2.8 sav
 terminal project/workflow history; neither workspace nor spending storage supports
 interrupted-process resume. Independent verification, automatic revisions,
 approval execution, external frameworks, scheduling, and media production remain
-outside Phase 2.8.
+outside Phase 2.9. Primary sources are now manually prepared and the first live
+supplied-evidence workflow command is implemented; its genuine generation and
+editorial evaluation remain separate owner actions.
 
 ## Phase 2.7 completion criteria
 
@@ -261,3 +263,32 @@ workspace inspection/export commands, and the OpenAI smoke dry-run pass with
 network access/live client creation blocked. Locked offline dependency sync passes;
 pyproject.toml and uv.lock are unchanged. No live API requests, credential inspection,
 or production spending-history changes were performed in Phase 2.8.
+
+## Phase 2.9 completion criteria
+
+- Manually verify the four supplied original primary-documentation pages and
+  prepare real Source records with brief quotations, provenance, and labeled notes.
+- Add a reusable typed SourceInput format and a production CLI using existing
+  providers, ContentWorkflow, persistence, exports, and ledger without a new framework.
+- Default to a no-write/no-key/no-API dry-run; require explicit provider/live
+  selection, known model pricing, and non-synthetic evidence for live production.
+- Deliver pilot scope/storytelling preferences as task data, including 75 seconds,
+  150 WPM, approximately 170–185 words, and qualified FDM/FFF explanations.
+- Bound each structured response to 8,192 output tokens and preserve existing
+  $5 monthly / $0.50 workflow / three-attempt / zero-retry safeguards.
+- Report saved artifacts, stage status, findings/completeness, narration timing,
+  known token usage, ledger-derived amounts, and unresolved reservations.
+- Preserve all 315 tests, add fake-client production tests, and run environment,
+  existing offline demos, smoke dry-run, and production dry-run. Make no real calls.
+- Document exact owner-run commands in [CONTENT_PRODUCTION.md](CONTENT_PRODUCTION.md).
+
+**Phase 2.9 status: implemented.** All four sources were accessible and checked on
+2026-12-12. The production command is prepared and tested offline; no genuine
+production narration or factual-review result was generated during implementation.
+Verification: **342 tests pass** (315 existing + 27 production-command tests), with
+warnings treated as errors. All six environment checks pass (Python 3.12.16,
+Node 22.24.0, npm 10.9.9, Git 2.39.2, FFmpeg/FFprobe 9.1). All five offline demos,
+the OpenAI smoke dry-run, and the production dry-run pass with network access and
+real SDK clients blocked. Locked offline dependency sync passes; dependency files
+are unchanged. No billable calls, credential inspection, or existing live spending
+history changes were performed during Phase 2.9 development.
