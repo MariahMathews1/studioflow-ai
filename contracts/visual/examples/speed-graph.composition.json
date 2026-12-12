@@ -1,0 +1,102 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-speed-graph",
+  "title": "Speed versus time",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000004",
+    "script_id": "00000000-0000-4000-9000-000000000004",
+    "script_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "narration_fingerprint": "4444444444444444",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee4"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Graph treatment from pilot Scene 06's motion graph.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "graph",
+          "layer": 2,
+          "box": {
+            "x": 110,
+            "y": 420,
+            "width": 860,
+            "height": 640
+          },
+          "illustrative_label": "Illustrative curve",
+          "component": {
+            "type": "motion_graph",
+            "x_label": "Time",
+            "y_label": "Speed",
+            "samples": [
+              0.0,
+              0.3,
+              0.6,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.6,
+              0.3,
+              0.0
+            ],
+            "slopes": [
+              {
+                "slope_id": "accel",
+                "t0": 0.0,
+                "t1": 0.3,
+                "label": "Speeding up"
+              },
+              {
+                "slope_id": "decel",
+                "t0": 0.7,
+                "t1": 1.0,
+                "label": "Slowing down"
+              }
+            ],
+            "value_marker": {
+              "t": 0.5,
+              "label": "Top speed"
+            }
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.25
+            },
+            {
+              "operation": "trace",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.25,
+              "end": 0.9
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.0,
+              "end": 0.3,
+              "target": "accel"
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.35,
+              "end": 0.65,
+              "target": "value"
+            },
+            {
+              "operation": "move_along_path",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.65,
+              "end": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

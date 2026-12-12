@@ -234,12 +234,16 @@ studioflow-ai/
 │   ├── workflows/              In-memory orchestration, states, events, usage
 │   ├── storage/                SQLite projects/runs, persistence service, and export
 │   ├── providers/              Mock/OpenAI adapters, contracts, parsing, spending ledger
-│   └── render/                 Verified renderer asset preparation (Phase 4.1)
+│   ├── render/                 Renderer asset preparation (4.1) and mastering (4.4)
+│   └── visual/                 Composition contracts, catalog, validation, Zod generator
+├── contracts/visual/           Generated catalog and JSON Schemas; synthetic examples and
+│                               shared invalid-case fixtures
 ├── renderer/                   Independent Remotion + React + TypeScript project
 │   ├── package.json            Pinned dependencies and npm commands (lockfile alongside)
 │   ├── src/                    Composition, captions, design system, manifest schema;
 │   │                           motion/ utilities, graphics/ primitives, storyboard/ registry,
-│   │                           scenes/pilot/ compositions and geometry
+│   │                           scenes/pilot/ compositions and geometry; composition/
+│   │                           generated Zod schema and validator
 │   ├── tests/                  Vitest manifest, timeline, motion, registry, and scene tests
 │   └── public/fonts/           Vendored Inter woff2 files and OFL license
 ├── scripts/
@@ -252,6 +256,7 @@ studioflow-ai/
 │   ├── run_content.py          Dry-run default; explicitly opt-in real content workflow
 │   ├── prepare_render.py       Verify production files and prepare renderer assets
 │   ├── master_video.py         Two-pass loudness mastering and verified export
+│   ├── export_visual_contracts.py  Regenerate (or --check) visual contract files
 │   ├── smoke_openai.py         Dry-run default; explicitly opt-in live connection test
 │   └── verify_environment.py   Read-only prerequisite checks
 ├── tests/
@@ -268,6 +273,7 @@ studioflow-ai/
 │   ├── test_run_content.py         Source loading, dry-run guards, fake live execution
 │   ├── test_render_prepare.py      Renderer preparation identity and read-only checks
 │   ├── test_render_master.py       Loudness parsing, settings, end-to-end mastering
+│   ├── test_visual_contracts.py    Catalog, schema, validation, examples, parity
 │   └── fixtures/
 │       ├── synthetic_pilot.json  Fictional printer pilot data; not verified research
 │       ├── synthetic_scriptwriting.json  Fictional narration; not publishable
@@ -292,6 +298,7 @@ studioflow-ai/
     ├── CONTENT_PRODUCTION.md   Real source format, production command, review/cost report
     ├── RENDERER.md             Remotion renderer setup, preparation, commands, licenses
     ├── MASTERING.md            Loudness mastering, verification, production manifest
+    ├── VISUAL_COMPOSITION.md   Component catalog, composition schema, validation rules
     └── CONTENT_GUIDELINES.md   Editorial, media, and human review standards
 ```
 
@@ -383,6 +390,14 @@ For Phase 4.4, [MASTERING.md](docs/MASTERING.md) explains final mastering.
 targets: −16 LUFS, −2 dBTP, 7 LU) and copies the video unchanged. It writes
 `data/renderer/out/pilot-mastered.mp4` plus a verified production manifest. The master
 stays pending owner review and publication approval.
+
+For Phase 5.1, [VISUAL_COMPOSITION.md](docs/VISUAL_COMPOSITION.md) explains the visual
+composition contracts. These are the typed, validated configuration a future Visual
+Composition Agent will produce from the ten component types, with no topic-specific
+React code. `python -m scripts.export_visual_contracts` regenerates the committed
+catalog, the JSON Schema and the renderer's Zod schema from the Pydantic models;
+`--check` verifies that they are current. Nothing renders from a composition yet, and
+the pilot keeps its hand-built scenes.
 
 Monthly operating spend must remain **strictly below $50 USD**. Prefer local
 processing and open-source tools. Reasoning agents may propose content and plans;

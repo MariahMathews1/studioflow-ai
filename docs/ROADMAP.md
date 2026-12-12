@@ -479,3 +479,40 @@ starting at 0 and lasting 73.200 s, covering the 73.125 s narration. All 15 chec
 passed, and the review MP4's hash was unchanged. No paid request was made, nothing
 was regenerated, and nothing was published. The master awaits final owner review and
 publication approval.
+
+## Phase 5.1 completion criteria
+
+The owner reports publishing the first pilot under @logicframe. Publishing happened
+outside StudioFlow, which never publishes. Phase 5.1 prepares automated visual
+composition without building the agent:
+
+- An audit of the ten implemented component types against their actual primitive
+  props, recorded as a versioned, machine-readable catalog. Each type lists its
+  properties, types, required fields, defaults, operations, layout requirements, an
+  example and its limitations. The catalog advertises nothing the primitives cannot draw.
+- A typed composition schema (`studioflow.visual-composition.v1`):
+  - identity, scenes and beat references;
+  - positioned, layered elements with discriminated component props;
+  - color roles and text styles;
+  - unit-space geometry;
+  - beat-fraction animation steps;
+  - claim references and illustrative labels.
+  It contains no frame numbers and no free-form code, CSS, URLs or assets.
+- Deterministic validation with fixed rule codes:
+  - geometry, frame, safe-area and caption-area checks, plus text fit;
+  - layer order and animation order;
+  - storyboard scene and beat coverage, script and narration identity, and claims.
+- One authoritative source (Pydantic). The JSON Schema, catalog and Zod schema are
+  generated from it, and tests fail on stale files, schema disagreement or rule
+  disagreement.
+- Six synthetic examples, including a LiDAR-inspired ray example, all labeled as test
+  data. See [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
+
+**Phase 5.1 status: implemented.**
+- **Python:** 428 tests pass (415 + 13) with warnings treated as errors.
+- **Renderer:** 119 Vitest tests pass (53 + 66), and `npm run typecheck` is clean.
+- **Pilot unchanged:** the renderer still lists the 2194-frame Pilot composition.
+- **Nothing else run or changed:** no paid request was made, no production artifact
+  was regenerated, and no video was rendered or published.
+- **Still future work:** the Visual Composition Agent and a generic
+  composition-to-primitive renderer.

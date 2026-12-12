@@ -1,0 +1,1163 @@
+{
+  "description": "Invalid compositions derived from contracts/visual/examples by patching. Both the Python and the renderer validators must report exactly the expected rule codes. SYNTHETIC TEST DATA.",
+  "cases": [
+    {
+      "name": "unknown component type",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "type"
+          ],
+          "hologram"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "unknown_component"
+      ]
+    },
+    {
+      "name": "unknown element field cannot add frame timing",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "start_frame"
+          ],
+          12
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "unknown animation field cannot override timing",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            0,
+            "duration_seconds"
+          ],
+          2.5
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "invalid component parameter value",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "text_style"
+          ],
+          "huge"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "property from another component",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "cell_px"
+          ],
+          80
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "missing required property",
+      "example": "speed-graph",
+      "delete": [
+        [
+          "scenes",
+          0,
+          "elements",
+          0,
+          "component",
+          "samples"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "unit point out of range",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            1,
+            "component",
+            "points",
+            1,
+            "x"
+          ],
+          1.5
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "fractional pixel coordinate",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "x"
+          ],
+          140.5
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "string where boolean expected",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            1,
+            "component",
+            "closed"
+          ],
+          "true"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "headline over 42 characters",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "text"
+          ],
+          "This headline is far too long for the screen"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "markup in text",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "stages",
+            0,
+            "label"
+          ],
+          "<b>Model</b>"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "template expression in text",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "stages",
+            0,
+            "label"
+          ],
+          "${process.env}"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "URL in text",
+      "example": "technical-illustration",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "callouts",
+            0,
+            "text"
+          ],
+          "see https://x.io"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "unsafe_text"
+      ]
+    },
+    {
+      "name": "script scheme in text",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "stages",
+            1,
+            "label"
+          ],
+          "javascript:run()"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "unsafe_text"
+      ]
+    },
+    {
+      "name": "raw color is not a color role",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            1,
+            "component",
+            "color_role"
+          ],
+          "#FF0000"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "box overlaps caption area",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "y"
+          ],
+          1200
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "caption_safe_area_violation"
+      ]
+    },
+    {
+      "name": "box beyond frame",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "x"
+          ],
+          400
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "outside_frame"
+      ]
+    },
+    {
+      "name": "box above content safe area",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "y"
+          ],
+          100
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "outside_content_safe_area"
+      ]
+    },
+    {
+      "name": "label inside caption area",
+      "example": "lidar-synthetic",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "points",
+            0,
+            "at"
+          ],
+          {
+            "x": 0.8,
+            "y": 1.0
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "y"
+          ],
+          600
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "caption_safe_area_violation"
+      ]
+    },
+    {
+      "name": "box too small for component",
+      "example": "speed-graph",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "height"
+          ],
+          200
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "box_too_small"
+      ]
+    },
+    {
+      "name": "duplicate layer in a scene",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            2,
+            "layer"
+          ],
+          4
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "duplicate_layer"
+      ]
+    },
+    {
+      "name": "duplicate element id",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            2,
+            "element_id"
+          ],
+          "route"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "duplicate_id"
+      ]
+    },
+    {
+      "name": "duplicate stage id",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "stages",
+            1,
+            "stage_id"
+          ],
+          "model"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "duplicate_id"
+      ]
+    },
+    {
+      "name": "degenerate path",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            1,
+            "component",
+            "points"
+          ],
+          [
+            {
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "x": 0.5,
+              "y": 0.5
+            },
+            {
+              "x": 0.5,
+              "y": 0.5
+            }
+          ]
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "degenerate_path"
+      ]
+    },
+    {
+      "name": "grid cell does not divide box",
+      "example": "square-path",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "cell_px"
+          ],
+          90
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_geometry"
+      ]
+    },
+    {
+      "name": "part rect leaves unit box",
+      "example": "technical-illustration",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "parts",
+            1,
+            "rect",
+            "x"
+          ],
+          0.8
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_geometry"
+      ]
+    },
+    {
+      "name": "slope with t0 after t1",
+      "example": "speed-graph",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "slopes",
+            0,
+            "t0"
+          ],
+          0.5
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_geometry"
+      ]
+    },
+    {
+      "name": "headline does not fit narrow box",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "width"
+          ],
+          300
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "text_does_not_fit"
+      ]
+    },
+    {
+      "name": "stage label wider than block",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "stages",
+            0,
+            "label"
+          ],
+          "A very long stage name"
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "width"
+          ],
+          500
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "box",
+            "x"
+          ],
+          290
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "text_does_not_fit"
+      ]
+    },
+    {
+      "name": "connection to unknown part",
+      "example": "technical-illustration",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component",
+            "connections",
+            0,
+            "to_id"
+          ],
+          "pump"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "unknown_reference"
+      ]
+    },
+    {
+      "name": "animation unsupported by component",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            1,
+            "operation"
+          ],
+          "type"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "unsupported_animation"
+      ]
+    },
+    {
+      "name": "unknown animation operation",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            1,
+            "operation"
+          ],
+          "teleport"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "first step is not an entrance",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            0,
+            "operation"
+          ],
+          "emphasize"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "missing_entrance"
+      ]
+    },
+    {
+      "name": "start after end",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            1,
+            "start"
+          ],
+          0.7
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_animation"
+      ]
+    },
+    {
+      "name": "progress fraction beyond beat",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            2,
+            "end"
+          ],
+          1.2
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "schema"
+      ]
+    },
+    {
+      "name": "highlight unknown target",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            2,
+            "target"
+          ],
+          "printer"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_animation"
+      ]
+    },
+    {
+      "name": "target on a non-highlight step",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            0,
+            "target"
+          ],
+          "model"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_animation"
+      ]
+    },
+    {
+      "name": "explode without a gap",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "component"
+          ],
+          {
+            "type": "layer_stack",
+            "profile": [
+              0.9,
+              0.5
+            ],
+            "layer_count": 6
+          }
+        ],
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations"
+          ],
+          [
+            {
+              "operation": "build",
+              "beat_id": "scene-01-beat-01"
+            },
+            {
+              "operation": "explode",
+              "beat_id": "scene-01-beat-02"
+            }
+          ]
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "invalid_animation"
+      ]
+    },
+    {
+      "name": "exit is not last",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            1,
+            "operation"
+          ],
+          "exit"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "animation_order"
+      ]
+    },
+    {
+      "name": "steps out of order",
+      "example": "speed-graph",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            2,
+            "beat_id"
+          ],
+          "scene-01-beat-01"
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "animation_order"
+      ]
+    },
+    {
+      "name": "beat outside the scene",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            2,
+            "beat_id"
+          ],
+          "scene-02-beat-01"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "animation_order",
+        "beat_component_missing",
+        "unknown_beat"
+      ]
+    },
+    {
+      "name": "beat not in storyboard",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            2,
+            "beat_id"
+          ],
+          "scene-01-beat-03"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "beat_component_missing",
+        "unknown_beat"
+      ]
+    },
+    {
+      "name": "synthetic composition without notice",
+      "example": "animated-text",
+      "set": [
+        [
+          [
+            "notice"
+          ],
+          null
+        ]
+      ],
+      "with_outline": false,
+      "expect": [
+        "synthetic_notice_missing"
+      ]
+    },
+    {
+      "name": "script identity mismatch",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "identity",
+            "script_id"
+          ],
+          "00000000-0000-4000-9000-000000000099"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "identity_mismatch"
+      ]
+    },
+    {
+      "name": "narration identity mismatch",
+      "example": "flow-diagram",
+      "outline_set": [
+        [
+          [
+            "identity",
+            "narration_fingerprint"
+          ],
+          "ffffffffffffffff"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "identity_mismatch"
+      ]
+    },
+    {
+      "name": "scene missing from composition",
+      "example": "flow-diagram",
+      "outline_set": [
+        [
+          [
+            "scenes",
+            1
+          ],
+          {
+            "scene_id": "scene-02",
+            "beats": [
+              {
+                "beat_id": "scene-02-beat-01",
+                "component": "animated_text",
+                "is_illustrative_example": false,
+                "duration_frames": 60
+              }
+            ]
+          }
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "scene_coverage"
+      ]
+    },
+    {
+      "name": "storyboard beat component not composed",
+      "example": "flow-diagram",
+      "outline_set": [
+        [
+          [
+            "scenes",
+            0,
+            "beats",
+            1,
+            "component"
+          ],
+          "code_snippet"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "beat_component_missing"
+      ]
+    },
+    {
+      "name": "claim not in storyboard scene",
+      "example": "flow-diagram",
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "claim_ids"
+          ],
+          [
+            "00000000-0000-4000-a000-000000000077"
+          ]
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "unknown_claim"
+      ]
+    },
+    {
+      "name": "illustrative beat without label",
+      "example": "square-path",
+      "delete": [
+        [
+          "scenes",
+          0,
+          "elements",
+          1,
+          "illustrative_label"
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "illustrative_label_missing"
+      ]
+    },
+    {
+      "name": "step window shorter than a frame",
+      "example": "square-path",
+      "outline_set": [
+        [
+          [
+            "scenes",
+            0,
+            "beats",
+            0,
+            "duration_frames"
+          ],
+          1
+        ]
+      ],
+      "set": [
+        [
+          [
+            "scenes",
+            0,
+            "elements",
+            0,
+            "animations",
+            0,
+            "end"
+          ],
+          0.5
+        ]
+      ],
+      "with_outline": true,
+      "expect": [
+        "animation_too_short"
+      ]
+    }
+  ]
+}

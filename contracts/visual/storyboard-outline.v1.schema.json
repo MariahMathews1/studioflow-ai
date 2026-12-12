@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "CompositionIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "storyboard_id": {
+          "format": "uuid",
+          "title": "Storyboard Id",
+          "type": "string"
+        },
+        "script_id": {
+          "format": "uuid",
+          "title": "Script Id",
+          "type": "string"
+        },
+        "script_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Script Sha256",
+          "type": "string"
+        },
+        "narration_fingerprint": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Narration Fingerprint",
+          "type": "string"
+        },
+        "narration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Narration Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "storyboard_id",
+        "script_id",
+        "script_sha256",
+        "narration_fingerprint",
+        "narration_sha256"
+      ],
+      "title": "CompositionIdentity",
+      "type": "object"
+    },
+    "OutlineBeat": {
+      "additionalProperties": false,
+      "properties": {
+        "beat_id": {
+          "pattern": "^scene-\\d{2}-beat-\\d{2}$",
+          "title": "Beat Id",
+          "type": "string"
+        },
+        "component": {
+          "enum": [
+            "animated_text",
+            "coordinate_grid",
+            "moving_object",
+            "path_tracing",
+            "layer_stack",
+            "technical_diagram",
+            "flow_diagram",
+            "code_snippet",
+            "motion_graph",
+            "labeled_mechanical_illustration"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "is_illustrative_example": {
+          "title": "Is Illustrative Example",
+          "type": "boolean"
+        },
+        "claim_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "duration_frames": {
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "beat_id",
+        "component",
+        "is_illustrative_example",
+        "duration_frames"
+      ],
+      "title": "OutlineBeat",
+      "type": "object"
+    },
+    "OutlineScene": {
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "pattern": "^scene-\\d{2}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "claim_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/OutlineBeat"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "beats"
+      ],
+      "title": "OutlineScene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The timing-free facts a composition is checked against (from a saved Storyboard).",
+  "properties": {
+    "identity": {
+      "$ref": "#/$defs/CompositionIdentity"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/OutlineScene"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "identity",
+    "scenes"
+  ],
+  "title": "StoryboardOutline",
+  "type": "object"
+}

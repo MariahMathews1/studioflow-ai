@@ -699,3 +699,36 @@ review MP4 is never written. Output goes through a temporary file, and
 `--force` is required to replace an existing master. Music is out of scope.
 `SoundtrackSpec` reserves an explicit, license-carrying, opt-in shape, and is
 rejected until mixing and its review exist.
+
+## ADR-055 — Pydantic-authoritative visual contracts with generated Zod and beat-relative timing
+
+**Status:** Implemented in Phase 5.1.
+
+**Single source.** Visual compositions are defined once, as Pydantic models.
+- The JSON Schema, the component catalog and the renderer's Zod schema are generated
+  from them, and committed so the renderer and a future agent prompt can read them
+  without Python.
+- The Zod generator handles only the schema subset in use and raises on anything else.
+- Tests regenerate every file and fail on drift. Vitest converts the Zod schema back to
+  JSON Schema and requires it to match the Pydantic schema constraint for constraint.
+
+**Rules in both languages.** Cross-field rules cannot be expressed in JSON Schema, so
+they are implemented in both languages with the same codes and catalog limits. A shared
+corpus of invalid cases must produce identical codes on both sides.
+
+**Rejected alternatives:**
+- A hand-written Zod copy would drift.
+- Runtime `z.fromJSONSchema` would lose static types.
+- Generating Pydantic from JSON would lose the existing validation style.
+
+**Timing.** Compositions contain no frames or seconds, only fractions of storyboard
+beats, so a generated composition cannot change approved narration or video timing.
+
+**Geometry.** Geometry is in unit space within one pixel box per element, so
+safe-area containment is a single, uniform check.
+
+**Safety.** Colors and type are channel roles and styles. Text is plain, with no markup,
+templates, URLs or script schemes. Objects are closed, so no field can carry code.
+
+**Catalog status.** The catalog reports `primitives_implemented` but
+`generic_rendering: not_implemented`, which keeps the gap to a generic renderer explicit.

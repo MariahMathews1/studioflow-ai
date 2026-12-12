@@ -1,0 +1,149 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-square-path",
+  "title": "Marker following a square path",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000003",
+    "script_id": "00000000-0000-4000-9000-000000000003",
+    "script_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "narration_fingerprint": "3333333333333333",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee3"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Grid and square route from pilot Scene 03.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "grid",
+          "layer": 1,
+          "box": {
+            "x": 140,
+            "y": 400,
+            "width": 800,
+            "height": 800
+          },
+          "component": {
+            "type": "coordinate_grid",
+            "cell_px": 80,
+            "major_every": 5,
+            "axes": {
+              "x": "X",
+              "y": "Y"
+            }
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.7
+            }
+          ]
+        },
+        {
+          "element_id": "route",
+          "layer": 4,
+          "box": {
+            "x": 140,
+            "y": 400,
+            "width": 800,
+            "height": 800
+          },
+          "illustrative_label": "Illustrative path",
+          "component": {
+            "type": "path_tracing",
+            "points": [
+              {
+                "x": 0.2,
+                "y": 0.8
+              },
+              {
+                "x": 0.8,
+                "y": 0.8
+              },
+              {
+                "x": 0.8,
+                "y": 0.2
+              },
+              {
+                "x": 0.2,
+                "y": 0.2
+              }
+            ],
+            "closed": true,
+            "ghost_opacity": 0.3
+          },
+          "animations": [
+            {
+              "operation": "trace",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.1,
+              "end": 0.95
+            },
+            {
+              "operation": "emphasize",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.0,
+              "end": 0.3
+            }
+          ]
+        },
+        {
+          "element_id": "marker",
+          "layer": 5,
+          "box": {
+            "x": 140,
+            "y": 400,
+            "width": 800,
+            "height": 800
+          },
+          "component": {
+            "type": "moving_object",
+            "path": [
+              {
+                "x": 0.2,
+                "y": 0.8
+              },
+              {
+                "x": 0.8,
+                "y": 0.8
+              },
+              {
+                "x": 0.8,
+                "y": 0.2
+              },
+              {
+                "x": 0.2,
+                "y": 0.2
+              }
+            ],
+            "closed": true
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.0,
+              "end": 0.1
+            },
+            {
+              "operation": "move_along_path",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.1,
+              "end": 0.95
+            },
+            {
+              "operation": "emphasize",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.0,
+              "end": 0.3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

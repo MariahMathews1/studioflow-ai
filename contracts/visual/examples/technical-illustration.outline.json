@@ -1,0 +1,31 @@
+{
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000005",
+    "script_id": "00000000-0000-4000-9000-000000000005",
+    "script_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "narration_fingerprint": "5555555555555555",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee5"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "claim_ids": [],
+      "beats": [
+        {
+          "beat_id": "scene-01-beat-01",
+          "component": "technical_diagram",
+          "is_illustrative_example": false,
+          "claim_ids": [],
+          "duration_frames": 90
+        },
+        {
+          "beat_id": "scene-01-beat-02",
+          "component": "labeled_mechanical_illustration",
+          "is_illustrative_example": true,
+          "claim_ids": [],
+          "duration_frames": 90
+        }
+      ]
+    }
+  ]
+}

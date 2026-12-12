@@ -1,0 +1,77 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-flow-diagram",
+  "title": "Four-stage flow",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000002",
+    "script_id": "00000000-0000-4000-9000-000000000002",
+    "script_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "narration_fingerprint": "2222222222222222",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee2"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Stage layout from the pilot's final chain (Scene 06).",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "chain",
+          "layer": 2,
+          "box": {
+            "x": 150,
+            "y": 255,
+            "width": 780,
+            "height": 830
+          },
+          "claim_ids": [
+            "00000000-0000-4000-a000-000000000002"
+          ],
+          "component": {
+            "type": "flow_diagram",
+            "stages": [
+              {
+                "stage_id": "model",
+                "label": "3D model"
+              },
+              {
+                "stage_id": "slicer",
+                "label": "Slicer"
+              },
+              {
+                "stage_id": "gcode",
+                "label": "G-code"
+              },
+              {
+                "stage_id": "firmware",
+                "label": "Firmware"
+              }
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.6
+            },
+            {
+              "operation": "connect",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.3,
+              "end": 0.9
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.1,
+              "end": 0.5,
+              "target": "firmware"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

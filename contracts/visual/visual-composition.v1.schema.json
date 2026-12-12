@@ -1,0 +1,1308 @@
+{
+  "$defs": {
+    "AnimatedTextProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "animated_text",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "description": "Short headline; words rise in one by one.",
+          "maxLength": 42,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Text",
+          "type": "string"
+        },
+        "text_style": {
+          "default": "display",
+          "enum": [
+            "display",
+            "heading",
+            "body"
+          ],
+          "title": "Text Style",
+          "type": "string"
+        },
+        "align": {
+          "default": "center",
+          "enum": [
+            "center",
+            "left"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "emphasis_word": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Index of the cyan emphasis word; null for none.",
+          "title": "Emphasis Word"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "title": "AnimatedTextProps",
+      "type": "object"
+    },
+    "AnimationStep": {
+      "additionalProperties": false,
+      "description": "One operation over a window of a storyboard beat, as fractions of that beat.",
+      "properties": {
+        "operation": {
+          "enum": [
+            "enter",
+            "exit",
+            "trace",
+            "move_along_path",
+            "highlight",
+            "connect",
+            "reveal_labels",
+            "type",
+            "build",
+            "explode",
+            "emphasize"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "beat_id": {
+          "pattern": "^scene-\\d{2}-beat-\\d{2}$",
+          "title": "Beat Id",
+          "type": "string"
+        },
+        "start": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "easing": {
+          "default": "in_out_cubic",
+          "enum": [
+            "linear",
+            "in_out_cubic",
+            "out_cubic",
+            "in_cubic",
+            "out_quad",
+            "in_out_sine",
+            "out_back"
+          ],
+          "title": "Easing",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_]{1,32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For highlight: the stage, part, token key, layer or slope.",
+          "title": "Target"
+        }
+      },
+      "required": [
+        "operation",
+        "beat_id"
+      ],
+      "title": "AnimationStep",
+      "type": "object"
+    },
+    "AxisLabels": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "X",
+          "type": "string"
+        },
+        "y": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Y",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "AxisLabels",
+      "type": "object"
+    },
+    "Box": {
+      "additionalProperties": false,
+      "description": "The element's layout box in canvas pixels (origin top-left).",
+      "properties": {
+        "x": {
+          "maximum": 1920,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1920,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 1920,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 1920,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Box",
+      "type": "object"
+    },
+    "Callout": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Text",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/UnitPoint"
+        },
+        "tone": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "cyan",
+            "amber",
+            "source"
+          ],
+          "title": "Tone",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "at"
+      ],
+      "title": "Callout",
+      "type": "object"
+    },
+    "CodeSnippetProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "code_snippet",
+          "title": "Type",
+          "type": "string"
+        },
+        "lines": {
+          "description": "Display-only tokens; never executed or evaluated.",
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CodeToken"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "font_px": {
+          "default": 68,
+          "maximum": 68,
+          "minimum": 44,
+          "title": "Font Px",
+          "type": "integer"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        },
+        "highlight_color_role": {
+          "default": "accent",
+          "enum": [
+            "primary",
+            "secondary",
+            "accent"
+          ],
+          "title": "Highlight Color Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "lines"
+      ],
+      "title": "CodeSnippetProps",
+      "type": "object"
+    },
+    "CodeToken": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 16,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\\\x7F]+$",
+          "title": "Text",
+          "type": "string"
+        },
+        "tone": {
+          "default": "plain",
+          "enum": [
+            "keyword",
+            "field",
+            "plain"
+          ],
+          "title": "Tone",
+          "type": "string"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_]{1,32}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "CodeToken",
+      "type": "object"
+    },
+    "CompositionIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "storyboard_id": {
+          "format": "uuid",
+          "title": "Storyboard Id",
+          "type": "string"
+        },
+        "script_id": {
+          "format": "uuid",
+          "title": "Script Id",
+          "type": "string"
+        },
+        "script_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Script Sha256",
+          "type": "string"
+        },
+        "narration_fingerprint": {
+          "pattern": "^[0-9a-f]{16}$",
+          "title": "Narration Fingerprint",
+          "type": "string"
+        },
+        "narration_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Narration Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "storyboard_id",
+        "script_id",
+        "script_sha256",
+        "narration_fingerprint",
+        "narration_sha256"
+      ],
+      "title": "CompositionIdentity",
+      "type": "object"
+    },
+    "Connection": {
+      "additionalProperties": false,
+      "properties": {
+        "from_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "From Id",
+          "type": "string"
+        },
+        "to_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "To Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id"
+      ],
+      "title": "Connection",
+      "type": "object"
+    },
+    "CoordinateGridProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "coordinate_grid",
+          "title": "Type",
+          "type": "string"
+        },
+        "cell_px": {
+          "description": "Square cell size; must divide the box width and height.",
+          "maximum": 240,
+          "minimum": 20,
+          "title": "Cell Px",
+          "type": "integer"
+        },
+        "major_every": {
+          "default": 0,
+          "description": "Every nth line is drawn heavier; 0 for none.",
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Major Every",
+          "type": "integer"
+        },
+        "axes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AxisLabels"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "points": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GridPoint"
+          },
+          "maxItems": 12,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "cell_px"
+      ],
+      "title": "CoordinateGridProps",
+      "type": "object"
+    },
+    "DiagramPart": {
+      "additionalProperties": false,
+      "properties": {
+        "part_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Part Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "node",
+            "motor",
+            "timing_ticks"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rect": {
+          "$ref": "#/$defs/UnitRect"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 24,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "part_id",
+        "kind",
+        "rect"
+      ],
+      "title": "DiagramPart",
+      "type": "object"
+    },
+    "FlowDiagramProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "flow_diagram",
+          "title": "Type",
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/FlowStage"
+          },
+          "maxItems": 6,
+          "minItems": 2,
+          "title": "Stages",
+          "type": "array"
+        },
+        "direction": {
+          "default": "vertical",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "stages"
+      ],
+      "title": "FlowDiagramProps",
+      "type": "object"
+    },
+    "FlowStage": {
+      "additionalProperties": false,
+      "properties": {
+        "stage_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 24,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage_id",
+        "label"
+      ],
+      "title": "FlowStage",
+      "type": "object"
+    },
+    "GraphSlope": {
+      "additionalProperties": false,
+      "properties": {
+        "slope_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Slope Id",
+          "type": "string"
+        },
+        "t0": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "T0",
+          "type": "number"
+        },
+        "t1": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "T1",
+          "type": "number"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "slope_id",
+        "t0",
+        "t1"
+      ],
+      "title": "GraphSlope",
+      "type": "object"
+    },
+    "GridPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "point_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Point Id",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/UnitPoint"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "point_id",
+        "at"
+      ],
+      "title": "GridPoint",
+      "type": "object"
+    },
+    "LayerStackProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "layer_stack",
+          "title": "Type",
+          "type": "string"
+        },
+        "profile": {
+          "description": "Radius samples bottom to top, as fractions of half the box width.",
+          "items": {
+            "maximum": 1,
+            "minimum": 0.05,
+            "type": "number"
+          },
+          "maxItems": 33,
+          "minItems": 2,
+          "title": "Profile",
+          "type": "array"
+        },
+        "layer_count": {
+          "maximum": 24,
+          "minimum": 2,
+          "title": "Layer Count",
+          "type": "integer"
+        },
+        "gap_px": {
+          "default": 0,
+          "description": "Separation reached by the explode operation.",
+          "maximum": 40,
+          "minimum": 0,
+          "title": "Gap Px",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "profile",
+        "layer_count"
+      ],
+      "title": "LayerStackProps",
+      "type": "object"
+    },
+    "MechanicalIllustrationProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "labeled_mechanical_illustration",
+          "title": "Type",
+          "type": "string"
+        },
+        "outline": {
+          "description": "Generic structure line art in unit space; asserts no specific product.",
+          "items": {
+            "items": {
+              "$ref": "#/$defs/UnitPoint"
+            },
+            "maxItems": 64,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Outline",
+          "type": "array"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/UnitPoint"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Path",
+          "type": "array"
+        },
+        "path_color_role": {
+          "default": "primary",
+          "enum": [
+            "primary",
+            "secondary",
+            "accent"
+          ],
+          "title": "Path Color Role",
+          "type": "string"
+        },
+        "labels": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MechanicalLabel"
+          },
+          "maxItems": 6,
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "outline",
+        "path"
+      ],
+      "title": "MechanicalIllustrationProps",
+      "type": "object"
+    },
+    "MechanicalLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Text",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/UnitPoint"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UnitPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "text",
+        "at"
+      ],
+      "title": "MechanicalLabel",
+      "type": "object"
+    },
+    "MotionGraphProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "motion_graph",
+          "title": "Type",
+          "type": "string"
+        },
+        "x_label": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "X Label",
+          "type": "string"
+        },
+        "y_label": {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "title": "Y Label",
+          "type": "string"
+        },
+        "samples": {
+          "description": "Curve values (0..1) at evenly spaced normalized times, joined linearly.",
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Samples",
+          "type": "array"
+        },
+        "color_role": {
+          "default": "primary",
+          "enum": [
+            "primary",
+            "secondary",
+            "accent"
+          ],
+          "title": "Color Role",
+          "type": "string"
+        },
+        "value_marker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueMarker"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "slopes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GraphSlope"
+          },
+          "maxItems": 3,
+          "title": "Slopes",
+          "type": "array"
+        },
+        "trace_from": {
+          "default": 0.0,
+          "description": "Normalized time where move_along_path starts its point.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Trace From",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "x_label",
+        "y_label",
+        "samples"
+      ],
+      "title": "MotionGraphProps",
+      "type": "object"
+    },
+    "MovingObjectProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "moving_object",
+          "title": "Type",
+          "type": "string"
+        },
+        "path": {
+          "description": "Route in unit space; the marker sits on the first point until it moves.",
+          "items": {
+            "$ref": "#/$defs/UnitPoint"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Path",
+          "type": "array"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "color_role": {
+          "default": "accent",
+          "enum": [
+            "primary",
+            "secondary",
+            "accent"
+          ],
+          "title": "Color Role",
+          "type": "string"
+        },
+        "radius_px": {
+          "default": 15,
+          "maximum": 40,
+          "minimum": 8,
+          "title": "Radius Px",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "path"
+      ],
+      "title": "MovingObjectProps",
+      "type": "object"
+    },
+    "PathTracingProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "path_tracing",
+          "title": "Type",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/UnitPoint"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Points",
+          "type": "array"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "color_role": {
+          "default": "primary",
+          "enum": [
+            "primary",
+            "secondary",
+            "accent"
+          ],
+          "title": "Color Role",
+          "type": "string"
+        },
+        "stroke_px": {
+          "default": 9,
+          "maximum": 24,
+          "minimum": 2,
+          "title": "Stroke Px",
+          "type": "integer"
+        },
+        "ghost_opacity": {
+          "default": 0.0,
+          "description": "Opacity of a faint dashed preview of the whole path.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Ghost Opacity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "points"
+      ],
+      "title": "PathTracingProps",
+      "type": "object"
+    },
+    "SceneComposition": {
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "pattern": "^scene-\\d{2}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/VisualElement"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Elements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "elements"
+      ],
+      "title": "SceneComposition",
+      "type": "object"
+    },
+    "TechnicalDiagramProps": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "technical_diagram",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "gizmo": {
+          "default": false,
+          "title": "Gizmo",
+          "type": "boolean"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/DiagramPart"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Parts",
+          "type": "array"
+        },
+        "connections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Connection"
+          },
+          "maxItems": 8,
+          "title": "Connections",
+          "type": "array"
+        },
+        "callouts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Callout"
+          },
+          "maxItems": 6,
+          "title": "Callouts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "parts"
+      ],
+      "title": "TechnicalDiagramProps",
+      "type": "object"
+    },
+    "UnitPoint": {
+      "additionalProperties": false,
+      "description": "A point in the element box's unit space: (0, 0) top-left, (1, 1) bottom-right.",
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "UnitPoint",
+      "type": "object"
+    },
+    "UnitRect": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "UnitRect",
+      "type": "object"
+    },
+    "ValueMarker": {
+      "additionalProperties": false,
+      "properties": {
+        "t": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "title": "ValueMarker",
+      "type": "object"
+    },
+    "VisualElement": {
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Element Id",
+          "type": "string"
+        },
+        "layer": {
+          "description": "Paint order within the scene; higher is in front; unique per scene.",
+          "maximum": 63,
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "box": {
+          "$ref": "#/$defs/Box"
+        },
+        "component": {
+          "discriminator": {
+            "mapping": {
+              "animated_text": "#/$defs/AnimatedTextProps",
+              "code_snippet": "#/$defs/CodeSnippetProps",
+              "coordinate_grid": "#/$defs/CoordinateGridProps",
+              "flow_diagram": "#/$defs/FlowDiagramProps",
+              "labeled_mechanical_illustration": "#/$defs/MechanicalIllustrationProps",
+              "layer_stack": "#/$defs/LayerStackProps",
+              "motion_graph": "#/$defs/MotionGraphProps",
+              "moving_object": "#/$defs/MovingObjectProps",
+              "path_tracing": "#/$defs/PathTracingProps",
+              "technical_diagram": "#/$defs/TechnicalDiagramProps"
+            },
+            "propertyName": "type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AnimatedTextProps"
+            },
+            {
+              "$ref": "#/$defs/CoordinateGridProps"
+            },
+            {
+              "$ref": "#/$defs/MovingObjectProps"
+            },
+            {
+              "$ref": "#/$defs/PathTracingProps"
+            },
+            {
+              "$ref": "#/$defs/LayerStackProps"
+            },
+            {
+              "$ref": "#/$defs/TechnicalDiagramProps"
+            },
+            {
+              "$ref": "#/$defs/FlowDiagramProps"
+            },
+            {
+              "$ref": "#/$defs/CodeSnippetProps"
+            },
+            {
+              "$ref": "#/$defs/MotionGraphProps"
+            },
+            {
+              "$ref": "#/$defs/MechanicalIllustrationProps"
+            }
+          ],
+          "title": "Component"
+        },
+        "animations": {
+          "items": {
+            "$ref": "#/$defs/AnimationStep"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Animations",
+          "type": "array"
+        },
+        "claim_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "illustrative_label": {
+          "anyOf": [
+            {
+              "maxLength": 32,
+              "minLength": 1,
+              "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shown on the element when it depicts an illustrative example, not a sourced fact.",
+          "title": "Illustrative Label"
+        }
+      },
+      "required": [
+        "element_id",
+        "layer",
+        "box",
+        "component",
+        "animations"
+      ],
+      "title": "VisualElement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "composition_schema": {
+      "const": "studioflow.visual-composition.v1",
+      "title": "Composition Schema",
+      "type": "string"
+    },
+    "catalog_version": {
+      "const": "1.0",
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "composition_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "title": "Composition Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+      "title": "Title",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/CompositionIdentity"
+    },
+    "is_synthetic_test_data": {
+      "title": "Is Synthetic Test Data",
+      "type": "boolean"
+    },
+    "notice": {
+      "anyOf": [
+        {
+          "maxLength": 400,
+          "minLength": 1,
+          "pattern": "^[^\\s<>{}`\\\\](?:[^<>{}`\\\\\\x00-\\x1F\\x7F]*[^\\s<>{}`\\\\])?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notice"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneComposition"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "composition_schema",
+    "catalog_version",
+    "composition_id",
+    "title",
+    "identity",
+    "is_synthetic_test_data",
+    "scenes"
+  ],
+  "title": "VisualComposition",
+  "type": "object",
+  "$id": "studioflow.visual-composition.v1.schema.json"
+}

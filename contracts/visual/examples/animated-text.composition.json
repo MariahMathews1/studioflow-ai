@@ -1,0 +1,57 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-animated-text",
+  "title": "Animated headline",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000001",
+    "script_id": "00000000-0000-4000-9000-000000000001",
+    "script_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "narration_fingerprint": "1111111111111111",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee1"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Headline treatment from pilot Scene 01.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "headline",
+          "layer": 10,
+          "box": {
+            "x": 72,
+            "y": 600,
+            "width": 936,
+            "height": 240
+          },
+          "component": {
+            "type": "animated_text",
+            "text": "From file to motion",
+            "emphasis_word": 3
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "operation": "emphasize",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.45,
+              "end": 0.65
+            },
+            {
+              "operation": "exit",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.9,
+              "end": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

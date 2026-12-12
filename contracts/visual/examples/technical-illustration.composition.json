@@ -1,0 +1,205 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-technical-illustration",
+  "title": "Simple technical illustration",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000005",
+    "script_id": "00000000-0000-4000-9000-000000000005",
+    "script_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "narration_fingerprint": "5555555555555555",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee5"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Generic controller, motor and frame line art.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "controller",
+          "layer": 2,
+          "box": {
+            "x": 96,
+            "y": 260,
+            "width": 888,
+            "height": 420
+          },
+          "component": {
+            "type": "technical_diagram",
+            "title": "CONTROL",
+            "parts": [
+              {
+                "part_id": "board",
+                "kind": "node",
+                "label": "Controller",
+                "rect": {
+                  "x": 0.06,
+                  "y": 0.3,
+                  "width": 0.38,
+                  "height": 0.4
+                }
+              },
+              {
+                "part_id": "motor",
+                "kind": "motor",
+                "label": "Motor",
+                "rect": {
+                  "x": 0.62,
+                  "y": 0.2,
+                  "width": 0.3,
+                  "height": 0.6
+                }
+              }
+            ],
+            "connections": [
+              {
+                "from_id": "board",
+                "to_id": "motor"
+              }
+            ],
+            "callouts": [
+              {
+                "text": "Step pulses",
+                "at": {
+                  "x": 0.53,
+                  "y": 0.85
+                },
+                "tone": "cyan"
+              }
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.3
+            },
+            {
+              "operation": "connect",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.3,
+              "end": 0.6
+            },
+            {
+              "operation": "reveal_labels",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.6,
+              "end": 0.8
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.8,
+              "end": 1.0,
+              "target": "motor"
+            }
+          ]
+        },
+        {
+          "element_id": "frame",
+          "layer": 3,
+          "box": {
+            "x": 240,
+            "y": 740,
+            "width": 600,
+            "height": 520
+          },
+          "illustrative_label": "Generic illustration",
+          "component": {
+            "type": "labeled_mechanical_illustration",
+            "outline": [
+              [
+                {
+                  "x": 0.05,
+                  "y": 0.97
+                },
+                {
+                  "x": 0.95,
+                  "y": 0.97
+                }
+              ],
+              [
+                {
+                  "x": 0.1,
+                  "y": 0.97
+                },
+                {
+                  "x": 0.1,
+                  "y": 0.22
+                },
+                {
+                  "x": 0.9,
+                  "y": 0.22
+                },
+                {
+                  "x": 0.9,
+                  "y": 0.97
+                }
+              ]
+            ],
+            "path": [
+              {
+                "x": 0.25,
+                "y": 0.45
+              },
+              {
+                "x": 0.75,
+                "y": 0.45
+              },
+              {
+                "x": 0.75,
+                "y": 0.65
+              },
+              {
+                "x": 0.25,
+                "y": 0.65
+              }
+            ],
+            "labels": [
+              {
+                "text": "Frame",
+                "at": {
+                  "x": 0.5,
+                  "y": 0.14
+                }
+              },
+              {
+                "text": "Print head path",
+                "at": {
+                  "x": 0.5,
+                  "y": 0.88
+                },
+                "to": {
+                  "x": 0.5,
+                  "y": 0.66
+                }
+              }
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "operation": "move_along_path",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.4,
+              "end": 0.9
+            },
+            {
+              "operation": "reveal_labels",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.5,
+              "end": 0.8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000002",
+    "script_id": "00000000-0000-4000-9000-000000000002",
+    "script_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "narration_fingerprint": "2222222222222222",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee2"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "claim_ids": [],
+      "beats": [
+        {
+          "beat_id": "scene-01-beat-01",
+          "component": "flow_diagram",
+          "is_illustrative_example": false,
+          "claim_ids": [
+            "00000000-0000-4000-a000-000000000002"
+          ],
+          "duration_frames": 90
+        },
+        {
+          "beat_id": "scene-01-beat-02",
+          "component": "flow_diagram",
+          "is_illustrative_example": false,
+          "claim_ids": [],
+          "duration_frames": 90
+        }
+      ]
+    }
+  ]
+}

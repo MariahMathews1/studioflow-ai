@@ -7,7 +7,15 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 4.4, final audio mastering and export
+- The current scope is Phase 5.1, structured visual composition contracts
+  (docs/VISUAL_COMPOSITION.md). Pydantic models in studioflow_ai/visual are the single
+  source; regenerate the committed JSON Schema, catalog and renderer Zod schema with
+  `python -m scripts.export_visual_contracts` and never edit generated files.
+  Compositions hold no frames or seconds (only beat fractions) and no code, CSS, URLs
+  or assets. Keep the Python and TypeScript rule codes identical. The catalog must not
+  advertise what the primitives cannot draw. Do not build the Visual Composition
+  Agent or replace the pilot compositions without authorization. Phase 5.1 follows
+  Phase 4.4, final audio mastering and export
   (docs/MASTERING.md): two-pass loudness normalization, video stream copy, a verified
   pilot-mastered.mp4 and a production manifest. The master stays pending owner review
   and publication approval. This follows Phase 4.3: the complete component library
@@ -20,7 +28,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve Phases 1–4.3 and stop after Phase 4.4 unless explicitly authorized. The
+  Preserve Phases 1–4.4 and stop after Phase 5.1 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

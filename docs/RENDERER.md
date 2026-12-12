@@ -278,6 +278,14 @@ The layers are kept separate on purpose:
 - Transitions follow the storyboard: a cut into Scene 04, Scene 04 sliding up into
   Scene 05, and a crossfade into Scene 06.
 
+### Composition contracts (Phase 5.1)
+
+`src/composition/` contains the generated Zod schema for visual compositions
+(`schema.generated.ts`; do not edit), a typed view of the generated component catalog,
+and `validate.ts`, which applies the same rules and codes as the Python validator. No
+scene renders from a composition yet; the pilot still uses its bound, hand-built
+compositions. See [VISUAL_COMPOSITION.md](VISUAL_COMPOSITION.md).
+
 ## Licenses
 
 - **Remotion** is source-available under the Remotion License, not OSI open source.

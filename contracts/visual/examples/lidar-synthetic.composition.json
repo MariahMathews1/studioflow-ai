@@ -1,0 +1,191 @@
+{
+  "composition_schema": "studioflow.visual-composition.v1",
+  "catalog_version": "1.0",
+  "composition_id": "example-lidar-synthetic",
+  "title": "Synthetic LiDAR-inspired ray",
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000006",
+    "script_id": "00000000-0000-4000-9000-000000000006",
+    "script_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "narration_fingerprint": "6666666666666666",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee6"
+  },
+  "is_synthetic_test_data": true,
+  "notice": "SYNTHETIC TEST DATA: contract demonstration only; not a production composition and not for publication. Invented sensor, obstacle and ray; describes no real device.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "elements": [
+        {
+          "element_id": "grid",
+          "layer": 1,
+          "box": {
+            "x": 140,
+            "y": 360,
+            "width": 800,
+            "height": 800
+          },
+          "component": {
+            "type": "coordinate_grid",
+            "cell_px": 80,
+            "axes": {
+              "x": "X",
+              "y": "Y"
+            },
+            "points": [
+              {
+                "point_id": "obstacle",
+                "at": {
+                  "x": 0.8,
+                  "y": 0.3
+                },
+                "label": "Obstacle"
+              }
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.0,
+              "end": 0.6
+            },
+            {
+              "operation": "reveal_labels",
+              "beat_id": "scene-01-beat-01",
+              "start": 0.6,
+              "end": 0.9
+            }
+          ]
+        },
+        {
+          "element_id": "sensor",
+          "layer": 2,
+          "box": {
+            "x": 140,
+            "y": 960,
+            "width": 320,
+            "height": 240
+          },
+          "component": {
+            "type": "technical_diagram",
+            "parts": [
+              {
+                "part_id": "sensor",
+                "kind": "node",
+                "label": "Sensor",
+                "rect": {
+                  "x": 0.1,
+                  "y": 0.25,
+                  "width": 0.8,
+                  "height": 0.5
+                }
+              }
+            ]
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.0,
+              "end": 0.4
+            },
+            {
+              "operation": "highlight",
+              "beat_id": "scene-01-beat-02",
+              "start": 0.5,
+              "end": 0.9,
+              "target": "sensor"
+            }
+          ]
+        },
+        {
+          "element_id": "ray",
+          "layer": 4,
+          "box": {
+            "x": 140,
+            "y": 360,
+            "width": 800,
+            "height": 800
+          },
+          "illustrative_label": "Illustrative ray",
+          "component": {
+            "type": "path_tracing",
+            "points": [
+              {
+                "x": 0.2,
+                "y": 0.9
+              },
+              {
+                "x": 0.8,
+                "y": 0.3
+              },
+              {
+                "x": 0.25,
+                "y": 0.86
+              }
+            ],
+            "color_role": "accent",
+            "stroke_px": 6
+          },
+          "animations": [
+            {
+              "operation": "trace",
+              "beat_id": "scene-01-beat-03",
+              "start": 0.0,
+              "end": 0.9
+            }
+          ]
+        },
+        {
+          "element_id": "pulse",
+          "layer": 5,
+          "box": {
+            "x": 140,
+            "y": 360,
+            "width": 800,
+            "height": 800
+          },
+          "component": {
+            "type": "moving_object",
+            "path": [
+              {
+                "x": 0.2,
+                "y": 0.9
+              },
+              {
+                "x": 0.8,
+                "y": 0.3
+              },
+              {
+                "x": 0.25,
+                "y": 0.86
+              }
+            ],
+            "radius_px": 12
+          },
+          "animations": [
+            {
+              "operation": "enter",
+              "beat_id": "scene-01-beat-04",
+              "start": 0.0,
+              "end": 0.1
+            },
+            {
+              "operation": "move_along_path",
+              "beat_id": "scene-01-beat-04",
+              "start": 0.1,
+              "end": 0.9
+            },
+            {
+              "operation": "exit",
+              "beat_id": "scene-01-beat-04",
+              "start": 0.9,
+              "end": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

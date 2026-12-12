@@ -1,0 +1,45 @@
+{
+  "identity": {
+    "storyboard_id": "00000000-0000-4000-8000-000000000006",
+    "script_id": "00000000-0000-4000-9000-000000000006",
+    "script_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "narration_fingerprint": "6666666666666666",
+    "narration_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee6"
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "claim_ids": [],
+      "beats": [
+        {
+          "beat_id": "scene-01-beat-01",
+          "component": "coordinate_grid",
+          "is_illustrative_example": false,
+          "claim_ids": [],
+          "duration_frames": 90
+        },
+        {
+          "beat_id": "scene-01-beat-02",
+          "component": "technical_diagram",
+          "is_illustrative_example": false,
+          "claim_ids": [],
+          "duration_frames": 90
+        },
+        {
+          "beat_id": "scene-01-beat-03",
+          "component": "path_tracing",
+          "is_illustrative_example": true,
+          "claim_ids": [],
+          "duration_frames": 90
+        },
+        {
+          "beat_id": "scene-01-beat-04",
+          "component": "moving_object",
+          "is_illustrative_example": true,
+          "claim_ids": [],
+          "duration_frames": 90
+        }
+      ]
+    }
+  ]
+}
