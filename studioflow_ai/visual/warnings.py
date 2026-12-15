@@ -4,14 +4,20 @@ from collections import Counter
 from typing import Literal
 
 from .contracts import VisualComposition, VisualModel
-from .catalog import CANVAS, TEXT_METRICS
-from .validation import text_width
+from .catalog import CANVAS
+from .collisions import beat_windows, likely_text_collisions
+from .validation import outline_from_storyboard
 from studioflow_ai.storyboard.timing import words
 
 
 WarningCode = Literal["crowded_layout", "possible_text_collision", "excessive_elements", "sparse_beat",
                       "repetitive_layout", "unsupported_visual_requirement", "new_factual_claim_review",
                       "visual_continuity_inconsistency", "stale_continuity_context"]
+
+
+# Codes recomputed from the composition alone; anything else (continuity) is carried as stored.
+COMPUTED_CODES = frozenset({"crowded_layout", "possible_text_collision", "excessive_elements", "sparse_beat",
+                            "repetitive_layout", "unsupported_visual_requirement", "new_factual_claim_review"})
 
 
 class CreativeWarning(VisualModel):
@@ -31,32 +37,6 @@ def _texts(value) -> list[str]:
     return []
 
 
-def _overlap(a, b) -> bool:
-    return a.x < b.x + b.width and b.x < a.x + a.width and a.y < b.y + b.height and b.y < a.y + a.height
-
-
-def _text_boxes(element):
-    """Coarse label bounds for grids; other labeled panels use their whole box.
-
-    This intentionally does not pretend to measure browser glyphs or all overlays.
-    """
-    from types import SimpleNamespace
-    comp, box = element.component, element.box
-    if comp.type == "coordinate_grid":
-        boxes = []
-        for point in comp.points:
-            if point.label:
-                width = text_width(point.label, TEXT_METRICS["label_font_px"]) + TEXT_METRICS["label_padding_px"]
-                boxes.append(SimpleNamespace(x=box.x + point.at.x * box.width - width / 2,
-                                             y=box.y + point.at.y * box.height - 80,
-                                             width=width, height=TEXT_METRICS["label_height_px"]))
-        if comp.axes:
-            boxes.extend((SimpleNamespace(x=box.x - 54, y=box.y - 26, width=52, height=52),
-                          SimpleNamespace(x=box.x + box.width - 12, y=box.y + box.height + 14, width=52, height=52)))
-        return boxes
-    return [box] if _texts(comp.model_dump(mode="json")) else []
-
-
 def creative_warnings(composition: VisualComposition, request) -> tuple[CreativeWarning, ...]:
     warnings = []
     board = {scene.scene_id: scene for scene in request.storyboard.storyboard.scenes}
@@ -65,6 +45,13 @@ def creative_warnings(composition: VisualComposition, request) -> tuple[Creative
     signatures = Counter(tuple((e.component.type, e.box.x, e.box.y, e.box.width, e.box.height)
                                for e in scene.elements) for scene in composition.scenes)
     safe = CANVAS["content_safe_area"]
+    # Phase 5.6B.1: collisions follow animation presence windows and measured text
+    # regions (collisions.py), not "every element visible for the whole beat".
+    outline = outline_from_storyboard(request.storyboard.storyboard)
+    beats = beat_windows(outline)
+    collisions = {scene.scene_id: [] for scene in composition.scenes}
+    for finding in likely_text_collisions(composition, outline):
+        collisions[finding["scene_id"]].append(finding)
     for scene in composition.scenes:
         source = board[scene.scene_id]
         def add(code, element=None, beat=None):
@@ -93,9 +80,9 @@ def creative_warnings(composition: VisualComposition, request) -> tuple[Creative
                 add("sparse_beat", beat=beat)
             if len(active) > 5 or sum(e.box.width * e.box.height for e in active) > safe["width"] * safe["height"] * 1.6:
                 add("crowded_layout", beat=beat)
-            textual = [_text_boxes(e) for e in active]
-            if any(_overlap(a, b) for i, boxes in enumerate(textual) for others in textual[i + 1:]
-                   for a in boxes for b in others):
+            start, end = beats[scene.scene_id][beat.beat_id]
+            hits = [f for f in collisions[scene.scene_id] if f["scene_frames"][0] < end and start < f["scene_frames"][1]]
+            if hits:
                 add("possible_text_collision", beat=beat)
             if beat.animation in {"morph", "camera_pan", "camera_zoom"} or beat.asset_requirements:
                 add("unsupported_visual_requirement", beat=beat)

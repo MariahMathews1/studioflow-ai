@@ -40,7 +40,7 @@ from .scene_repair import _strings
 from .scene_store import ContentChange, SceneStore, file_sha256, read_model
 from .service import CompositionStorageError, _write, load_result, save_result, start_execution
 from .validation import validate_composition
-from .warnings import creative_warnings
+from .warnings import COMPUTED_CODES, creative_warnings
 
 EDIT_SCHEMA = "studioflow.review-edit.v1"
 REVISIONS = "review-revisions"
@@ -455,8 +455,8 @@ def accept_review_edit(base_result: Path, edit_file: Path, *, ts_validator=run_t
         request = VisualCompositionRequest.model_validate_json((base["result_file"].parent / "request.json").read_text("utf-8"))
         base_execution = json.loads((base["result_file"].parent / "execution.json").read_text("utf-8"))
         composition = private["python"].composition
-        old_creative = set(creative_warnings(result.composition, request))
-        carried = tuple(w for w in result.creative_warnings if w not in old_creative)  # continuity etc.
+        # Carry only warnings that cannot be recomputed from the composition (continuity).
+        carried = tuple(w for w in result.creative_warnings if w.code not in COMPUTED_CODES)
         revised = result.model_copy(update={
             "generated_at": datetime.now(timezone.utc), "composition": composition,
             "creative_warnings": (*creative_warnings(composition, request), *carried)})
