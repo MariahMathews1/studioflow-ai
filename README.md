@@ -6,11 +6,18 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.6A Remotion development skills evaluated.** Pinned
-official Remotion skills install locally for coding assistants, alongside the
-project's own `studioflow-remotion-development` skill. The Phase 5.6B backlog
-is in [SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md). Both LogicFrame videos
-(3D printer and LiDAR) have been published manually by the owner.
+**Current status: Phase 5.6B.1 visual-quality diagnostics stabilized.** Local,
+advisory analysis covers animation-aware collisions, composition motion, decoded
+video jumps/flashing and whole-production contact sheets. See
+[QUALITY_DIAGNOSTICS.md](docs/QUALITY_DIAGNOSTICS.md) for commands, verification,
+limitations and the original-versus-corrected LiDAR comparison (6 versus 0
+actionable findings). Both LogicFrame videos were published manually by the owner.
+Phase 5.6B.2 (pacing/readability/continuity and prompt work) and 5.6B.3
+(transitions/camera) remain unimplemented; do not begin them in this milestone.
+Pinned development skills remain local-only; see [SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md).
+
+The phase summaries below record historical milestones and their gates at the time.
+Later milestones supersede earlier pending-work statements.
 
 Phase 5.5D generic production mastering and publication
 package. Any prepared production can be mastered after binding,

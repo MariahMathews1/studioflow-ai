@@ -313,3 +313,19 @@ the following:
 - **Upgrading.** When Remotion is upgraded with approval, review the upstream
   diff at the new commit before relocking. Update the commit, version and
   digests, and re-review the conflicts table in the StudioFlow skill.
+
+## Stabilization update — 2026-12-15
+
+The gaps and backlog above describe the evaluation baseline. Phase 5.6B.1 now
+implements the Python portion of B1, B2 and paginated B3. B0's pinned-version
+review is recorded in [RENDERER.md](RENDERER.md#b0-licensing-and-telemetry-review-2026-12-15).
+See [QUALITY_DIAGNOSTICS.md](QUALITY_DIAGNOSTICS.md) for verification and limits.
+B1 advisory warning parity in TypeScript remains open; structural validators were
+not changed. B3 deliberately supports multiple pages (default 36 tiles/page),
+not the initial single-image/64-tile proposal. B2 static-start/pacing coverage is
+limited: current checks detect abrupt entrances and frame spikes, not all freezes.
+
+Remaining Phase 5.6B.2: B4 narration pacing, B5 readable holds/hierarchy, B8
+continuity, B9 tested/versioned prompt rules, and B10 kit-promotion policy.
+Remaining Phase 5.6B.3: B6 transitions and B7 camera, each requiring a versioned
+catalog decision. Neither phase is implemented or authorized by stabilization.

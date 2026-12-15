@@ -1,5 +1,6 @@
 """Phase 5.6B.1 visual quality diagnostics: synthetic fixtures establish expected behaviour."""
 
+from copy import deepcopy
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -37,10 +38,12 @@ def text(element_id, layer, steps, y=800, text_value="Signal travels", height=20
             "component": {"type": "animated_text", "text": text_value}, "animations": steps}
 
 
-def panel(element_id, layer, steps, box=(72, 600, 936, 600), parts=(), label=None):
+def panel(element_id, layer, steps, box=(72, 600, 936, 600), parts=None, label=None):
     element = {"element_id": element_id, "layer": layer,
                "box": dict(zip(("x", "y", "width", "height"), box)),
-               "component": {"type": "technical_diagram", "parts": list(parts), "connections": [], "callouts": []},
+               "component": {"type": "technical_diagram", "parts": list(parts) if parts is not None else [
+                   {"part_id": "anchor", "kind": "node",
+                    "rect": {"x": 0.05, "y": 0.05, "width": 0.1, "height": 0.1}}], "connections": [], "callouts": []},
                "animations": steps}
     if label:
         element["illustrative_label"] = label
@@ -54,6 +57,11 @@ def marker(element_id, layer, path, steps):
 
 def fixture(*scenes, beats_per_scene=1):
     """Composition and outline: one list of elements per scene, BEAT frames per beat."""
+    scenes = deepcopy(scenes)
+    for n, elements in enumerate(scenes, start=1):
+        for element in elements:
+            for animation in element["animations"]:
+                animation["beat_id"] = f"scene-{n:02d}-beat-{animation["beat_id"].rsplit("-", 1)[1]}"
     components = {"animated_text": "animated_text", "technical_diagram": "technical_diagram"}
     outline = {"identity": IDENTITY, "scenes": [
         {"scene_id": f"scene-{n:02d}", "claim_ids": [], "beats": [
@@ -114,7 +122,7 @@ class CollisionTests(unittest.TestCase):
         self.assertEqual(codes(findings), ["text_overlap"])
         self.assertEqual((findings[0]["severity"], findings[0]["confidence"]), ("high", "likely"))
         self.assertEqual(findings[0]["element_ids"], ["a", "b"])
-        self.assertEqual(findings[0]["scene_frames"][0], 18)  # from b's entrance, not the beat start
+        self.assertEqual(findings[0]["scene_frames"][0], 30)  # both settled after b finishes entering
         self.assertTrue(findings[0]["suggestion"])
 
     def test_text_on_top_of_a_panel_is_an_intentional_overlay(self):  # LiDAR Scene 02 beat 02 false positive
@@ -248,6 +256,13 @@ class RenderedMotionTests(unittest.TestCase):
         self.assertEqual(result["findings"], [])
         self.assertEqual(result["expected_events"], {"caption_change": 2})
 
+    def test_unexpected_caption_band_change_inside_scene_is_flagged(self):
+        frames = [still() for _ in range(120)]
+        for frame in frames[20:50]:
+            paint(frame, 6, 68, 40, 8)
+        found = self.analyse(frames)["findings"]
+        self.assertEqual(codes(found), ["caption_discontinuity", "caption_discontinuity"])
+
     def test_frame_count_must_match_the_manifest(self):
         with self.assertRaises(MotionDiagnosticsError):
             self.analyse([still() for _ in range(100)])
@@ -306,10 +321,11 @@ class ContactSheetAndReportTests(unittest.TestCase):
         self.assertEqual({(t["page"], t["row"], t["column"]) for t in index["tiles"][:8]},
                          {(1, r, c) for r in range(2) for c in range(4)})
         self.assertEqual(json.loads((output / "index.json").read_text("utf-8"))["tiles"], index["tiles"])
-        for page in index["pages"]:
+        for page_number, page in enumerate(index["pages"], start=1):
             width, height = png_size((output / page).read_bytes())
             self.assertGreater(width, 4 * 216)
-            self.assertGreater(height, 2 * 384)
+            tile_rows = 1 + max(t["row"] for t in index["tiles"] if t["page"] == page_number)
+            self.assertGreater(height, tile_rows * 384)
         with self.assertRaises(ContactSheetError):
             build_contact_sheet(self.video, self.manifest, output)
         with self.assertRaises(ContactSheetError):
@@ -324,7 +340,7 @@ class ContactSheetAndReportTests(unittest.TestCase):
         first = report["findings"][0]
         self.assertEqual((first["id"], first["code"], first["severity"]), ("Q001", "text_overlap", "high"))
         self.assertEqual((first["scene_id"], first["element_ids"], first["beat_ids"]), ("scene-01", ["a", "b"], ["scene-01-beat-01", "scene-01-beat-02"]))
-        self.assertEqual(first["frames"], [18, 120])
+        self.assertEqual(first["frames"], [30, 120])
         self.assertEqual(report["contact_sheet"]["tiles"], 4)
         self.assertTrue((output / "contact-sheet" / "index.json").is_file())
         self.assertIn("| Q001 | high | likely | text_overlap |", (output / "quality-report.md").read_text("utf-8"))

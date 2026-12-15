@@ -368,3 +368,21 @@ small vendored font files are committed.
 - One prepared production at a time (`prepared/current`). Re-run preparation to switch
   productions.
 - Rendering requires the one-time Chrome Headless Shell download.
+
+## B0 licensing and telemetry review (2026-12-15)
+
+Reviewed the official [CLI render flags](https://www.remotion.dev/docs/cli/render#--license-key)
+and [licensing telemetry/opt-out](https://www.remotion.dev/docs/licensing#can-i-opt-out),
+then inspected installed 4.0.549 source without running a render. Current web docs
+are newer (the licensing page mentions 4.0.550), so installed source is the version
+check: `@remotion/renderer/dist/render-media.js` returns without usage reporting
+when `licenseKey` is null; `free-license` does send an anonymous usage event.
+`@remotion/cli/dist/render.js` defaults `isProduction` to false.
+
+For this pinned v4 local workflow, omitting a license key is a supported telemetry
+opt-out; neither `--license-key=free-license` nor `--is-production` is required to
+render. The latter changes usage classification only when reporting is enabled.
+No key, purchase, package, configuration or render command was changed. This is
+not a claim that all Remotion/browser activity is network-free. Revisit before a
+version upgrade or business eligibility change. Owner eligibility remains an owner
+responsibility; no technical flag requirement remains unresolved for pinned v4.

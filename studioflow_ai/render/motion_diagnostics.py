@@ -77,6 +77,11 @@ def analyse_video(video: Path, manifest_file: Path, *, frames: list[bytes] | Non
         caption = [c for c in spike["cells"] if fa.is_caption_cell(c)]
         scene_row, beat_row = _where(manifest, i)
         local = i - scene_row["start_frame"]
+        # A scene cut changes the backdrop beneath captions too. Classify it once
+        # before inspecting caption cells; intra-scene changes still need a boundary.
+        if i in cuts:
+            events.append({"frame": i, "class": "intentional_cut", "scene_id": scene_row["scene_id"], "peak": spike["peak"]})
+            continue
         if caption:
             near = any(abs(i - m) <= 1 for m in caption_marks)
             if near:
@@ -85,9 +90,6 @@ def analyse_video(video: Path, manifest_file: Path, *, frames: list[bytes] | Non
                 findings.append(_rendered("caption_discontinuity", "low", scene_row, beat_row, i, [], caption, spike,
                                           "A caption-band change with no caption page or word boundary nearby."))
         if not visual:
-            continue
-        if i in cuts:
-            events.append({"frame": i, "class": "intentional_cut", "scene_id": scene_row["scene_id"], "peak": spike["peak"]})
             continue
         rect = fa.cells_rect(visual)
         present = []

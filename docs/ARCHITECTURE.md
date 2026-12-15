@@ -1,5 +1,15 @@
 # Architecture
 
+## Phase 5.6B.1: advisory visual-quality diagnostics
+
+`visual/collisions.py` and `motion_checks.py` analyze composition geometry and
+beat-derived animation windows. `render/frame_analysis.py` and
+`motion_diagnostics.py` analyze decoded existing video. `quality_report.py` and
+`contact_sheet.py` write new review artifacts through `scripts.review_diagnostics`.
+They never modify production inputs or approval state. These are Python advisory
+heuristics, separate from unchanged structural validators. See
+[QUALITY_DIAGNOSTICS.md](QUALITY_DIAGNOSTICS.md) for scope and limitations.
+
 ## Phase 5.5D: generic production mastering and publication package
 
 `render/production_master.py` checks a prepared production before mastering:

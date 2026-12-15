@@ -1,11 +1,10 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.6A, the evaluation and
-integration of Remotion development skills
-([SKILLS_EVALUATION.md](SKILLS_EVALUATION.md)). Phase 5.6B work requires
-separate authorisation. Both LogicFrame videos have been published manually by
-the owner; the tooling never publishes.
+implementation. The current assignment stops after Phase 5.6B.1 stabilization of local,
+advisory visual-quality diagnostics ([QUALITY_DIAGNOSTICS.md](QUALITY_DIAGNOSTICS.md)).
+Phase 5.6B.2 and 5.6B.3 require separate authorization. Both LogicFrame videos
+have been published manually by the owner; the tooling never publishes.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
 
@@ -853,3 +852,37 @@ the owner's explicit live invocation; upstream artifacts and the pilot are prese
     skills verify against the lock.
 - **Nothing published, rendered or changed.** No paid calls, no video
   generation, no changes to either published video and no new dependencies.
+
+## Phase 5.6B.1 — stabilized visual-quality diagnostics (2026-12-15)
+
+Commit 0305177 introduced animation-aware collision heuristics, composition-motion
+checks, decoded-frame motion/flash analysis, paginated contact sheets and the
+`review_diagnostics` CLI. Stabilization fixes invalid synthetic fixtures and
+settled-window expectations, plus an implementation false positive where a scene
+cut was reported as a caption discontinuity. All findings remain advisory.
+
+The existing original and corrected LiDAR previews reproduce 6 and 0 actionable
+findings respectively, with 40 sampled tiles each. No production was regenerated.
+See [QUALITY_DIAGNOSTICS.md](QUALITY_DIAGNOSTICS.md) for verification and limitations,
+and [RENDERER.md](RENDERER.md#b0-licensing-and-telemetry-review-2026-12-15) for B0.
+
+Remaining scope: 5.6B.2 is B4/B5/B8/B9 plus B10 policy documentation;
+5.6B.3 is B6/B7 (versioned transitions and camera). Neither has begun.
+B1's TypeScript warning-parity acceptance criterion remains open: structural
+validator parity is preserved, but these advisory diagnostics run only in Python.
+B3 uses paginated sheets rather than the originally proposed single image/64 tiles.
+
+Stabilization verification: 601 Python tests pass with warnings treated as errors;
+171 renderer tests pass with the opt-in external-validation bridge skipped in the
+ordinary run (exercised by Python review-edit tests). Typecheck, generated-contract
+check, three pinned skill verifications, 6/6 environment checks and diff whitespace
+check pass. SHA-256 confirms all 468 pre-existing data/prepared files unchanged.
+
+Owner-machine follow-up (2026-12-15): local artifacts enable the full 601-test
+Python run (`-W error`, no skips) and 171 renderer passes with only the opt-in
+external bridge skipped in the ordinary renderer run; that bridge passes through
+Python. All three installed skills verify. Fresh original/corrected/mastered LiDAR
+reports reproduce **6 / 0 / 0** actionable findings. All 478 files present before
+the follow-up retain their SHA-256 hashes; spending remains 17 settled requests
+and $0.270577. Typecheck, contracts, 6/6 environment checks and diff checks pass.
+See QUALITY_DIAGNOSTICS.md for exact report directories and comparison evidence.

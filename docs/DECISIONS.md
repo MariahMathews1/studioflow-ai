@@ -1007,3 +1007,19 @@ instructions.
 - **Runtime stays closed.** Production agents never receive third-party skill
   text. Craft knowledge reaches them only as short, reworded prompt rules
   backed by validators or tests, under a versioned prompt change.
+
+## ADR-066 — Advisory local diagnostics preserve production history
+
+**Status:** Implemented in Phase 5.6B.1; stabilized 2026-12-15.
+
+Analyze existing compositions and decoded video using standard-library Python and
+FFmpeg. Write new timestamped reports/contact sheets; refuse existing output
+folders. Diagnostics never approve, repair, regenerate or mutate productions.
+Settled overlap intervals justify likely collisions; fade-only overlap and
+panel overlays are informational heuristics. Scene cuts explain backdrop changes
+in both visual and caption bands; intra-scene caption changes still require
+caption boundaries. Flash analysis runs independently of cut classification.
+
+Contact sheets paginate rather than forcing a single image or dropping samples
+at 64 tiles. These Python advisory checks do not change structural validators or
+claim TypeScript warning parity. See QUALITY_DIAGNOSTICS.md for their limits.
