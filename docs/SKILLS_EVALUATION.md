@@ -329,3 +329,11 @@ Remaining Phase 5.6B.2: B4 narration pacing, B5 readable holds/hierarchy, B8
 continuity, B9 tested/versioned prompt rules, and B10 kit-promotion policy.
 Remaining Phase 5.6B.3: B6 transitions and B7 camera, each requiring a versioned
 catalog decision. Neither phase is implemented or authorized by stabilization.
+
+## Phase 5.6B.2 implementation update
+
+B4/B5/B8/B9 are implemented as advisory Python creative diagnostics and original,
+versioned scene guidance. See [CREATIVE_QUALITY.md](CREATIVE_QUALITY.md) for actual
+LiDAR findings, missing continuity metadata, thresholds, tests and limitations.
+Earlier backlog/status tables are historical evaluation records. B10 remains
+deferred; B6/B7 remain Phase 5.6B.3. No third-party prompt text was copied.

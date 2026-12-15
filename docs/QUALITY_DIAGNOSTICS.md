@@ -190,3 +190,12 @@ Only new diagnostic reports/contact sheets and this documentation were added or
 updated during owner-machine verification. No application code changed in this
 follow-up, no production video was regenerated, and no credentials, paid calls,
 commit, publishing or Phase 5.6B.2 work were involved.
+
+## Phase 5.6B.2 extension
+
+Reports now also include advisory creative findings, per-finding timestamps,
+creative thresholds and continuity metadata availability. See
+[CREATIVE_QUALITY.md](CREATIVE_QUALITY.md). Historical six/zero/zero totals above
+are the Phase 5.6B.1 baseline; new creative findings are additional, never repairs
+or retroactive changes to those reports. Existing v1 report fields remain; new
+metadata and `summary.actionable_by_source` identify this expanded coverage.

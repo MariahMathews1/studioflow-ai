@@ -1,5 +1,15 @@
 # Architecture
 
+## Phase 5.6B.2: creative quality
+
+`visual/creative_checks.py` provides pure, configurable advisory checks from
+composition animation windows and prepared narration/caption timing. Quality
+reports globalize these findings and add timestamps; intact scene history supplies
+explicit object bindings when present. Matching never guesses from shared labels.
+Scene request building defaults to original versioned `scene-creative-v2` guidance,
+with a v1 reconstruction option and unchanged artifact/output contracts. See
+[CREATIVE_QUALITY.md](CREATIVE_QUALITY.md).
+
 ## Phase 5.6B.1: advisory visual-quality diagnostics
 
 `visual/collisions.py` and `motion_checks.py` analyze composition geometry and

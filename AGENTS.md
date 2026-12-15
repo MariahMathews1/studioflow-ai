@@ -7,9 +7,9 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
 
 - Read README.md, docs/PROJECT_CHARTER.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md
   before substantial work. Follow docs/CONTENT_GUIDELINES.md for content work.
-- The current scope is Phase 5.6B.1 stabilization of visual-quality diagnostics
-  (docs/QUALITY_DIAGNOSTICS.md), following the Remotion skills evaluation
-  (docs/SKILLS_EVALUATION.md). Do not begin Phase 5.6B.2 or 5.6B.3.
+- The current scope is Phase 5.6B.2 creative-quality diagnostics and scene guidance
+  (docs/CREATIVE_QUALITY.md and docs/QUALITY_DIAGNOSTICS.md), following the Remotion skills evaluation
+  (docs/SKILLS_EVALUATION.md). Do not begin Phase 5.6B.3.
   - Before changing renderer/src, studioflow_ai/visual or studioflow_ai/render,
     read .claude/skills/studioflow-remotion-development/SKILL.md (Codex
     included). Its rules take precedence over generic Remotion skills.
@@ -97,7 +97,7 @@ before making changes. Claude Code should use the same instructions via CLAUDE.m
   Phase 4.1 follows Phase 3.3 local
   synchronized captions (docs/CAPTIONS.md), Phase 3.2 StoryboardAgent
   (docs/STORYBOARD_AGENT.md) and Phase 3.1 local Kokoro narration (docs/NARRATION.md).
-  Preserve completed milestones and stop after Phase 5.6B.1 unless explicitly authorized. The
+  Preserve completed milestones and stop after Phase 5.6B.2 unless explicitly authorized. The
   full preview is not authorized for publication. The
   renderer reads only the ignored prepared copy, never data/. Placeholders must stay
   clearly labeled, and renders stay under ignored data/renderer/out/. Captions show the approved script verbatim; local

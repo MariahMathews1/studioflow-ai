@@ -1,9 +1,8 @@
 # Roadmap
 
 Each phase has an observable completion gate. Plans below do not imply a working
-implementation. The current assignment stops after Phase 5.6B.1 stabilization of local,
-advisory visual-quality diagnostics ([QUALITY_DIAGNOSTICS.md](QUALITY_DIAGNOSTICS.md)).
-Phase 5.6B.2 and 5.6B.3 require separate authorization. Both LogicFrame videos
+implementation. The current assignment stops after Phase 5.6B.2 creative diagnostics and versioned scene guidance
+([CREATIVE_QUALITY.md](CREATIVE_QUALITY.md)). Phase 5.6B.3 requires separate authorization. Both LogicFrame videos
 have been published manually by the owner; the tooling never publishes.
 Earlier milestone entries below record their historical scope and verification.
 No billable API execution is authorized during implementation.
@@ -886,3 +885,26 @@ reports reproduce **6 / 0 / 0** actionable findings. All 478 files present befor
 the follow-up retain their SHA-256 hashes; spending remains 17 settled requests
 and $0.270577. Typecheck, contracts, 6/6 environment checks and diff checks pass.
 See QUALITY_DIAGNOSTICS.md for exact report directories and comparison evidence.
+
+## Phase 5.6B.2 — creative quality and scene guidance
+
+B4 adds exact-label narration/reveal alignment, late reading windows, inactive
+starts and parked-scene heuristics. B5 adds readable holds, word density, simultaneous
+text blocks, competing headings, weak hierarchy, clustered text with unused vertical
+space, and uncertain label proximity. B8 compares only explicitly bound objects,
+with ambiguity and missing-metadata reporting. B9 uses original `scene-creative-v2`
+instructions tied to checks; v1 instructions remain selectable for request
+reconstruction. No historical artifacts or closed visual contracts changed.
+
+LiDAR actual results and thresholds are in [CREATIVE_QUALITY.md](CREATIVE_QUALITY.md).
+Corrected/mastered LiDAR have 27 new advisory creative findings, not zero. The six
+versus zero historical collision/motion comparison is preserved. LiDAR lacks explicit
+recurring-object bindings, so no cross-scene identity verdict is inferred.
+B10 kit-promotion policy remains deferred; B6/B7 transitions/camera remain 5.6B.3.
+
+Phase 5.6B.2 final verification: **615 Python tests pass with warnings as errors**
+(601 baseline + 14 new). Renderer **171 pass / 1 intentional bridge skip**;
+Python exercises the bridge. Typecheck, generated contracts, all three skill
+verifications, 6/6 environment checks and diff checks pass. All 493 files present
+before this phase retain their hashes, including the earlier 478-file baseline.
+Spending remains 17 settled requests, $0.270577. No paid generation or publication.

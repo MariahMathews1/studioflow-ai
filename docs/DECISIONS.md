@@ -1023,3 +1023,20 @@ caption boundaries. Flash analysis runs independently of cut classification.
 Contact sheets paginate rather than forcing a single image or dropping samples
 at 64 tiles. These Python advisory checks do not change structural validators or
 claim TypeScript warning parity. See QUALITY_DIAGNOSTICS.md for their limits.
+
+## ADR-067 — Advisory creative checks and explicit continuity identities
+
+**Status:** Implemented in Phase 5.6B.2.
+
+Extend quality reports, not composition contracts or validators. Infer narration
+alignment only from exact visible-label token sequences in scene-local caption
+words; lower confidence for estimated timing. Reading and density checks operate
+on settled visibility windows. Whitespace alone is never a defect. Recover explicit
+object bindings from validated selected attempts/revision history, never similar
+labels. No bindings means no continuity verdict. Findings stay advisory.
+
+Version original scene guidance as `scene-creative-v2`, retain v1 request
+reconstruction, and preserve output schemas, identity, timing and spending guards.
+Historical attempts do not record a guidance-version field; do not relabel them or
+claim new guidance was used for their outputs. All prompt bytes continue through
+the existing request estimator and reservation controls; no paid calibration.

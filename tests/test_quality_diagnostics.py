@@ -337,6 +337,8 @@ class ContactSheetAndReportTests(unittest.TestCase):
         output = self.out("report")
         report = build_quality_report(self.manifest, output, video=self.video, contact_sheet_per_beat=1)
         self.assertEqual(report["schema"], "studioflow.quality-report.v1")
+        self.assertIn("thresholds", report["creative_diagnostics"])
+        self.assertEqual(report["findings"][0]["timestamp_seconds"], [1.0, 4.0])
         first = report["findings"][0]
         self.assertEqual((first["id"], first["code"], first["severity"]), ("Q001", "text_overlap", "high"))
         self.assertEqual((first["scene_id"], first["element_ids"], first["beat_ids"]), ("scene-01", ["a", "b"], ["scene-01-beat-01", "scene-01-beat-02"]))
@@ -358,7 +360,7 @@ class ContactSheetAndReportTests(unittest.TestCase):
             return code, json.loads(out.getvalue())
 
         code, body = run("report", "--manifest", str(self.manifest), "--output-dir", str(self.out("cli-report")))
-        self.assertEqual((code, body["summary"]["actionable"]), (0, 1))
+        self.assertEqual((code, body["summary"]["actionable"]), (0, 3))
         self.assertEqual(run("report", "--manifest", str(self.manifest), "--output-dir", str(self.out("cli-report")))[0], 1)
         code, body = run("contact-sheet", "--video", str(self.video), "--manifest", str(self.manifest), "--every", "60",
                          "--output-dir", str(self.out("cli-sheet")))

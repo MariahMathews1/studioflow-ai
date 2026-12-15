@@ -1,4 +1,4 @@
-"""Local visual-quality diagnostics and review tools (Phase 5.6B.1). Read-only and advisory.
+"""Local visual-quality diagnostics and review tools (Phase 5.6B.2). Read-only and advisory.
 
   contact-sheet  whole-film contact sheet (PNG pages and index.json) for any prepared production
   report         consolidated quality report: animation-aware collisions, composition motion,
@@ -18,6 +18,7 @@ from pathlib import Path
 from studioflow_ai.render.contact_sheet import ContactSheetError, build_contact_sheet
 from studioflow_ai.render.frame_analysis import FrameAnalysisError
 from studioflow_ai.render.motion_diagnostics import MotionDiagnosticsError
+from studioflow_ai.visual.creative_checks import CreativeThresholds
 from studioflow_ai.render.quality_report import QualityReportError, build_quality_report
 
 OUT = Path("data/renderer/out/productions")
@@ -47,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     report.add_argument("--visual-result", type=Path, help="result.json, to compare stored and current warnings")
     report.add_argument("--contact-sheet-per-beat", type=int, help="also build a contact sheet (needs --video)")
     report.add_argument("--output-dir", type=Path)
+    report.add_argument("--creative-thresholds", type=Path, help="JSON overrides for documented creative heuristics")
     args = parser.parse_args(argv)
     try:
         if args.command == "contact-sheet":
@@ -57,14 +59,15 @@ def main(argv: list[str] | None = None) -> int:
                               "tiles": len(index["tiles"])}, indent=2))
             return 0
         output = args.output_dir or default_output(args.manifest, "quality")
+        thresholds = CreativeThresholds(**json.loads(args.creative_thresholds.read_text("utf-8"))) if args.creative_thresholds else None
         built = build_quality_report(args.manifest, output, video=args.video, visual_result=args.visual_result,
-                                     contact_sheet_per_beat=args.contact_sheet_per_beat)
+                                     contact_sheet_per_beat=args.contact_sheet_per_beat, creative_thresholds=thresholds)
         print(json.dumps({"output_directory": str(output.resolve()), "summary": built["summary"],
                           "creative_warnings": built["creative_warnings"] and built["creative_warnings"]["changed"],
                           "contact_sheet": built["contact_sheet"]}, indent=2))
         return 0
     except (ContactSheetError, QualityReportError, MotionDiagnosticsError, FrameAnalysisError,
-            OSError, ValueError, KeyError) as exc:
+            OSError, ValueError, KeyError, TypeError) as exc:
         print(json.dumps({"error": type(exc).__name__, "message": str(exc)}))
         return 1
 

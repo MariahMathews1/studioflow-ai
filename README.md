@@ -6,14 +6,17 @@ The target format is 1080 × 1920, 9:16, 30 FPS, approximately 65–90 seconds, 
 original animated explanations, AI narration, and animated captions. A human must
 review and approve each final video before publishing.
 
-**Current status: Phase 5.6B.1 visual-quality diagnostics stabilized.** Local,
+**Current status: Phase 5.6B.2 creative-quality diagnostics and scene guidance implemented.** Local,
 advisory analysis covers animation-aware collisions, composition motion, decoded
 video jumps/flashing and whole-production contact sheets. See
 [QUALITY_DIAGNOSTICS.md](docs/QUALITY_DIAGNOSTICS.md) for commands, verification,
 limitations and the original-versus-corrected LiDAR comparison (6 versus 0
 actionable findings). Both LogicFrame videos were published manually by the owner.
-Phase 5.6B.2 (pacing/readability/continuity and prompt work) and 5.6B.3
-(transitions/camera) remain unimplemented; do not begin them in this milestone.
+See [CREATIVE_QUALITY.md](docs/CREATIVE_QUALITY.md) for narration pacing, readable
+holds, hierarchy, explicit-object consistency and versioned scene guidance.
+The corrected LiDAR now has 27 additional advisory creative findings; its earlier
+zero applies to the Phase 5.6B.1 checks only. Phase 5.6B.3 (transitions/camera) remains
+unimplemented; do not begin it in this milestone.
 Pinned development skills remain local-only; see [SKILLS_EVALUATION.md](docs/SKILLS_EVALUATION.md).
 
 The phase summaries below record historical milestones and their gates at the time.

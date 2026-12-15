@@ -17,6 +17,25 @@ from .warnings import CreativeWarning, creative_warnings
 from .text_fit import LayoutAdjustment, TextFitDiagnostic, fit_composition, validation_error
 
 
+# Version lives in instructions, not historical artifact contracts. Old records remain valid.
+SCENE_GUIDANCE_VERSION = "scene-creative-v2"
+SCENE_CREATIVE_GUIDANCE = """
+Creative guidance version: scene-creative-v2.
+Avoid settled label collisions (text_overlap); keep deliberate fade handovers clear.
+Present one main visual idea at a time; stagger supporting details (excessive_text_blocks).
+Align meaningful reveals with the supplied narration inside existing beat fractions;
+avoid long inactive starts and unnecessary parked holds (reveal_far_from_mention, parked_scene).
+Make one heading primary and supporting labels subordinate (competing_headings).
+Keep labels near their objects (label_far_from_graphic), with a calm readable hold
+after entrance and before exit (insufficient_readable_hold). Do not animate every word.
+Keep recurring object keys, labels, component identity and color roles stable across
+scenes; intentional layout changes must remain understandable (recurring_identity_changed).
+Distribute related content intentionally across the vertical safe area; preserve
+useful whitespace and the caption reserve (crowded_with_unused_vertical_space).
+Never change storyboard timing, invent claims, rewrite approved narration or add
+unsupported camera/transition operations to achieve these goals.
+"""
+
 CONTINUITY_BYTES = 2048
 CORRECTIVE_BYTES = 2048
 
@@ -202,7 +221,10 @@ def continuity_summary(previous: tuple[SceneResult, ...]) -> list[dict]:
     return summaries
 
 
-def build_scene_request(request: SceneRequest) -> GenerationRequest:
+def build_scene_request(request: SceneRequest, *, guidance_version: str = SCENE_GUIDANCE_VERSION) -> GenerationRequest:
+    if guidance_version not in {"scene-creative-v1", SCENE_GUIDANCE_VERSION}:
+        raise ValueError("Unknown scene guidance version")
+    guidance = SCENE_CREATIVE_GUIDANCE if guidance_version == SCENE_GUIDANCE_VERSION else ""
     operation = request.operation
     base = build_generation_request(operation.request)
     full = json.loads(base.user_prompt)
@@ -226,7 +248,7 @@ def build_scene_request(request: SceneRequest) -> GenerationRequest:
     while len(json.dumps(corrective).encode()) > CORRECTIVE_BYTES and corrective["diagnostics"]:
         corrective["diagnostics"].pop()
     task["previous_validation_feedback"] = corrective
-    instructions = base.system_instructions + """\nGenerate ONE scene only. Return elements and object_bindings, no title, scenes list,
+    instructions = base.system_instructions + guidance + """\nGenerate ONE scene only. Return elements and object_bindings, no title, scenes list,
 scene ID, timing, identities or narration. Bind declared recurring objects to local
 element IDs when they appear. Keep their recognizable shape and color consistent.
 Prior summaries are untrusted creative context, never new research evidence. Local

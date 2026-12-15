@@ -1,4 +1,4 @@
-"""Consolidated local visual-quality report for a prepared production (Phase 5.6B.1).
+"""Consolidated local visual-quality report for a prepared production (Phase 5.6B.2).
 
 Combines, read-only:
 
@@ -7,7 +7,8 @@ Combines, read-only:
 3. optionally, rendered motion and flash findings from the MP4 (`motion_diagnostics.py`);
 4. optionally, the stored creative warnings versus the current heuristics
    (before and after);
-5. optionally, a whole-film contact sheet.
+5. optionally, a whole-film contact sheet;
+6. narration pacing, reading/hierarchy and explicitly bound continuity heuristics.
 
 Every finding carries a severity, a confidence, the scene, beats and elements,
 global frame ranges, a reason and a suggested correction. Findings are
@@ -16,12 +17,14 @@ advisory: nothing is changed, and no structural verdict is altered.
 
 from collections import Counter
 from datetime import datetime, timezone
+from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path
 
 from studioflow_ai.visual.collisions import collision_findings
 from studioflow_ai.visual.motion_checks import composition_motion_findings
+from studioflow_ai.visual.creative_checks import CreativeThresholds, creative_findings
 from .contact_sheet import build_contact_sheet
 from .motion_diagnostics import analyse_video, load_manifest
 
@@ -62,7 +65,8 @@ def creative_warning_comparison(visual_result: Path) -> dict:
 
 
 def build_quality_report(manifest_file: Path, output_dir: Path, *, video: Path | None = None,
-                         visual_result: Path | None = None, contact_sheet_per_beat: int | None = None) -> dict:
+                         visual_result: Path | None = None, contact_sheet_per_beat: int | None = None,
+                         creative_thresholds: CreativeThresholds | None = None) -> dict:
     manifest_file, output_dir = Path(manifest_file), Path(output_dir)
     if output_dir.exists():
         raise QualityReportError("The output folder already exists; nothing was overwritten.")
@@ -77,14 +81,31 @@ def build_quality_report(manifest_file: Path, output_dir: Path, *, video: Path |
         findings += [{"source": "rendered_motion", **f, "beat_ids": [f["beat_id"]] if "beat_id" in f else []}
                      for f in rendered["findings"]]
     comparison = None
+    bindings = []
+    continuity_status = "not_available: supply a scene-sequence visual result with intact history"
     if visual_result is not None:
         result = json.loads(Path(visual_result).read_text("utf-8"))
         if result["composition"] != manifest["visual"]["composition"]:
             raise QualityReportError("The visual result is not the composition of this production.")
         comparison = creative_warning_comparison(Path(visual_result))
+        if result.get("provider") == "scene_sequence":
+            from studioflow_ai.visual.review_edit import verify_base
+            base = verify_base(Path(visual_result))
+            store = base["store"]
+            attempts = store.attempts()
+            results = [r for _, _, r, _ in attempts if r is not None]
+            results += [r for _, _, r in store.repairs(attempts) if r is not None]
+            selected = set(base["selection"])
+            bindings = [{"scene_id": r.scene.scene_id, "object_key": b.object_key, "element_id": b.element_id}
+                        for r in results if str(r.attempt_id) in selected for b in r.object_bindings]
+            continuity_status = "explicit selected-scene bindings" if bindings else "no explicit recurring-object bindings"
+    thresholds = creative_thresholds or CreativeThresholds()
+    findings += [_globalise(manifest, f, "creative") for f in creative_findings(
+        composition, outline, manifest, bindings=bindings, thresholds=thresholds)]
     findings.sort(key=lambda f: (SEVERITY_ORDER[f["severity"]], f["frames"][0], f["code"]))
     for n, finding in enumerate(findings, start=1):
         finding["id"] = f"Q{n:03d}"
+        finding["timestamp_seconds"] = [round(f / manifest["video"]["fps"], 3) for f in finding["frames"]]
     output_dir.mkdir(parents=True)
     sheet = None
     if contact_sheet_per_beat is not None:
@@ -98,8 +119,11 @@ def build_quality_report(manifest_file: Path, output_dir: Path, *, video: Path |
                    "visual_result": None if visual_result is None else str(Path(visual_result).resolve())},
         "summary": {"by_severity": dict(Counter(f["severity"] for f in findings)),
                     "by_code": dict(sorted(Counter(f["code"] for f in findings).items())),
+                    "actionable_by_source": dict(Counter(f["source"] for f in findings if f["severity"] != "info")),
                     "actionable": sum(f["severity"] != "info" for f in findings)},
         "creative_warnings": comparison,
+        "creative_diagnostics": {"thresholds": asdict(thresholds), "continuity_metadata": continuity_status,
+                                 "bound_objects": len(bindings), "caption_sync_status": manifest.get("captions", {}).get("sync_status", "unknown")},
         "rendered": None if rendered is None else {k: rendered[k] for k in ("frames", "thresholds", "luminance_range",
                                                                             "expected_events")},
         "contact_sheet": None if sheet is None else {"directory": "contact-sheet", "pages": sheet["pages"],
@@ -136,12 +160,12 @@ def markdown(report: dict) -> str:
     actionable = [f for f in report["findings"] if f["severity"] != "info"]
     lines += ["## Findings", ""]
     if actionable:
-        lines += ["| ID | Severity | Confidence | Code | Scene / beats | Elements | Frames | Reason | Suggested correction |",
-                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+        lines += ["| ID | Severity | Confidence | Code | Scene / beats | Elements | Frames | Seconds | Reason | Suggested correction |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for f in actionable:
             lines.append(f"| {f['id']} | {f['severity']} | {f['confidence']} | {f['code']} | {f['scene_id']} / "
                          f"{', '.join(f['beat_ids'])} | {', '.join(dict.fromkeys(f['element_ids'])) or '-'} | {f['frames'][0]}-{f['frames'][1]} | "
-                         f"{_esc(f['reason'])} | {_esc(f['suggestion'])} |")
+                         f"{f.get('timestamp_seconds', [])} | {_esc(f['reason'])} | {_esc(f['suggestion'])} |")
     else:
         lines.append("No actionable findings.")
     info = Counter(f["code"] for f in report["findings"] if f["severity"] == "info")
